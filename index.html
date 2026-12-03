@@ -1212,7 +1212,7 @@
     const assessment=dealPrice<c.market*.96?"Ниже диапазона оценки":dealPrice>c.market*1.04?"Выше диапазона оценки":"В диапазоне оценки";
     const estimateOpen=!!(deal.openSections&&deal.openSections.estimate),workOpen=!!(deal.openSections&&deal.openSections.work);
     const inspection=c.checked?`Диагностика пройдена · ${c.knownDefects.length?c.knownDefects.join("; "):"проблемы не найдены"}`:`Кузов: ${c.bodyChecked?"осмотрен":"не проверен"}　 Двигатель: не проверен　 История ДТП: не проверена`;
-    const chat=npc?`<div class="seller-heading"><div><strong>${npc.name}</strong><div class="meta">${npc.character}</div></div><div class="seller-status">${npc.mood>55?"Настроен":npc.mood>0?"Раздражён":"Ушёл"}</div></div><div class="mood"><i style="width:${npc.mood}%"></i></div><div class="seller-chat-layout"><section class="seller-chat-column"><div class="seller-chat-label">Переписка</div><div class="chat-panel" id="sellerChat">${npc.messages.map(m=>`<div class="chat-message ${m.by==="player"?"player":""}"><strong>${m.by==="player"?"Вы":npc.name}</strong>${escapeHtml(m.text)}</div>`).join("")}</div>${deal.feedback?`<p class="buyer-message">${deal.feedback}</p>`:""}</section><section class="seller-offer-panel"><div class="seller-current-offer"><span>Цена продавца</span><strong>${cash(npc.price)}</strong></div><p class="chat-intro">Предложите свою цену или выберите аргумент.</p><div class="offer-row"><input id="sellerOffer" type="number" min="1000" step="1000" value="${npc.offerPrice}" aria-label="Предложить цену" ${npc.mood<=0?"disabled":""}><button class="deal-primary" id="sellerSubmit" ${npc.mood<=0?"disabled":""}>Предложить</button></div><div class="price-steps">${[15,10,5].map(n=>`<button class="arg-step" data-seller-step="${n}" ${npc.mood<=0?"disabled":""}>−${n}%</button>`).join("")}</div><div class="arguments">${sellerArguments(c).map(a=>`<button class="argbtn" data-seller-arg="${a.key}" ${npc.mood<=0?"disabled":""}><strong>${a.title}</strong><small>${a.subtitle}</small></button>`).join("")}</div></section></div>`:`<div class="buy-trade-heading"><div><h3>Торг с продавцом</h3><p>Запустите переговоры кнопкой «Начать торг» рядом с ценой автомобиля.</p></div></div>`;
+    const chat=npc?`<div class="seller-heading"><div><strong>${npc.name}</strong><div class="meta">${npc.character}</div></div><div class="seller-status">${npc.mood>55?"Настроен":npc.mood>0?"Раздражён":"Ушёл"}</div></div><div class="mood"><i style="width:${npc.mood}%"></i></div><div class="seller-chat-layout"><section class="seller-chat-column"><div class="seller-chat-label">Переписка</div><div class="chat-panel" id="sellerChat">${npc.messages.map(m=>`<div class="chat-message ${m.by==="player"?"player":""}"><strong>${m.by==="player"?"Вы":npc.name}</strong>${escapeHtml(m.text)}</div>`).join("")}</div>${deal.feedback?`<p class="buyer-message">${deal.feedback}</p>`:""}</section><section class="seller-offer-panel"><div class="seller-current-offer"><span>Цена продавца</span><strong>${cash(npc.price)}</strong></div><p class="chat-intro">Предложите свою цену или выберите аргумент.</p><div class="offer-row"><input id="sellerOffer" type="number" min="1000" step="1000" value="${npc.offerPrice}" aria-label="Предложить цену" ${npc.mood<=0?"disabled":""}><button class="deal-primary" id="sellerSubmit" ${npc.mood<=0?"disabled":""}>Предложить</button></div><div class="price-steps">${[15,10,5].map(n=>`<button class="arg-step" data-seller-step="${n}" ${npc.mood<=0?"disabled":""}>−${n}%</button>`).join("")}</div><div class="arguments">${sellerArguments(c,npc).map(a=>`<button class="argbtn" data-seller-arg="${a.key}" ${npc.mood<=0||a.used?"disabled":""}><strong>${a.title}</strong><small>${a.used?"Уже использовано":a.subtitle}</small></button>`).join("")}</div></section></div>`:`<div class="buy-trade-heading"><div><h3>Торг с продавцом</h3><p>Запустите переговоры кнопкой «Начать торг» рядом с ценой автомобиля.</p></div></div>`;
     const saleInvestment=(c.buyPrice||c.asking)+prepCost,projectedProfit=price-saleInvestment,marketGap=c.market-dealPrice;
     const dealIndicators=buy
       ?`<div class="deal-indicator"><small>Рынок · ${c.region}</small><strong>${cash(c.market)}</strong></div><div class="deal-indicator"><small>${marketGap>=0?"Экономия к рынку":"Выше рынка"}</small><strong class="${marketGap>=0?"positive":"negative"}">${cash(Math.abs(marketGap))}</strong></div><div class="deal-indicator"><small>Отчёт по авто</small><strong class="${c.checked?"positive":"negative"}">${c.checked?"Проверено":"Не проверено"}</strong></div>`
@@ -1253,7 +1253,7 @@
     }
     if(npc){
       root.querySelector("#sellerSubmit").onclick=()=>submitOffer(npc,c,Number(root.querySelector("#sellerOffer").value),title);
-      root.querySelectorAll("[data-seller-step]").forEach(button=>button.onclick=()=>{const value=Math.round(npc.price*(1-Number(button.dataset.sellerStep)/100)/1000)*1000;root.querySelector("#sellerOffer").value=value});
+      root.querySelectorAll("[data-seller-step]").forEach(button=>button.onclick=()=>{const value=Math.max(npc.minPrice,Math.round(npc.price*(1-Number(button.dataset.sellerStep)/100)/1000)*1000);root.querySelector("#sellerOffer").value=value});
       root.querySelectorAll("[data-seller-arg]").forEach(button=>button.onclick=()=>applyArgument(npc,c,button.dataset.sellerArg));
       const chatColumn=root.querySelector(".seller-chat-column");
       if(chatColumn){
@@ -1266,10 +1266,13 @@
       const panel=root.querySelector("#sellerChat");if(panel)panel.scrollTop=panel.scrollHeight;
     }
   }
-  function sellerArguments(c){
-    const hasDefect=!!(c.defects.engine||c.defects.accident||c.defects.registration||c.defects.rolled);
-    return [
-      {key:"cash",title:"Наличка сегодня",subtitle:"Деньги готовы прямо сейчас",change:-.055,cost:4,valid:true},
+  function hasNegotiableDefect(c){
+    return !!(c.checked&&Array.isArray(c.knownDefects)&&c.knownDefects.some(issue=>/скручен|окрашен|следы ДТП|двигател|запрет/i.test(issue)));
+  }
+  function sellerArguments(c,npc=null){
+    const hasDefect=hasNegotiableDefect(c),used=npc&&Array.isArray(npc.usedArguments)?npc.usedArguments:[];
+    const argumentsList=[
+      {key:"cash",title:"Наличка сегодня",subtitle:c.urgent?"Продавцу нужны деньги, быстрая оплата":"Быстрый расчёт — небольшая уступка",change:c.urgent?-.045:-.025,cost:c.urgent?4:7,valid:true},
       {key:"defect",title:"Нашёл дефект",subtitle:"Указываю на конкретный изъян",change:hasDefect?-.09:-.02,cost:hasDefect?7:21,valid:hasDefect},
       {key:"walk",title:"Пойду смотреть другой",subtitle:"Ухожу — вернуть будет сложно",change:-.045,cost:18,valid:true},
       {key:"cheaper",title:"Видел дешевле",subtitle:"Есть альтернативные предложения",change:-.05,cost:8,valid:c.asking>c.market*.85},
@@ -1278,6 +1281,7 @@
       {key:"budget",title:"Мой бюджет ограничен",subtitle:"Называю максимальную сумму",change:-.045,cost:3,valid:true},
       {key:"history",title:"История обслуживания",subtitle:"Прошу документы на ТО",change:c.serviceHistory?-.015:-.045,cost:c.serviceHistory?12:6,valid:!c.serviceHistory}
     ];
+    return argumentsList.map(argument=>({...argument,used:used.includes(argument.key)}));
   }
   function beginSellerTrade(){
     const deal=activeDeal;if(!deal||deal.type!=="buy")return;
@@ -1285,7 +1289,9 @@
     if(!deal.npc){
       const names=["Денис","Игорь","Алексей","Сергей","Виктор"],characters=["Нервный","Хитрый","Спокойный","Принципиальный"];
       const name=pick(names),character=pick(characters);
-      deal.npc={type:"buy",id:c.id,name,character,price:c.asking,initial:c.asking,mood:100,budget:Math.round(c.market*.96),offerPrice:Math.round(c.asking*.9/1000)*1000,counterOffered:false,round:0,messages:[]};
+      const maxDiscount=(c.urgent||hasNegotiableDefect(c)) ? 0.2 : 0.15;
+      const minPrice=Math.min(c.asking,Math.max(Math.round(c.market*.92/1000)*1000,Math.round(c.asking*(1-maxDiscount)/1000)*1000));
+      deal.npc={type:"buy",id:c.id,name,character,price:c.asking,initial:c.asking,minPrice,mood:100,offerPrice:Math.max(minPrice,Math.round(c.asking*.9/1000)*1000),counterOffered:false,round:0,usedArguments:[],messages:[]};
       deal.npc.messages.push({by:"npc",text:"Слушаю вас. Если вопрос по цене — сначала смотрим состояние."},{by:"npc",text:`Ориентир такой: ${cash(c.asking)}. Машина своих денег стоит.`});
       if(c.mileage>120000)deal.npc.messages.push({by:"npc",text:`Пробег высокий: ${c.mileage.toLocaleString("ru-RU")} км. Учёл это в цене.`});
       if(!c.urgent)deal.npc.messages.push({by:"npc",text:"Модель ликвидная, сильно уступать не планирую."});
@@ -1323,7 +1329,7 @@
       if(!result||typeof result.reply!=="string"||result.reply.length>240)throw new Error("Сервер вернул некорректный ответ.");
       if(activeDeal!==deal||!document.querySelector("#modalRoot .modal"))return;
       deal.aiBusy=false;deal.chatDraft="";
-      const argument=sellerArguments(c).find(item=>item.key===result.intent);
+      const argument=sellerArguments(c,npc).find(item=>item.key===result.intent);
       if(argument){
         applyArgument(npc,c,argument.key,{playerText:message,npcText:result.reply});
       }else{
@@ -1441,33 +1447,46 @@
   }
   function applyArgument(npc,c,key,interaction=null){
     const deal=activeDeal;if(!deal||deal.npc!==npc||npc.mood<=0)return;
-    const arg=sellerArguments(c).find(item=>item.key===key);if(!arg)return;
+    const arg=sellerArguments(c,npc).find(item=>item.key===key);if(!arg)return;
+    if(!Array.isArray(npc.usedArguments))npc.usedArguments=[];
+    if(npc.usedArguments.includes(key)){
+      npc.round++;npc.mood=Math.max(0,npc.mood-8);
+      npc.messages.push({by:"player",text:interaction?interaction.playerText:`${arg.title}: ${arg.subtitle.toLowerCase()}.`},{by:"npc",text:"Мы уже обсуждали этот довод. Повторять его бесполезно."});
+      if(npc.mood===0)npc.messages.push({by:"npc",text:"Всё, не готов продолжать торг."});
+      deal.feedback="Этот довод уже использован — повторный нажим снижает терпение.";
+      save();sound();renderDealSheet();return;
+    }
+    npc.usedArguments.push(key);
     npc.round++;
     npc.messages.push({by:"player",text:interaction?interaction.playerText:`${arg.title}: ${arg.subtitle.toLowerCase()}.`});
     if(arg.valid){
       const change=arg.change+(Math.random()*.025-.01);
-      npc.price=Math.round(npc.price*(1+change)/1000)*1000;
+      const previousPrice=npc.price;
+      npc.price=Math.max(npc.minPrice,Math.round(npc.price*(1+change)/1000)*1000);
       npc.mood=Math.max(0,npc.mood-arg.cost+Math.round(state.perks.patience*3));
       npc.counterOffered=npc.mood>0;
-      npc.messages.push({by:"npc",text:interaction?interaction.npcText:`Довод услышал. Могу уступить до ${cash(npc.price)}.`});
-      deal.feedback="Аргумент сработал — цена продавца изменилась.";
+      const priceChanged=npc.price<previousPrice;
+      npc.messages.push({by:"npc",text:interaction?interaction.npcText:priceChanged?`Довод услышал. Могу уступить до ${cash(npc.price)}.`:`Ниже ${cash(npc.price)} уже не готов.`});
+      deal.feedback=priceChanged?"Аргумент сработал — цена продавца изменилась.":"Продавец достиг нижней границы цены.";
     }else{
       npc.mood=Math.max(0,npc.mood-arg.cost);
       npc.messages.push({by:"npc",text:interaction?interaction.npcText:"Не вижу оснований для скидки. Давайте обсуждать реальные факты."});
       deal.feedback="Аргумент не убедил продавца — настроение снизилось.";
     }
     if(npc.mood===0)npc.messages.push({by:"npc",text:"Всё, не готов продолжать торг."});
-    npc.offerPrice=Math.round(Math.min(npc.price,npc.price*.9)/1000)*1000;
+    npc.offerPrice=Math.max(npc.minPrice,Math.round(Math.min(npc.price,npc.price*.9)/1000)*1000);
     save();sound();renderDealSheet();
   }
   function submitOffer(npc,c,offer){
     const deal=activeDeal;if(!deal||deal.npc!==npc||npc.mood<=0)return;
     if(!Number.isFinite(offer)||offer<=0){notify("Введите корректную цену.");return}
     npc.round++;npc.messages.push({by:"player",text:`Предлагаю ${cash(offer)}.`});
-    const minimumAcceptablePrice=Math.min(npc.price,Math.max(1000,Math.round(npc.budget*.76/1000)*1000));
+    const minimumAcceptablePrice=npc.minPrice;
     const reasonable=offer<=npc.price&&offer>=minimumAcceptablePrice;
     npc.mood=Math.max(0,npc.mood-(reasonable?4:24)+state.perks.patience*3);
-    if(reasonable&&Math.random()<Math.min(.94,.48+npc.round*.14+npc.mood/240)){
+    const offerStrength=npc.price<=minimumAcceptablePrice?1:Math.max(0,Math.min(1,(offer-minimumAcceptablePrice)/(npc.price-minimumAcceptablePrice)));
+    const acceptanceChance=Math.min(.9,.18+offerStrength*.52+Math.min(npc.round,4)*.06+npc.mood*.0008);
+    if(reasonable&&Math.random()<acceptanceChance){
       if(state.balance<offer){deal.feedback="Продавец готов принять цену, но на покупку не хватает средств.";npc.messages.push({by:"npc",text:"По рукам, но проверьте баланс перед сделкой."});renderDealSheet();return}
       npc.messages.push({by:"npc",text:`Договорились за ${cash(offer)}.`});
       activeDeal=null;buyCar(c,offer);closeModal();sound(780);return;
@@ -1476,7 +1495,7 @@
     const counter=Math.max(minimumAcceptablePrice,npc.price-concession);
     if(counter>0)npc.price=Math.round(counter/1000)*1000;
     npc.counterOffered=npc.mood>0&&counter>0;
-    npc.offerPrice=Math.round(Math.min(npc.price,Math.max(offer,npc.price*.9))/1000)*1000;
+    npc.offerPrice=Math.max(npc.minPrice,Math.round(Math.min(npc.price,Math.max(offer,npc.price*.9))/1000)*1000);
     npc.messages.push({by:"npc",text:npc.mood?`Маловато. Моя встречная цена — ${cash(npc.price)}.`:"Всё, не готов продолжать торг."});
     deal.feedback=reasonable?"Продавец назвал встречную цену.":"Предложение слишком далеко от ожиданий продавца.";
     save();sound(320);renderDealSheet();
