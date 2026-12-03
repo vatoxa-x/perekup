@@ -1255,7 +1255,7 @@
     const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
     try{
       if(location.protocol==="file:")throw new Error("Запустите игру через npm run dev или откройте опубликованную версию.");
-      if(location.hostname.endsWith(".github.io"))throw new Error("AI-чат пока недоступен на статической версии GitHub Pages. Обычный торг работает.");
+      if(location.hostname.endsWith(".github.io"))throw new Error("AI-чат доступен в версии игры на Vercel. Обычный торг работает.");
       const response=await fetch("/api/negotiate",{
         method:"POST",
         headers:{"Content-Type":"application/json"},

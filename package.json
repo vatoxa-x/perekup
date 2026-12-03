@@ -6,7 +6,7 @@
     "build": "node scripts/build.mjs",
     "dev": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
-    "check": "node --check worker.js && node --check scripts/build.mjs",
+    "check": "node --check worker.js && node --check api/negotiate.js && node --check scripts/build.mjs",
     "test": "node --test"
   },
   "devDependencies": {
