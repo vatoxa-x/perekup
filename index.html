@@ -1,0 +1,1565 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f5f7">
+<title>Перекуп.ру — Рынок России</title>
+<style>
+:root{--blue:#1674e8;--blue-dark:#0759bd;--red:#e64949;--green:#138a55;--ink:#202631;--muted:#75808d;--line:#e4e8ee;--bg:#f4f5f7;--white:#fff;--shadow:0 6px 24px #17243b0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}button:disabled{opacity:.48;cursor:not-allowed}.wrap{max-width:1280px;margin:auto;padding:0 24px}.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.toprow{min-height:76px;display:flex;align-items:center;gap:22px}.logo{font-size:23px;font-weight:850;letter-spacing:-1px;color:#182435;white-space:nowrap}.logo em{font-style:normal;color:var(--blue)}.regionbox{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.regionbox select{border:0;background:transparent;color:var(--ink);font-weight:700;outline:0}.metrics{display:flex;align-items:center;gap:22px;margin-left:auto}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:14px;white-space:nowrap}.balance{color:var(--green)}.daybtn,.primary{background:var(--blue);color:white;padding:11px 16px;border-radius:10px;font-weight:750;transition:.15s}.daybtn:hover,.primary:hover{background:var(--blue-dark)}.outline{background:#fff;border:1px solid var(--line);color:var(--ink);padding:9px 13px;border-radius:9px;font-weight:650}.danger{background:#fff1f1;color:#c53535;padding:9px 13px;border-radius:9px;font-weight:700}.smallbtn{padding:8px 11px;font-size:13px}.main{padding-top:27px;padding-bottom:60px}.hero{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px}.hero h1{font-size:30px;letter-spacing:-1px;margin:0 0 5px}.hero p{margin:0;color:var(--muted)}.count{font-size:14px;color:var(--muted);white-space:nowrap}.count b{color:var(--ink)}.quicknav{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:20px 0}.navtile{background:#fff;border:1px solid var(--line);border-radius:13px;text-align:left;padding:14px 16px;box-shadow:var(--shadow);color:var(--ink);transition:.15s}.navtile:hover,.navtile.active{border-color:#9fc6fb;box-shadow:0 5px 20px #1674e81c}.navtile.active{background:#f5f9ff}.navtile.locked{background:#f5f6f8;border-style:dashed;color:#737e8b}.navtile.locked .navicon{filter:grayscale(1)}.navicon{font-size:22px;display:block;margin-bottom:5px}.navtile strong{font-size:14px;display:block}.navtile span:last-child{font-size:11px;color:var(--muted)}.filters{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr auto;gap:10px;margin-bottom:18px}.field{display:flex;flex-direction:column;gap:4px}.field label{font-size:11px;color:var(--muted);font-weight:650}.field select,.field input{width:100%;height:39px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:#fff;color:var(--ink);outline-color:#a6cafa}.filterreset{align-self:end;height:39px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.carcard,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}.carvisual{height:184px;position:relative;background:linear-gradient(150deg,#edf2f8,#dce5ef);overflow:hidden}.carvisual svg{width:100%;height:100%;display:block}.badges{position:absolute;top:11px;left:11px;display:flex;gap:6px;flex-wrap:wrap}.badge{background:#fff;color:#445164;border-radius:5px;padding:4px 7px;font-size:10px;font-weight:750;box-shadow:0 2px 6px #0001}.badge.hot{color:#c93333;background:#fff2f0}.badge.good{color:#117348;background:#eafff3}.cardbody{padding:14px}.cardbody h3{margin:0 0 6px;font-size:17px}.meta{color:var(--muted);font-size:12px}.pricearea{display:flex;justify-content:space-between;align-items:end;margin:11px 0}.price{font-size:22px;font-weight:850;letter-spacing:-.7px}.market{font-size:11px;color:var(--muted);text-align:right}.market b{display:block;color:#434f5e;font-size:13px}.cardactions{display:flex;gap:8px}.cardactions button{flex:1}.pill{display:inline-flex;padding:5px 9px;border-radius:20px;background:#eef5ff;color:#1768c4;font-size:12px;font-weight:700}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:20px 0 14px}.sectionhead h2{margin:0;font-size:23px}.muted{color:var(--muted)}.empty{padding:45px 20px;text-align:center;color:var(--muted);background:#fff;border-radius:14px;border:1px solid var(--line)}.statsrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.statbox{padding:16px;background:#fff;border:1px solid var(--line);border-radius:12px}.statbox small{color:var(--muted);display:block}.statbox strong{font-size:21px;display:block;margin-top:3px}.garagegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.garagecard .carvisual{height:160px}.garagecard .cardbody{padding:16px}.worklist{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.worklist button{font-size:12px}.garage-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.auctiongrid,.careergrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.auctioncard,.careerbox{padding:18px}.auctioncard h3,.careerbox h3{margin:0 0 6px}.quest{padding:12px;border:1px solid var(--line);border-radius:10px;margin:9px 0}.questtop{display:flex;justify-content:space-between;gap:10px}.progress{height:7px;background:#edf0f4;border-radius:9px;margin-top:9px;overflow:hidden}.progress i{height:100%;background:var(--blue);display:block}.perk{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.notice{padding:12px 14px;border-radius:10px;background:#fff8e6;color:#805b09;margin-bottom:14px}.level-overview{padding:20px;background:linear-gradient(120deg,#f5f9ff,#fff);margin-bottom:14px}.level-overview h3{margin:0 0 5px}.level-overview .progress{height:10px;background:#e6edf6}.level-overview .progress i{background:linear-gradient(90deg,#3485ef,#62b5f3)}.levels-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.level-card{padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff}.level-card.current{border-color:#3987e6;box-shadow:0 0 0 2px #3987e61a}.level-card.complete{border-color:#a9dfbf;background:#f8fffb}.level-card.locked{background:#f8f9fb}.level-card h3{margin:4px 0 8px;font-size:18px}.level-card p{margin:5px 0;color:#586579;font-size:13px}.level-card .level-mark{font-size:11px;font-weight:800;color:#3972b2;text-transform:uppercase;letter-spacing:.04em}.level-card.complete .level-mark{color:#138a55}.level-card.locked .level-mark{color:#8590a0}.level-pay{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12px}.level-action{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding:16px}.level-action .primary{white-space:nowrap}.feature-lock{text-align:center;padding:40px 20px}.feature-lock .lock-icon{font-size:44px}.feature-lock h2{margin:6px 0}.feature-lock p{color:var(--muted)}.toast{position:fixed;right:20px;bottom:20px;background:#202936;color:#fff;padding:13px 17px;border-radius:11px;z-index:15;box-shadow:0 8px 30px #0003;opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none;max-width:min(400px,calc(100vw - 40px))}.toast.show{opacity:1;transform:translateY(0)}.modalback{position:fixed;inset:0;background:#10182788;z-index:10;display:grid;place-items:center;padding:15px}.modal{width:min(600px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 70px #0004}.modalhead{display:flex;justify-content:space-between;align-items:start;gap:15px}.modalhead h2{margin:0 0 5px}.close{background:#f1f3f6;border-radius:50%;width:32px;height:32px;font-size:20px}.modalbody{margin-top:16px}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.dialogline{background:#f4f6f9;padding:12px;border-radius:10px;margin:12px 0}.arguments{display:grid;gap:8px}.argbtn{text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}.argbtn:hover{border-color:#9fc6fb;background:#f6faff}.mood{height:9px;background:#eee;border-radius:10px;overflow:hidden;margin:6px 0 3px}.mood i{display:block;height:100%;background:#20a66b;transition:width .2s}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modal .field{margin:10px 0}.inline{display:flex;gap:8px;align-items:center}.inline input{flex:1}.footerhint{font-size:11px;color:var(--muted);margin-top:15px}.mobilehide{display:block}
+@media(max-width:900px){.toprow{gap:12px;flex-wrap:wrap;padding:10px 0}.metrics{gap:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:repeat(2,1fr)}.filterreset{grid-column:span 2}.hero h1{font-size:25px}}
+@media(max-width:600px){.wrap{padding:0 13px}.toprow{gap:8px}.logo{font-size:20px}.regionbox{order:3;width:100%}.metrics{margin-left:auto;gap:9px}.metric strong{font-size:12px}.metric small{font-size:9px}.daybtn{padding:9px 10px;font-size:12px}.metric:nth-child(3){display:none}.main{padding-top:18px}.hero{align-items:flex-start;display:block}.hero h1{font-size:23px}.count{margin-top:10px}.quicknav{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:15px 0}.navtile{padding:9px 5px;text-align:center}.navicon{font-size:19px;margin-bottom:2px}.navtile strong{font-size:10px}.navtile span:last-child{display:none}.filters{padding:10px;gap:8px}.field select,.field input{font-size:12px;padding:0 6px}.grid,.garagegrid,.auctiongrid,.careergrid,.levels-grid{grid-template-columns:1fr}.carvisual{height:190px}.statsrow{grid-template-columns:repeat(2,1fr)}.sectionhead h2{font-size:20px}.mobilehide{display:none}.garage-info{align-items:flex-start;gap:8px;flex-direction:column}.level-action{align-items:stretch;flex-direction:column}.level-action .primary{width:100%}}
+.carvisual img{width:100%;height:100%;display:block;object-fit:cover}
+.photo-credit{position:absolute;right:8px;bottom:7px;padding:3px 6px;background:#121518b8;color:#fff;text-decoration:none;font-size:9px;border-radius:3px}
+.photo-credit:hover{background:#121518e8}
+.deal-sheet{width:min(860px,100%);height:min(740px,94vh);max-height:94vh;padding:0;background:#121518;color:#e8e9eb;border:1px solid #2a2f37;border-radius:6px;display:flex;flex-direction:column}
+.deal-sheet .modalhead{padding:13px 18px;border-bottom:1px solid #2a2f37;flex:none}
+.deal-sheet .modalhead h2{font-size:17px;margin:0;color:#f3efeA}
+.deal-sheet .close{background:#1a1e24;color:#e8e9eb;border:1px solid #2a2f37;border-radius:4px}
+.deal-sheet .modalbody{margin:0;padding:14px 18px;min-width:0;min-height:0;overflow:auto;flex:1}
+.deal-sheet .modalfoot{position:sticky;bottom:0;background:#121518;border-top:1px solid #2a2f37;margin:0;padding:12px 18px;flex:none;display:grid;grid-template-columns:auto 1fr}
+.deal-sheet .deal-summary{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;border-bottom:1px solid #2a2f37;padding-bottom:15px}
+.deal-sheet .deal-photo{height:230px;min-width:0;position:relative;overflow:hidden;background:#1a1e24;border:1px solid #2a2f37}
+.deal-sheet .deal-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.deal-sheet .deal-copy h3{margin:0 0 7px;font-size:24px}
+.deal-sheet .deal-price{font-size:32px;font-weight:850;margin:10px 0 2px;color:#f3efea}
+.deal-sheet .deal-copy p,.deal-sheet .inspection-block p{color:#a5abb2;font-size:12px}
+.deal-sheet .deal-secondary,.deal-sheet .accordion-toggle,.deal-sheet .argbtn,.deal-sheet .outline,.deal-sheet .arg-step{background:#1a1e24;color:#e5e7ea;border:1px solid #2a2f37;border-radius:4px;transition:background .16s,border-color .16s}
+.deal-sheet .deal-secondary:hover,.deal-sheet .accordion-toggle:hover,.deal-sheet .argbtn:hover,.deal-sheet .outline:hover,.deal-sheet .arg-step:hover{background:#242a32;border-color:#626c78}
+.deal-sheet .deal-primary,.deal-sheet .primary{background:#f3efea;color:#151719;border:1px solid #f3efea;border-radius:4px;font-weight:800}
+.deal-sheet .deal-primary:hover,.deal-sheet .primary:hover{background:#fffaf4}
+.deal-sheet .deal-secondary,.deal-sheet .deal-primary{padding:10px 14px;font-weight:750}
+.deal-sheet .inspection-block{padding:13px 0;border-bottom:1px solid #2a2f37}
+.deal-sheet .inspection-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.deal-sheet .accordion{border-bottom:1px solid #2a2f37}
+.deal-sheet .accordion-toggle{width:100%;border:0;border-radius:0;text-align:left;background:transparent;padding:13px 0;display:flex;justify-content:space-between;color:#b9bec5}
+.deal-sheet .accordion-content{display:none;padding:0 0 12px;color:#d4d7dc;font-size:13px}
+.deal-sheet .accordion.open .accordion-content{display:block}
+.deal-sheet .deal-balance{grid-column:1/-1;display:flex;justify-content:space-between;color:#b9bec5;font-size:11px;padding-bottom:9px}
+.deal-sheet .deal-balance strong{color:#f3efea}
+.deal-sheet .modalfoot .outline{padding:10px 16px}
+.deal-sheet .deal-primary{min-height:42px}
+.deal-sheet .field label,.deal-sheet label{color:#abb1b9}
+.deal-sheet .field input{background:#252a31;border-color:#373e48;color:#f3efea;border-radius:4px}
+.deal-sheet .chat-panel{height:180px;overflow:auto;background:#15191e;border:1px solid #2a2f37;padding:10px;border-radius:4px;margin:10px 0}
+.deal-sheet .dialogline{background:#1a1e24;border:1px solid #2a2f37;border-radius:4px;color:#e5e7ea}
+.deal-sheet .mood{background:#2a2f37}
+.deal-sheet .mood i{background:#7bd0a1}
+.deal-sheet .argbtn{color:#e5e7ea}
+.deal-sheet .modalbody>p,.deal-sheet .modalbody li{color:#d2d6dc}
+.deal-sheet .chat-message{max-width:85%;padding:8px 10px;margin:6px 0;border:1px solid #353b44;background:#1a1e24;border-radius:5px;font-size:12px}
+.deal-sheet .chat-message.player{margin-left:auto;background:#282722;border-color:#6e6658}
+.deal-sheet .chat-message strong{display:block;color:#aeb5bd;font-size:10px;margin-bottom:3px}
+.deal-sheet .buyer-heading{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.deal-sheet .seller-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:8px}
+.deal-sheet .seller-status{color:#7bd0a1;font-size:12px;font-weight:700}
+.deal-sheet .buyer-heading .mood{background:#2a2f37}
+.deal-sheet .buyer-heading .mood i{background:#7bd0a1}
+.deal-sheet .arguments{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+.deal-sheet .argbtn{text-align:left;padding:9px;font-size:11px;min-height:62px}
+.deal-sheet .argbtn strong,.deal-sheet .argbtn small{display:block}
+.deal-sheet .argbtn small{color:#aab0b8;margin-top:4px;font-size:10px}
+.deal-sheet .price-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:7px}
+.deal-sheet .arg-step{padding:9px;font-weight:750}
+.deal-sheet .buyer-message{color:#f3efea;margin:8px 0}
+.deal-sheet .chat-intro{font-size:12px;color:#aeb5bd}
+.deal-sheet .offer-row{display:flex;gap:7px}
+.deal-sheet .offer-row input{min-width:0;flex:1;background:#252a31;border:1px solid #373e48;border-radius:4px;color:#f3efea;padding:9px 10px}
+.deal-sheet .sale-listing-panel{margin:13px 0;padding:13px;border:1px solid #2a2f37;background:#15191e;border-radius:4px}
+.deal-sheet .sale-listing-panel .field{margin:0}
+.deal-sheet .sale-listing-panel p{margin:8px 0 0;color:#a5abb2;font-size:12px}
+.deal-sheet .buyer-chat-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:12px;margin-top:12px;align-items:start}
+.deal-sheet .buyer-chat-column,.deal-sheet .buyer-offer-panel{min-width:0;padding:12px;border:1px solid #2a2f37;border-radius:4px;background:#15191e}
+.deal-sheet .buyer-chat-label{margin-bottom:8px;color:#aeb5bd;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.04em}
+.deal-sheet .buyer-chat-column .chat-panel{height:min(420px,50vh);min-height:210px;margin:0}
+.deal-sheet .buyer-offer-panel .chat-intro{margin:0 0 10px}
+.deal-sheet .buyer-current-offer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:10px;border:1px solid #353b44;border-radius:4px;background:#1a1e24;color:#aeb5bd;font-size:12px}
+.deal-sheet .buyer-current-offer strong{color:#f3efea;font-size:17px}
+.deal-sheet .buyer-offer-panel .arguments{grid-template-columns:repeat(2,minmax(0,1fr))}
+.deal-sheet .buyer-offer-panel .buyer-message{padding:9px;border:1px solid #353b44;border-radius:4px;background:#1a1e24}
+.deal-sheet .buy-trade-section{margin-top:14px;padding:14px;border:1px solid #2a2f37;border-radius:4px;background:#15191e}
+.deal-sheet .buy-trade-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.deal-sheet .buy-trade-heading h3{margin:0;color:#f3efea;font-size:16px}
+.deal-sheet .buy-trade-heading p{margin:4px 0 0;color:#a5abb2;font-size:12px}
+.deal-sheet .seller-chat-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:12px;margin-top:12px;align-items:start}
+.deal-sheet .seller-chat-column,.deal-sheet .seller-offer-panel{min-width:0;padding:12px;border:1px solid #2a2f37;border-radius:4px;background:#121518}
+.deal-sheet .seller-chat-label{margin-bottom:8px;color:#aeb5bd;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.04em}
+.deal-sheet .seller-chat-column .chat-panel{height:min(420px,50vh);min-height:210px;margin:0}
+.deal-sheet .seller-offer-panel .arguments{grid-template-columns:repeat(2,minmax(0,1fr))}
+.deal-sheet .seller-current-offer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:10px;border:1px solid #353b44;border-radius:4px;background:#1a1e24;color:#aeb5bd;font-size:12px}
+.deal-sheet .seller-current-offer strong{color:#f3efea;font-size:17px}
+.deal-sheet .seller-offer-panel .chat-intro{margin:0 0 10px}
+.deal-sheet .seller-offer-panel .buyer-message{padding:9px;border:1px solid #353b44;border-radius:4px;background:#1a1e24}
+@media(max-width:600px){.deal-sheet .seller-chat-layout{grid-template-columns:1fr}.deal-sheet .seller-chat-column .chat-panel{height:180px;min-height:160px}}
+.garagecard .carvisual{height:180px}
+.garagecard .sale-status{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.garagecard .sale-status .badge{background:#e8f4ec;color:#247448;box-shadow:none}
+.garagecard .sale-status .badge.waiting{background:#fff4dc;color:#805d14}
+.garagecard .worklist button[data-sell]{font-weight:800}
+@media(max-width:600px){.deal-sheet{height:96vh;max-height:96vh}.deal-sheet .modalhead{padding:10px 12px}.deal-sheet .modalbody{padding:11px 12px}.deal-sheet .modalfoot{padding:9px 12px;grid-template-columns:auto 1fr}.deal-sheet .deal-summary{grid-template-columns:1fr;gap:10px}.deal-sheet .deal-photo{height:180px}.deal-sheet .deal-copy h3{font-size:20px}.deal-sheet .deal-price{font-size:27px}.deal-sheet .arguments{grid-template-columns:repeat(2,minmax(0,1fr))}.deal-sheet .chat-panel{height:145px}.deal-sheet .buyer-chat-layout{grid-template-columns:1fr}.deal-sheet .buyer-chat-column .chat-panel{height:180px;min-height:160px}}
+.quicknav .navtile{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;column-gap:12px;row-gap:3px;min-height:82px;padding:12px 15px;border:1px solid #d8e0ea;border-radius:12px;background:linear-gradient(180deg,#fff,#fafcff);box-shadow:0 2px 8px #1a2b430d;text-align:left;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease}
+.quicknav .navtile:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 4px 4px 0;background:#dce5f1}
+.quicknav .navtile:hover{transform:translateY(-2px);border-color:#9bbff0;box-shadow:0 7px 18px #1674e81a}
+.quicknav .navtile.active{background:#f2f7ff;border-color:#8fb9ef;box-shadow:0 5px 16px #1674e81a}
+.quicknav .navtile.active:before{background:#1674e8}
+.quicknav .navtile:focus-visible{outline:3px solid #91bdf5;outline-offset:2px}
+.quicknav .navicon{grid-row:1/3;align-self:center;display:grid;place-items:center;width:44px;height:44px;margin:0;border-radius:12px;background:#edf4fd;font-size:21px}
+.quicknav .navtile:nth-child(2) .navicon{background:#fff3e7}
+.quicknav .navtile:nth-child(3) .navicon{background:#e9f7f2}
+.quicknav .navtile:nth-child(4) .navicon{background:#f2edff}
+.quicknav .navtile:nth-child(5) .navicon{background:#eaf5ff}
+.quicknav .navtile strong{font-size:14px;line-height:1.2}
+.quicknav .navtile span:last-child{color:#66758a;font-size:11px;font-weight:550;line-height:1.25}
+@media(max-width:600px){.quicknav{gap:6px}.quicknav .navtile{grid-template-columns:1fr;grid-template-rows:auto auto;justify-items:center;row-gap:4px;min-height:68px;padding:8px 3px 9px;text-align:center}.quicknav .navtile:before{left:22%;right:22%;top:auto;bottom:0;width:auto;height:3px;border-radius:4px 4px 0 0}.quicknav .navicon{grid-row:auto;width:28px;height:28px;border-radius:9px;font-size:15px}.quicknav .navtile strong{font-size:10px;line-height:1.1}.quicknav .navtile span:last-child{display:none}}
+.auctiongrid{grid-template-columns:minmax(0,1.35fr) minmax(310px,.9fr);align-items:stretch}
+.auctioncard.auction-live{padding:0;overflow:hidden}
+.auction-live-layout{display:grid;grid-template-columns:minmax(230px,.92fr) minmax(0,1fr);min-height:430px;height:100%}
+.auction-photo{position:relative;min-height:430px;overflow:hidden;background:linear-gradient(145deg,#dce8f4,#aabbd0)}
+.auction-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.auction-info{display:flex;flex-direction:column;justify-content:center;padding:20px;min-width:0}
+.auction-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.auction-live-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:20px;background:#fff0ee;color:#bc3f37;font-size:10px;font-weight:850;letter-spacing:.04em}
+.auction-live-badge i{width:7px;height:7px;border-radius:50%;background:#df554d;box-shadow:0 0 0 3px #df554d25}
+.auction-info h3,.blind-content h3,.auction-empty h3{margin:0 0 5px;font-size:23px;line-height:1.2}
+.auction-car-meta{margin:0;color:#6b7787;font-size:12px;line-height:1.65}
+.auction-clock{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:12px;color:#66758a}
+.auction-clock strong{font-size:16px}
+.auction-progress{height:5px;margin:6px 0 14px;background:#edf0f4;border-radius:10px;overflow:hidden}
+.auction-progress i{display:block;height:100%;background:linear-gradient(90deg,#f3a347,#e44848);transition:width .5s linear}
+.auction-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.auction-numbers>div{min-width:0;padding:9px 8px;border:1px solid #e6ebf1;border-radius:8px;background:#fafbfd}
+.auction-numbers small,.blind-pricebox small{display:block;color:#6f7b8b;font-size:10px;line-height:1.25}
+.auction-numbers strong{display:block;margin-top:4px;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.auction-positive{color:#168052}
+.auction-negative{color:#c34343}
+.auction-lead{margin:12px 0 10px;padding:9px 10px;border-radius:7px;background:#fff6e8;color:#8a5b12;font-size:12px;font-weight:750}
+.auction-lead.is-player{background:#eaf8f0;color:#14764a}
+.auction-actions,.blind-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+.auction-actions button,.blind-actions button{min-height:42px}
+.auction-footnote{display:block;margin-top:9px;color:#7a8492;font-size:10px}
+.auction-empty{min-height:430px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:28px}
+.auction-empty-icon{display:grid;place-items:center;width:58px;height:58px;margin-bottom:16px;border-radius:16px;background:#fff3e5;font-size:28px}
+.auction-empty .auction-live-badge{margin-bottom:13px;background:#eaf8f0;color:#197449}
+.auction-empty .auction-live-badge i{background:#29a36a;box-shadow:0 0 0 3px #29a36a25}
+.auction-empty p{max-width:430px;color:#66758a}
+.auction-rules{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.auction-rules span{padding:7px 9px;border:1px solid #e4e9ef;border-radius:7px;color:#5e6b7b;font-size:11px}
+.auction-rules b{color:#1674e8;margin-right:4px}
+.auction-empty .primary{min-height:44px;padding:0 18px}
+.blind-auction-card{padding:0;overflow:hidden}
+.blind-photo{height:218px;position:relative;overflow:hidden;background:linear-gradient(135deg,#dfe6ef,#b8c5d5)}
+.blind-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.blind-photo.sealed img{filter:blur(13px) brightness(.66);transform:scale(1.12)}
+.blind-photo.sealed .photo-credit{display:none}
+.blind-cover{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:linear-gradient(140deg,#17263b66,#17263bd9);color:#fff;font-size:10px;font-weight:800;letter-spacing:.12em}
+.blind-cover b{display:grid;place-items:center;width:54px;height:54px;border:1px solid #ffffff80;border-radius:50%;font-size:30px}
+.blind-content{padding:17px 18px 18px}
+.blind-content .auction-card-top{margin-bottom:8px}
+.blind-content h3{font-size:20px}
+.blind-content .auction-car-meta{min-height:40px}
+.blind-pricebox{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;margin:13px 0;padding:11px 12px;border:1px solid #e5eaf0;border-radius:8px;background:#f8fafc}
+.blind-pricebox small{grid-column:1/-1}
+.blind-pricebox strong{font-size:20px}
+.blind-pricebox span{color:#738093;font-size:10px;text-align:right}
+@media(max-width:900px){.auctiongrid{grid-template-columns:1fr}.auction-live-layout{grid-template-columns:minmax(260px,.95fr) minmax(0,1fr)}}
+@media(max-width:600px){.auction-live-layout{grid-template-columns:1fr;min-height:0}.auction-photo{min-height:0;height:210px}.auction-info{padding:15px}.auction-info h3{font-size:21px}.auction-numbers{gap:5px}.auction-numbers>div{padding:8px 6px}.auction-numbers strong{font-size:12px}.auction-empty{min-height:340px;padding:20px}.blind-photo{height:190px}.blind-content{padding:15px}.blind-actions{grid-template-columns:1fr}.auction-actions{grid-template-columns:1fr auto}}
+.quicknav{grid-template-columns:repeat(6,minmax(0,1fr))}
+.quicknav .navtile:nth-child(4) .navicon{background:#fff0eb}
+.quicknav .navtile:nth-child(5) .navicon{background:#f2edff}
+.quicknav .navtile:nth-child(6) .navicon{background:#eaf5ff}
+.casino-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(290px,.8fr);gap:15px;align-items:stretch}
+.casino-machine{padding:24px;background:radial-gradient(ellipse at 50% 0,#263954 0,#172334 45%,#111925 100%);border-color:#26364b;color:#f4f7fb}
+.casino-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#b9c9dd;font-size:11px;font-weight:800;letter-spacing:.08em}
+.casino-wallet{color:#8ce0b1;letter-spacing:0}
+.casino-machine h3{margin:18px 0 4px;font-size:25px}
+.casino-intro{margin:0;color:#aab8ca;font-size:13px}
+.casino-reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 12px}
+.casino-reel{position:relative;display:grid;place-items:center;min-height:104px;overflow:hidden;border:1px solid #d5deeb;border-bottom:4px solid #aebbd0;border-radius:12px;background:linear-gradient(180deg,#fff,#eaf0f8);box-shadow:0 7px 18px #0003}
+.casino-symbol-art{display:block;width:76%;height:auto;max-height:86px;filter:drop-shadow(0 5px 5px #1c283733)}
+.casino-reel.spinning{animation:casinoReelGlow .16s ease-in-out infinite alternate}
+.casino-reel.spinning .casino-symbol-art{animation:casinoSymbolJitter .1s linear infinite alternate}
+.casino-reel.stopped .casino-symbol-art{animation:casinoSymbolStop .32s cubic-bezier(.2,.8,.2,1) both}
+.casino-reel.match{border-color:#f1c96e;box-shadow:0 0 18px #ffd87999,inset 0 0 15px #ffd87955}
+.casino-result.win{animation:casinoWinPulse 1s ease-in-out 2}
+.roulette-wheel{transition:transform 3s cubic-bezier(.08,.72,.12,1)}
+.roulette-wheel.spinning{will-change:transform}
+@keyframes casinoReelGlow{to{border-color:#f5cf77;box-shadow:0 0 18px #ffd879bb}}
+@keyframes casinoSymbolJitter{to{transform:translateY(-4px) rotate(3deg);filter:blur(1.3px)}}
+@keyframes casinoSymbolStop{0%{transform:translateY(-10px) scale(.8);opacity:.5}75%{transform:translateY(2px) scale(1.08);opacity:1}100%{transform:translateY(0) scale(1)}}
+@keyframes casinoWinPulse{50%{box-shadow:0 0 24px #70e4a866;transform:scale(1.01)}}
+.casino-result{min-height:44px;display:flex;align-items:center;margin-bottom:14px;padding:10px 12px;border:1px solid #35445a;border-radius:8px;background:#192536;color:#d4deeb;font-size:13px;font-weight:700}
+.casino-result.win{border-color:#33845e;background:#17382d;color:#a5f0c3}
+.casino-result.loss{border-color:#80534d;background:#382522;color:#ffc1b8}
+.casino-controls{display:grid;grid-template-columns:minmax(160px,1fr) auto;gap:10px;align-items:end}
+.casino-controls .field{margin:0}
+.casino-controls .field label{color:#b8c5d5}
+.casino-controls .field input{height:42px;border:1px solid #45566d;border-radius:7px;background:#0f1722;color:#fff;padding:0 11px}
+.casino-presets{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.casino-chip{padding:7px 9px;border:1px solid #46566b;border-radius:7px;background:#202e40;color:#e3eaf3;font-size:11px;font-weight:750}
+.casino-chip:hover{background:#2c4059;border-color:#7892b1}
+.casino-spin{grid-column:1/-1;min-height:45px}
+.casino-disclaimer{margin:13px 0 0;color:#8f9eb1;font-size:10px}
+.casino-side{padding:20px}
+.casino-side-head{display:flex;align-items:center;gap:11px;margin-bottom:17px}
+.casino-side-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#eff5ff;font-size:20px}
+.casino-side-head h3{margin:0;font-size:17px}
+.casino-side-head p{margin:2px 0 0;color:#738093;font-size:11px}
+.casino-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.casino-stats>div{padding:11px;border:1px solid #e6ebf1;border-radius:8px;background:#fafbfd}
+.casino-stats small{display:block;color:#718093;font-size:10px}
+.casino-stats strong{display:block;margin-top:3px;font-size:15px;overflow-wrap:anywhere}
+.casino-rules{margin-top:17px;padding-top:13px;border-top:1px solid #e8ecf1}
+.casino-rules h4{margin:0 0 8px;font-size:13px}
+.casino-rules>div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;color:#657386;font-size:12px}
+.casino-rules b{color:#26364b}
+.casino-record{margin-top:12px;padding:11px;border-radius:8px;background:#fff7e8;color:#85601c;font-size:12px}
+.casino-record strong{float:right;color:#5d4312}
+@media(max-width:900px){.quicknav{grid-template-columns:repeat(3,minmax(0,1fr))}.casino-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.casino-machine{padding:17px}.casino-machine h3{font-size:22px}.casino-reels{gap:7px;margin:16px 0 10px}.casino-reel{min-height:82px;font-size:34px}.casino-controls{grid-template-columns:1fr}.casino-presets{justify-content:flex-start}.casino-spin{grid-column:auto}.casino-side{padding:16px}}
+.casino-mode-switch{display:flex;gap:8px;margin:-5px 0 12px}
+.casino-mode{padding:9px 15px;border:1px solid #d8e0ea;border-radius:8px;background:#fff;color:#405066;font-weight:750;transition:.15s}
+.casino-mode:hover{border-color:#9bbff0;background:#f5f9ff}
+.casino-mode.active{border-color:#26364b;background:#202f44;color:#fff;box-shadow:0 3px 10px #17243b1a}
+.roulette-play{display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;align-items:center;margin:20px 0 14px}
+.roulette-wheel-wrap{text-align:center}
+.roulette-wheel{position:relative;display:grid;place-items:center;width:196px;height:196px;margin:auto;border:7px solid #c9a45b;border-radius:50%;box-shadow:0 8px 20px #0005,inset 0 0 0 3px #f4d98e}
+.roulette-pointer{position:absolute;z-index:2;top:-3px;left:50%;width:0;height:0;transform:translateX(-50%);border-left:8px solid transparent;border-right:8px solid transparent;border-top:16px solid #fff1bd;filter:drop-shadow(0 1px 2px #0008)}
+.roulette-center{display:flex;flex-direction:column;align-items:center;justify-content:center;width:88px;height:88px;border:4px solid #d5b875;border-radius:50%;background:#101a28;color:#fff}
+.roulette-center small{font-size:8px;letter-spacing:.1em;color:#d4deeb}
+.roulette-center strong{font-size:30px;line-height:1.1}
+.roulette-center span{font-size:8px;font-weight:800;letter-spacing:.08em}
+.roulette-center.result-red{background:#a8323c}
+.roulette-center.result-black{background:#111821}
+.roulette-center.result-green{background:#14744c}
+.roulette-caption{margin:9px 0 0;color:#aab8ca;font-size:11px}
+.roulette-pick{display:flex;flex-direction:column;gap:8px}
+.roulette-pick>label{color:#c3cfde;font-size:12px;font-weight:750}
+.roulette-pick select,.roulette-number-field input{width:100%;height:42px;padding:0 10px;border:1px solid #45566d;border-radius:7px;background:#0f1722;color:#fff}
+.roulette-number-field{margin:0}
+.roulette-number-field label{color:#b8c5d5}
+.roulette-paytable{display:grid;gap:7px;margin-top:5px;color:#b5c2d2;font-size:11px}
+.roulette-paytable span{display:flex;justify-content:space-between;gap:12px}
+.roulette-paytable b{color:#f3d48f}
+.roulette-paytable small{color:#8f9eb1}
+@media(max-width:600px){.casino-mode-switch{margin:0 0 10px}.casino-mode{flex:1;padding:9px 7px}.roulette-play{grid-template-columns:1fr;gap:12px;margin:14px 0}.roulette-wheel{width:174px;height:174px}.roulette-center{width:78px;height:78px}.roulette-center strong{font-size:27px}.roulette-caption{margin-top:6px}.roulette-pick{gap:7px}}
+@media(prefers-reduced-motion:reduce){.casino-reel.spinning,.casino-reel.spinning .casino-symbol-art,.casino-reel.stopped .casino-symbol-art,.casino-result.win{animation:none}.roulette-wheel{transition:none}}
+.deal-sheet{width:min(1040px,100%);height:calc(100vh - 30px);max-height:calc(100vh - 30px);border-radius:10px}
+.deal-sheet .modalhead{padding:15px 22px;background:#171b20}
+.deal-sheet .modalhead h2{font-size:16px;letter-spacing:.02em}
+.deal-sheet .modalbody{padding:9px 16px;background:#101316;scrollbar-width:none}
+.deal-sheet .modalbody::-webkit-scrollbar{width:0;height:0}
+.deal-sheet .modalfoot{padding:9px 16px;background:#171b20;grid-template-columns:minmax(0,1fr) auto minmax(0,2fr);align-items:center;gap:9px}
+.deal-sheet .deal-workspace{display:grid;gap:7px;min-width:0}
+.deal-sheet .deal-overview{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:10px;min-width:0}
+.deal-sheet .deal-overview-photo{height:190px;min-width:0;position:relative;overflow:hidden;border:1px solid #303741;border-radius:7px;background:#1a1e24}
+.deal-sheet .deal-overview-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.deal-sheet .deal-overview-panel{min-width:0;padding:11px;border:1px solid #303741;border-radius:7px;background:linear-gradient(145deg,#191e24,#14181d)}
+.deal-sheet .deal-kicker{display:flex;align-items:center;gap:7px;color:#9eabb9;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.deal-sheet .deal-kicker i{width:8px;height:8px;border-radius:50%;background:#79cba0}
+.deal-sheet .deal-overview-panel h3{margin:5px 0 2px;color:#f3efea;font-size:19px;line-height:1.2}
+.deal-sheet .deal-overview-panel .meta{line-height:1.4;font-size:10px}
+.deal-sheet .deal-price-card{display:flex;justify-content:space-between;align-items:center;gap:9px;margin:8px 0;padding:8px 10px;border:1px solid #363d47;border-radius:6px;background:#101316}
+.deal-sheet .deal-price-card small,.deal-sheet .deal-indicator small{display:block;color:#aab2bd;font-size:9px}
+.deal-sheet .deal-price{margin:2px 0 0;color:#f3efea;font-size:25px;font-weight:850;letter-spacing:-.04em}
+.deal-sheet .deal-assessment{max-width:145px;padding:7px 9px;border:1px solid #373f49;border-radius:5px;color:#c6cbd2;font-size:10px;font-weight:750;text-align:center}
+.deal-sheet .deal-indicators{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.deal-sheet .deal-indicator{min-width:0;padding:6px 7px;border:1px solid #303741;border-radius:5px;background:#191e24}
+.deal-sheet .deal-indicator strong{display:block;margin-top:2px;color:#f0f1f3;font-size:11px;line-height:1.2;overflow-wrap:anywhere}
+.deal-sheet .deal-indicator strong.positive{color:#8ed6ad}
+.deal-sheet .deal-indicator strong.negative{color:#f18a83}
+.deal-sheet .deal-listing-control{margin-top:8px}
+.deal-sheet .deal-listing-control label{display:block;margin-bottom:4px;color:#c8cdd3;font-size:10px;font-weight:750}
+.deal-sheet .deal-listing-control input{width:100%;height:36px;padding:0 9px;border:1px solid #414a55;border-radius:5px;background:#222830;color:#f3efea;font-size:15px;font-weight:750}
+.deal-sheet .deal-listing-control small{display:block;margin-top:5px;color:#9ea7b2;font-size:10px}
+.deal-sheet .deal-overview-panel>[data-deal-trade]{width:100%;min-height:36px;margin-top:7px;padding:7px 11px}
+.deal-sheet .deal-inspection{min-width:0;padding:9px;border:1px solid #303741;border-radius:7px;background:#171b20}
+.deal-sheet .deal-information{min-width:0;padding:0;border:0;border-radius:0;background:transparent}
+.deal-sheet .deal-support-grid{display:grid;gap:7px;min-width:0}
+.deal-sheet .deal-support-grid.with-inspection{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:start}
+.deal-sheet .deal-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:5px;color:#eef0f2;font-size:11px;font-weight:800}
+.deal-sheet .deal-inspection-status{color:#9eabb9;font-size:10px;font-weight:650}
+.deal-sheet .deal-inspection p{margin:0 0 6px;color:#aab2bd;font-size:10px}
+.deal-sheet .inspection-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.deal-sheet .inspection-actions button{min-width:0}
+.deal-sheet .deal-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.deal-sheet .deal-detail-grid .accordion{border:1px solid #303741;border-radius:5px;background:#171b20}
+.deal-sheet .deal-information .accordion:first-child{border-top:1px solid #303741}
+.deal-sheet .deal-detail-grid .accordion-toggle{padding:8px 10px}
+.deal-sheet .buy-trade-section{margin:0;padding:10px;border-color:#39414b;border-radius:7px;background:#171b20}
+.deal-sheet .buy-trade-heading{min-height:32px}
+.deal-sheet .buy-trade-heading h3{font-size:12px}
+.deal-sheet .seller-chat-layout,.deal-sheet .buyer-chat-layout{grid-template-columns:minmax(0,1.1fr) minmax(270px,.9fr);gap:10px}
+.deal-sheet .seller-chat-column,.deal-sheet .seller-offer-panel,.deal-sheet .buyer-chat-column,.deal-sheet .buyer-offer-panel{border-color:#303741;border-radius:6px}
+.deal-sheet .seller-chat-column .chat-panel,.deal-sheet .buyer-chat-column .chat-panel{height:min(240px,32vh);min-height:120px}
+.deal-sheet .deal-workspace.is-negotiating .deal-overview{grid-template-columns:48px minmax(0,1fr);gap:7px}
+.deal-sheet .deal-workspace.is-negotiating .deal-overview-photo{height:48px}
+.deal-sheet .deal-workspace.is-negotiating .deal-overview-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px;padding:4px 7px}
+.deal-sheet .deal-workspace.is-negotiating .deal-overview-panel h3{margin:0;font-size:15px}
+.deal-sheet .deal-workspace.is-negotiating .deal-kicker{display:none}
+.deal-sheet .deal-workspace.is-negotiating .deal-overview-panel .meta,
+.deal-sheet .deal-workspace.is-negotiating .deal-indicators,
+.deal-sheet .deal-workspace.is-negotiating .deal-overview-panel>[data-deal-trade]{display:none}
+.deal-sheet .deal-workspace.is-negotiating .deal-price-card{grid-column:2;grid-row:1/3;margin:0;padding:4px 7px}
+.deal-sheet .deal-workspace.is-negotiating .deal-price{font-size:19px}
+.deal-sheet .deal-workspace.is-negotiating .deal-assessment{padding:4px 6px}
+.deal-sheet .deal-workspace.is-negotiating .buy-trade-section{padding:8px}
+.deal-sheet .deal-workspace.is-negotiating .seller-heading{margin-top:0}
+.deal-sheet .deal-workspace.is-negotiating .seller-chat-layout{margin-top:6px}
+.deal-sheet .deal-workspace.is-negotiating .seller-chat-column,
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel{padding:8px}
+.deal-sheet .deal-workspace.is-negotiating .seller-chat-column .chat-panel{height:min(170px,26vh);min-height:95px}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .seller-current-offer{margin-bottom:4px;padding:4px}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .chat-intro{display:none}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .offer-row input,
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .offer-row button{min-height:32px;padding:4px}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .price-steps{margin-top:4px}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .arg-step{padding:4px}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .arguments{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .argbtn{min-height:34px;padding:3px;font-size:8px;line-height:1.05}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .argbtn strong{font-size:8px;line-height:1.05}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .argbtn small{margin-top:1px;font-size:7px;line-height:1.05}
+@media(max-height:620px){
+  .deal-sheet .deal-workspace.is-negotiating .seller-chat-column .chat-panel{height:88px;min-height:75px}
+}
+.deal-sheet .deal-balance{grid-column:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0;border:0;background:transparent}
+.deal-sheet .modalfoot .outline,.deal-sheet .modalfoot .deal-primary{min-height:38px}
+.deal-sheet .modalfoot .deal-primary{font-size:13px}
+@media(max-width:700px){
+  .deal-sheet{width:100%;height:calc(100vh - 30px);max-height:calc(100vh - 30px)}
+  .deal-sheet .modalhead{padding:11px 14px}
+  .deal-sheet .modalbody{padding:13px 14px}
+  .deal-sheet .modalfoot{padding:9px 14px;grid-template-columns:auto 1fr}
+  .deal-sheet .deal-balance{grid-column:1/-1}
+  .deal-sheet .deal-overview{grid-template-columns:minmax(0,1fr)}
+  .deal-sheet .deal-overview-photo{height:230px}
+  .deal-sheet .deal-support-grid.with-inspection{grid-template-columns:minmax(0,1fr)}
+  .deal-sheet .deal-workspace.is-negotiating .deal-overview{grid-template-columns:44px minmax(0,1fr)}
+  .deal-sheet .deal-workspace.is-negotiating .deal-overview-photo{height:44px}
+  .deal-sheet .deal-overview-panel{padding:14px}
+  .deal-sheet .deal-workspace.is-negotiating .deal-overview-panel{padding:4px 6px}
+  .deal-sheet .deal-workspace.is-negotiating .deal-assessment{display:none}
+  .deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .arguments{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .deal-sheet .deal-overview-panel h3{font-size:20px}
+  .deal-sheet .deal-price{font-size:26px}
+  .deal-sheet .deal-detail-grid{grid-template-columns:minmax(0,1fr)}
+  .deal-sheet .seller-chat-layout,.deal-sheet .buyer-chat-layout{grid-template-columns:minmax(0,1fr)}
+  .deal-sheet .seller-chat-column .chat-panel,.deal-sheet .buyer-chat-column .chat-panel{height:180px;min-height:150px}
+}
+@media(max-width:440px){
+  .deal-sheet .deal-indicators{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .deal-sheet .deal-indicator:last-child{grid-column:1/-1}
+  .deal-sheet .inspection-actions{grid-template-columns:minmax(0,1fr)}
+  .deal-sheet .modalfoot{grid-template-columns:1fr 2fr;gap:7px}
+  .deal-sheet .modalfoot .deal-balance{gap:6px;font-size:10px}
+  .deal-sheet .modalfoot .outline{padding:8px}
+  .deal-sheet .modalfoot .deal-primary{padding:8px;font-size:12px}
+}
+.modalback:has(.deal-sheet){background:#15223880;backdrop-filter:blur(4px)}
+.deal-sheet{width:min(1100px,100%);height:auto;max-height:calc(100vh - 30px);padding:0;overflow:hidden;background:#fff;color:#202b3a;border:1px solid #e1e7ef;border-radius:16px;box-shadow:0 24px 80px #15223838}
+.deal-sheet .modalhead{flex:none;padding:17px 22px;background:#fff;border-bottom:1px solid #e8edf3}
+.deal-sheet .modalhead h2{margin:0;color:#1c2a3d;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.deal-sheet .close{flex:none;width:36px;height:36px;border:1px solid #e2e8ef;border-radius:10px;background:#f5f7fa;color:#556274;font-size:22px;transition:background .15s,border-color .15s}
+.deal-sheet .close:hover{background:#eaf1fa;border-color:#c8d8eb}
+.deal-sheet .modalbody{flex:0 1 auto;min-width:0;min-height:0;margin:0;padding:18px 22px;overflow:auto;background:#fff;scrollbar-color:#c7d1de transparent;scrollbar-width:thin}
+.deal-sheet .modalbody::-webkit-scrollbar{width:8px}
+.deal-sheet .modalbody::-webkit-scrollbar-thumb{border:2px solid #fff;border-radius:8px;background:#c7d1de}
+.deal-sheet .modalfoot{position:static;flex:none;display:flex;align-items:center;gap:10px;margin:0;padding:13px 22px;border-top:1px solid #e8edf3;background:#f8fafc}
+.deal-sheet .deal-workspace{display:grid;gap:14px;min-width:0}
+.deal-sheet .deal-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;min-width:0}
+.deal-sheet .deal-overview-photo{height:auto;min-height:clamp(190px,32vh,300px);min-width:0;position:relative;overflow:hidden;border:1px solid #e0e7ef;border-radius:12px;background:#eef2f6}
+.deal-sheet .deal-overview-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.deal-sheet .deal-overview-panel{display:flex;min-width:0;flex-direction:column;justify-content:center;padding:20px;border:1px solid #e0e7ef;border-radius:12px;background:linear-gradient(145deg,#fff,#f8fafd)}
+.deal-sheet .deal-kicker{display:flex;align-items:center;gap:8px;color:#52708f;font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+.deal-sheet .deal-kicker i{width:8px;height:8px;border-radius:50%;background:#20a66b}
+.deal-sheet .deal-overview-panel h3{margin:7px 0 4px;color:#1b2a3c;font-size:25px;line-height:1.2}
+.deal-sheet .deal-overview-panel .meta{color:#738196;font-size:12px;line-height:1.5}
+.deal-sheet .deal-price-card{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0 10px;padding:12px 14px;border:1px solid #e2e8ef;border-radius:10px;background:#f5f7fa}
+.deal-sheet .deal-price-card small,.deal-sheet .deal-indicator small{display:block;color:#78869a;font-size:11px}
+.deal-sheet .deal-price{margin:2px 0 0;color:#162a43;font-size:32px;font-weight:850;letter-spacing:-.04em}
+.deal-sheet .deal-assessment{max-width:180px;padding:8px 10px;border:1px solid #d9e7f8;border-radius:8px;background:#edf5ff;color:#3269a6;font-size:11px;font-weight:750;text-align:center}
+.deal-sheet .deal-indicators{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.deal-sheet .deal-indicator{min-width:0;padding:10px 11px;border:1px solid #e5eaf0;border-radius:9px;background:#fff}
+.deal-sheet .deal-indicator strong{display:block;margin-top:3px;color:#24354a;font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.deal-sheet .deal-indicator strong.positive{color:#12814e}
+.deal-sheet .deal-indicator strong.negative{color:#c63d3d}
+.deal-sheet .deal-listing-control{margin-top:12px}
+.deal-sheet .deal-listing-control label{display:block;margin-bottom:5px;color:#48576a;font-size:12px;font-weight:750}
+.deal-sheet .deal-listing-control input{width:100%;height:44px;padding:0 12px;border:1px solid #d3dce7;border-radius:9px;background:#fff;color:#1c2a3d;font-size:17px;font-weight:750}
+.deal-sheet .deal-listing-control input:focus,.deal-sheet .offer-row input:focus{border-color:#5596e8;outline:3px solid #1674e81c}
+.deal-sheet .deal-listing-control small{display:block;margin-top:6px;color:#7a8798;font-size:11px}
+.deal-sheet .deal-overview-panel>[data-deal-trade]{width:100%;min-height:44px;margin-top:12px;padding:10px 14px}
+.deal-sheet .deal-inspection,.deal-sheet .deal-information{min-width:0;padding:14px;border:1px solid #e1e7ef;border-radius:12px;background:#f8fafc}
+.deal-sheet .deal-support-grid{display:grid;gap:12px;min-width:0}
+.deal-sheet .deal-support-grid.with-inspection{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:start}
+.deal-sheet .deal-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;color:#26374c;font-size:13px;font-weight:800}
+.deal-sheet .deal-inspection-status{color:#6b7b90;font-size:11px;font-weight:650}
+.deal-sheet .deal-inspection p{margin:0 0 10px;color:#65758a;font-size:12px}
+.deal-sheet .inspection-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.deal-sheet .inspection-actions button{min-width:0}
+.deal-sheet .deal-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.deal-sheet .deal-detail-grid .accordion{overflow:hidden;border:1px solid #e1e7ef;border-radius:9px;background:#fff}
+.deal-sheet .deal-information .accordion:first-child{border-top:1px solid #e1e7ef}
+.deal-sheet .deal-detail-grid .accordion-toggle{width:100%;padding:11px 12px;border:0;border-radius:0;background:#fff;color:#34465d;font-size:12px;font-weight:750;text-align:left}
+.deal-sheet .deal-detail-grid .accordion-toggle span{color:#1674e8;font-size:17px}
+.deal-sheet .deal-detail-grid .accordion-toggle:hover{background:#f3f7fc}
+.deal-sheet .accordion-content{padding:0 12px 12px;color:#65758a;font-size:12px;line-height:1.5}
+.deal-sheet .buy-trade-section{margin:0;padding:14px;border:1px solid #dfe7f0;border-radius:12px;background:#f8fafc}
+.deal-sheet .buy-trade-heading{min-height:40px}
+.deal-sheet .buy-trade-heading h3{color:#26374c;font-size:14px}
+.deal-sheet .buy-trade-heading p{color:#738196}
+.deal-sheet .deal-workspace.is-negotiating{grid-template-columns:minmax(260px,.78fr) minmax(0,1.4fr);align-items:start;gap:16px}
+.deal-sheet .deal-workspace.is-negotiating .deal-overview{grid-template-columns:minmax(0,1fr);gap:10px}
+.deal-sheet .deal-workspace.is-negotiating .deal-overview-photo{height:clamp(145px,26vh,220px)}
+.deal-sheet .deal-workspace.is-negotiating .deal-overview-panel{padding:16px}
+.deal-sheet .seller-chat-layout,.deal-sheet .buyer-chat-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr);gap:12px;margin-top:10px;align-items:stretch}
+.deal-sheet .seller-chat-column,.deal-sheet .seller-offer-panel,.deal-sheet .buyer-chat-column,.deal-sheet .buyer-offer-panel{min-width:0;padding:12px;border:1px solid #e1e7ef;border-radius:10px;background:#fff}
+.deal-sheet .seller-chat-label,.deal-sheet .buyer-chat-label{margin-bottom:8px;color:#6b7b90;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.deal-sheet .seller-chat-column .chat-panel,.deal-sheet .buyer-chat-column .chat-panel{height:min(250px,34vh);min-height:150px;margin:0;overflow:auto;padding:10px;border:1px solid #e5eaf0;border-radius:8px;background:#f8fafc}
+.deal-sheet .chat-message{max-width:90%;margin:7px 0;padding:9px 11px;border:1px solid #e1e7ef;border-radius:10px;background:#fff;color:#344257;font-size:12px}
+.deal-sheet .chat-message.player{margin-left:auto;border-color:#cbdfff;background:#edf5ff}
+.deal-sheet .chat-message strong{display:block;margin-bottom:3px;color:#738196;font-size:10px}
+.deal-sheet .seller-heading,.deal-sheet .buyer-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#24354a}
+.deal-sheet .seller-heading .meta,.deal-sheet .buyer-heading .meta{color:#758398}
+.deal-sheet .seller-status{color:#148052;font-size:12px;font-weight:750}
+.deal-sheet .mood,.deal-sheet .buyer-heading .mood{height:8px;margin:7px 0;background:#e8edf2}
+.deal-sheet .mood i,.deal-sheet .buyer-heading .mood i{background:#28a36c}
+.deal-sheet .seller-current-offer,.deal-sheet .buyer-current-offer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:10px 11px;border:1px solid #e1e7ef;border-radius:8px;background:#f5f7fa;color:#718096;font-size:12px}
+.deal-sheet .seller-current-offer strong,.deal-sheet .buyer-current-offer strong{color:#1e3552;font-size:17px}
+.deal-sheet .seller-offer-panel .chat-intro,.deal-sheet .buyer-offer-panel .chat-intro{margin:0 0 9px;color:#738196;font-size:12px}
+.deal-sheet .offer-row{display:flex;gap:8px}
+.deal-sheet .offer-row input{min-width:0;min-height:40px;flex:1;padding:8px 10px;border:1px solid #d3dce7;border-radius:8px;background:#fff;color:#24354a}
+.deal-sheet .deal-secondary,.deal-sheet .accordion-toggle,.deal-sheet .argbtn,.deal-sheet .outline,.deal-sheet .arg-step{border:1px solid #d8e1eb;border-radius:8px;background:#fff;color:#34465d;transition:background .15s,border-color .15s,box-shadow .15s}
+.deal-sheet .deal-secondary:hover,.deal-sheet .accordion-toggle:hover,.deal-sheet .argbtn:hover,.deal-sheet .outline:hover,.deal-sheet .arg-step:hover{border-color:#9bbce5;background:#f2f7fd;box-shadow:0 2px 8px #1674e812}
+.deal-sheet .deal-primary,.deal-sheet .primary{border:1px solid #1674e8;border-radius:8px;background:#1674e8;color:#fff;font-weight:800;transition:background .15s,box-shadow .15s}
+.deal-sheet .deal-primary:hover,.deal-sheet .primary:hover{background:#075fc7;box-shadow:0 4px 12px #1674e833}
+.deal-sheet .deal-secondary,.deal-sheet .deal-primary{padding:10px 14px;font-weight:750}
+.deal-sheet .deal-balance{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-right:auto;padding:9px 12px;border:1px solid #e2e8ef;border-radius:9px;background:#fff;color:#6d7b8e;font-size:11px}
+.deal-sheet .deal-balance strong{color:#263a53}
+.deal-sheet .modalfoot .outline,.deal-sheet .modalfoot .deal-primary{min-height:42px}
+.deal-sheet .modalfoot .deal-primary{min-width:210px;font-size:14px}
+.deal-sheet .buyer-heading{margin-bottom:10px}
+.deal-sheet .buyer-chat-column .chat-panel{height:min(310px,42vh);min-height:180px}
+.deal-sheet .buyer-offer-panel .arguments,.deal-sheet .seller-offer-panel .arguments{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}
+.deal-sheet .argbtn{min-height:58px;padding:8px 9px;text-align:left;font-size:11px}
+.deal-sheet .argbtn strong,.deal-sheet .argbtn small{display:block}
+.deal-sheet .argbtn strong{color:#34465d;line-height:1.3}
+.deal-sheet .argbtn small{margin-top:3px;color:#7a8798;font-size:10px;line-height:1.3}
+.deal-sheet .price-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
+.deal-sheet .arg-step{min-height:36px;padding:7px;font-size:12px;font-weight:750}
+.deal-sheet .buyer-message{margin:8px 0;color:#34465d}
+.deal-sheet .buyer-offer-panel .buyer-message{padding:9px 10px;border:1px solid #eadcae;border-radius:8px;background:#fff8df}
+.deal-sheet .buyer-chat-layout{margin-top:0}
+.deal-sheet .seller-chat-layout{margin-top:10px}
+.deal-sheet .seller-offer-panel .buyer-message{padding:9px 10px;border:1px solid #eadcae;border-radius:8px;background:#fff8df}
+.deal-sheet .seller-chat-column .chat-panel{height:min(260px,38vh)}
+.deal-sheet .deal-workspace.is-negotiating .seller-chat-column .chat-panel{height:min(235px,34vh)}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .arguments{grid-template-columns:repeat(2,minmax(0,1fr))}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .argbtn{min-height:52px;font-size:10px}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .argbtn small{font-size:9px}
+.deal-sheet .deal-information .accordion-content b{color:#263a53}
+.deal-sheet .modalbody>p,.deal-sheet .modalbody li{color:#53647a}
+.deal-sheet .dialogline{border:1px solid #e1e7ef;border-radius:9px;background:#f5f7fa;color:#34465d}
+.deal-sheet .field label,.deal-sheet label{color:#65758a}
+.deal-sheet .field input{border:1px solid #d3dce7;border-radius:8px;background:#fff;color:#24354a}
+.deal-sheet .chat-intro{color:#718096}
+.deal-sheet .buyer-message{color:#34465d}
+@media(max-height:620px){
+  .deal-sheet{max-height:calc(100vh - 20px)}
+  .deal-sheet .modalhead{padding-top:11px;padding-bottom:11px}
+  .deal-sheet .modalbody{padding-top:8px;padding-bottom:8px}
+  .deal-sheet .modalfoot{padding-top:9px;padding-bottom:9px}
+  .deal-sheet .deal-workspace.is-negotiating .deal-overview-photo{height:125px}
+  .deal-sheet .deal-workspace.is-negotiating .seller-chat-column .chat-panel{height:150px;min-height:100px}
+}
+@media(max-width:860px){
+  .deal-sheet .deal-workspace.is-negotiating{grid-template-columns:minmax(0,1fr)}
+  .deal-sheet .deal-workspace.is-negotiating .deal-overview{grid-template-columns:minmax(180px,.8fr) minmax(0,1.2fr);align-items:center}
+  .deal-sheet .deal-workspace.is-negotiating .deal-overview-photo{height:150px}
+  .deal-sheet .deal-workspace.is-negotiating .deal-overview-panel{padding:14px}
+  .deal-sheet .seller-chat-layout,.deal-sheet .buyer-chat-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:650px){
+  .deal-sheet{width:100%;max-height:calc(100vh - 20px);border-radius:14px}
+  .deal-sheet .modalhead{padding:13px 15px}
+  .deal-sheet .modalhead h2{font-size:17px}
+  .deal-sheet .modalbody{padding:14px}
+  .deal-sheet .modalfoot{display:grid;grid-template-columns:1fr 2fr;gap:8px;padding:10px 14px}
+  .deal-sheet .deal-balance{grid-column:1/-1;margin:0;padding:8px 9px}
+  .deal-sheet .modalfoot .deal-primary{min-width:0}
+  .deal-sheet .deal-overview{grid-template-columns:minmax(0,1fr)}
+  .deal-sheet .deal-overview-photo{height:220px}
+  .deal-sheet .deal-support-grid.with-inspection{grid-template-columns:minmax(0,1fr)}
+  .deal-sheet .deal-detail-grid{grid-template-columns:minmax(0,1fr)}
+  .deal-sheet .deal-workspace.is-negotiating .deal-overview{grid-template-columns:minmax(0,1fr)}
+  .deal-sheet .deal-workspace.is-negotiating .deal-overview-photo{height:180px}
+  .deal-sheet .seller-chat-layout,.deal-sheet .buyer-chat-layout{grid-template-columns:minmax(0,1fr)}
+  .deal-sheet .seller-chat-column .chat-panel,.deal-sheet .buyer-chat-column .chat-panel{height:170px;min-height:135px}
+  .deal-sheet .buyer-chat-column .chat-panel{height:190px}
+}
+@media(max-width:440px){
+  .deal-sheet .deal-indicators{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .deal-sheet .deal-indicator:last-child{grid-column:1/-1}
+  .deal-sheet .inspection-actions{grid-template-columns:minmax(0,1fr)}
+  .deal-sheet .deal-overview-panel{padding:15px}
+  .deal-sheet .deal-overview-panel h3{font-size:21px}
+  .deal-sheet .deal-price{font-size:28px}
+  .deal-sheet .deal-balance{gap:8px;font-size:10px}
+  .deal-sheet .modalfoot .outline,.deal-sheet .modalfoot .deal-primary{padding:9px 7px;font-size:12px}
+}
+.deal-sheet .deal-workspace.is-negotiating .deal-overview-panel{display:flex;grid-template-columns:none;flex-direction:column;align-items:stretch}
+.deal-sheet .deal-workspace.is-negotiating .deal-overview-panel h3{margin:7px 0 4px;font-size:23px}
+.deal-sheet .deal-workspace.is-negotiating .deal-overview-panel .meta{display:block;color:#738196}
+.deal-sheet .deal-workspace.is-negotiating .deal-indicators{display:grid}
+.deal-sheet .deal-workspace.is-negotiating .deal-price-card{grid-column:auto;grid-row:auto;margin:14px 0 10px;padding:12px 14px}
+.deal-sheet .deal-workspace.is-negotiating .deal-price{font-size:30px}
+.deal-sheet .deal-workspace.is-negotiating .deal-assessment{padding:8px 10px}
+.deal-sheet .deal-workspace.is-negotiating .seller-chat-column,
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel{padding:12px}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .seller-current-offer{margin:0 0 10px;padding:10px 11px}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .chat-intro{display:block;margin:0 0 9px;font-size:12px}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .offer-row input,
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .offer-row button{min-height:40px;padding:8px 10px}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .price-steps{margin-top:8px}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .arg-step{padding:7px}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .argbtn{min-height:52px;padding:6px 7px;font-size:11px;line-height:1.3}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .argbtn strong{font-size:11px;line-height:1.3}
+.deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .argbtn small{margin-top:3px;font-size:10px;line-height:1.3}
+.deal-sheet .deal-workspace.is-negotiating .seller-chat-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.deal-sheet .deal-workspace.is-negotiating .deal-indicators{grid-template-columns:repeat(2,minmax(0,1fr))}
+.deal-sheet .deal-workspace.is-negotiating .deal-indicator:last-child{grid-column:1/-1}
+@media(max-width:650px){
+  .deal-sheet .deal-workspace.is-negotiating .seller-chat-layout{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:620px) and (min-width:651px){
+  .deal-sheet .deal-workspace{gap:10px}
+  .deal-sheet .deal-overview.sell-mode .deal-overview-photo{height:auto;min-height:260px}
+  .deal-sheet .deal-overview.sell-mode .deal-overview-panel{padding:12px}
+  .deal-sheet .deal-overview.sell-mode .deal-overview-panel h3{font-size:20px}
+  .deal-sheet .deal-overview.sell-mode .deal-overview-panel .meta{font-size:11px;line-height:1.35}
+  .deal-sheet .deal-overview.sell-mode .deal-price-card{margin:7px 0 6px;padding:8px}
+  .deal-sheet .deal-overview.sell-mode .deal-price{font-size:25px}
+  .deal-sheet .deal-overview.sell-mode .deal-assessment{max-width:none;padding:6px 7px;font-size:10px;white-space:nowrap}
+  .deal-sheet .deal-overview.sell-mode .deal-indicator{padding:7px}
+  .deal-sheet .deal-overview.sell-mode .deal-listing-control{margin-top:6px}
+  .deal-sheet .deal-overview.sell-mode .deal-listing-control label{margin-bottom:3px}
+  .deal-sheet .deal-overview.sell-mode .deal-listing-control input{height:36px}
+  .deal-sheet .deal-overview.sell-mode .deal-listing-control small{margin-top:4px;font-size:10px;line-height:1.25}
+  .deal-sheet .deal-support-grid:not(.with-inspection){gap:8px}
+  .deal-sheet .deal-support-grid:not(.with-inspection) .accordion-toggle{padding-top:8px;padding-bottom:8px}
+  .deal-sheet .deal-workspace.is-negotiating{grid-template-columns:minmax(180px,.45fr) minmax(0,1.55fr);gap:10px}
+  .deal-sheet .deal-workspace.is-negotiating .deal-overview{grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}
+  .deal-sheet .deal-workspace.is-negotiating .deal-overview-photo{height:125px}
+  .deal-sheet .deal-workspace.is-negotiating .deal-overview-panel{padding:9px}
+  .deal-sheet .deal-workspace.is-negotiating .deal-indicators{display:none}
+  .deal-sheet .deal-workspace.is-negotiating .deal-overview-panel h3{margin:4px 0;font-size:16px}
+  .deal-sheet .deal-workspace.is-negotiating .deal-price-card{grid-column:auto;grid-row:auto;margin:6px 0 0;padding:7px}
+  .deal-sheet .deal-workspace.is-negotiating .deal-price{font-size:20px}
+  .deal-sheet .deal-workspace.is-negotiating .deal-assessment{display:none}
+  .deal-sheet .deal-workspace.is-negotiating .buy-trade-section{padding:9px}
+  .deal-sheet .deal-workspace.is-negotiating .seller-chat-layout{grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:8px}
+  .deal-sheet .deal-workspace.is-negotiating .seller-chat-column .chat-panel{height:125px;min-height:90px}
+  .deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .chat-intro{display:none}
+  .deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .arguments{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .argbtn{min-height:48px;padding:5px;font-size:10px}
+  .deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .argbtn strong{font-size:10px}
+  .deal-sheet .deal-workspace.is-negotiating .seller-offer-panel .argbtn small{font-size:9px}
+}
+.seller-ai-chat{display:grid;gap:7px;margin-top:12px;padding-top:12px;border-top:1px solid #e4e8ee}
+.seller-ai-chat label{font-size:12px;font-weight:750;color:#202631}
+.seller-ai-chat textarea{width:100%;min-height:64px;max-height:150px;resize:vertical;border:1px solid #dce2e9;border-radius:8px;padding:9px 10px;background:#fff;color:#202631;line-height:1.4}
+.seller-ai-chat textarea:focus{outline:2px solid #a9cdf8;border-color:#1674e8}
+.seller-ai-chat button{width:100%;min-height:38px}
+.seller-ai-chat small{font-size:10px;line-height:1.35;color:#75808d}
+@media(max-height:620px) and (min-width:651px){
+  .seller-ai-chat{gap:5px;margin-top:7px;padding-top:7px}
+  .seller-ai-chat textarea{min-height:44px;max-height:64px;padding:6px 8px}
+  .seller-ai-chat button{min-height:34px;padding:7px 10px}
+}
+.music-player{display:flex;align-items:center;gap:6px;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:11px;background:#f8fafc}
+.music-player button{width:30px;height:30px;flex:none;border-radius:8px;background:#fff;color:var(--ink);font-weight:750}
+.music-player button:hover{background:#edf4fd}
+.music-player .music-toggle{background:var(--blue);color:#fff}
+.music-player .music-toggle:hover{background:var(--blue-dark)}
+.music-info{display:grid;min-width:100px;max-width:145px;line-height:1.2}
+.music-info small{color:var(--muted);font-size:9px}
+.music-info span{overflow:hidden;color:var(--ink);font-size:11px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.music-volume{width:58px;height:4px;accent-color:var(--blue)}
+.music-player audio{display:none}
+@media(max-width:900px){.music-player{order:4;margin-left:auto}}
+@media(max-width:600px){.music-player{width:100%;order:4;justify-content:center;margin-left:0}.music-info{min-width:0;max-width:min(42vw,190px)}}
+.logo{padding:0;border:0;background:transparent;cursor:pointer}
+.logo:focus-visible{outline:2px solid #91bdf5;outline-offset:4px;border-radius:3px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap toprow">
+  <button class="logo" id="promoCodeOpen" type="button" aria-label="Ввести промокод" title="Ввести промокод">Перекуп<em>.ру</em></button>
+  <div class="regionbox">📍 <select id="headerRegion" aria-label="Ваш регион"></select></div>
+  <div class="music-player" aria-label="Музыкальный плеер">
+    <button class="music-toggle" id="musicToggle" type="button" aria-label="Воспроизвести">▶</button>
+    <div class="music-info"><small>Саундтрек</small><span id="musicTrack">Загрузка...</span></div>
+    <button id="musicPrevious" type="button" aria-label="Предыдущий трек">⏮</button>
+    <button id="musicNext" type="button" aria-label="Следующий трек">⏭</button>
+    <input class="music-volume" id="musicVolume" type="range" min="0" max="1" step="0.05" aria-label="Громкость музыки">
+    <audio id="backgroundMusic" preload="none"></audio>
+  </div>
+  <div class="metrics">
+    <div class="metric"><small>Баланс</small><strong class="balance" id="balance">₽100 000</strong></div>
+    <div class="metric"><small>Уровень</small><strong id="levelLabel">1 · Новичок</strong></div>
+    <div class="metric"><small>Сделки</small><strong id="dealCount">0</strong></div>
+  </div>
+  <button class="daybtn" id="nextDay">Следующий день →</button>
+</div></header>
+<main class="wrap main">
+  <div class="hero"><div><h1>Хорошие машины продаются здесь</h1><p>Находи выгодные предложения, торгуйся и строй свой автобизнес.</p></div><div class="count"><b id="offerCount">0</b> актуальных предложений</div></div>
+  <nav class="quicknav" id="quicknav"></nav>
+  <div id="view"></div>
+</main>
+<div class="toast" id="toast"></div><div id="modalRoot"></div>
+<script>
+(() => {
+  "use strict";
+  const PROMO_CODE="я ебаный нищеёб";
+  const MUSIC_TRACKS=[
+    {title:"Jinsang — Deep Blue (with SwuM)",src:"audio/jinsang-deep-blue-swum.mp3"},
+    {title:"Jinsang — Distance",src:"audio/jinsang-distance.mp3"},
+    {title:"Jinsang — Dusk",src:"audio/jinsang-dusk.mp3"},
+    {title:"Jinsang — Egyptian Pools",src:"audio/jinsang-egyptian-pools.mp3"},
+    {title:"Jinsang — Affection",src:"audio/jinsang-affection.mp3"},
+    {title:"Jinsang — Bright",src:"audio/jinsang-bright.mp3"}
+  ];
+  const REGIONS=["Москва","Тольятти","Краснодар","Тюмень","Владивосток"];
+  const VEHICLES=[
+    {brand:"Lada",model:"Ока",price:65000,shape:"hatchback",years:[1998,2008]},
+    {brand:"Lada",model:"2101 «Копейка»",price:95000,shape:"sedan",years:[1970,1985]},
+    {brand:"Lada",model:"2102",price:110000,shape:"wagon",years:[1971,1985]},
+    {brand:"Lada",model:"2103",price:115000,shape:"sedan",years:[1972,1984]},
+    {brand:"Lada",model:"2106",price:120000,shape:"sedan",years:[1976,2005]},
+    {brand:"Lada",model:"2107",price:130000,shape:"sedan",years:[1982,2012]},
+    {brand:"Lada",model:"2108",price:120000,shape:"hatchback",years:[1984,2003]},
+    {brand:"Lada",model:"2109",price:135000,shape:"hatchback",years:[1987,2004]},
+    {brand:"Lada",model:"2110",price:180000,shape:"sedan",years:[1996,2007]},
+    {brand:"Lada",model:"2114",price:220000,shape:"hatchback",years:[2001,2013]},
+    {brand:"Lada",model:"Kalina",price:250000,shape:"hatchback",years:[2004,2018]},
+    {brand:"Lada",model:"Priora",price:280000,shape:"sedan",years:[2007,2018]},
+    {brand:"Lada",model:"Granta",price:400000,shape:"sedan",years:[2011,2022]},
+    {brand:"Lada",model:"Largus",price:520000,shape:"wagon",years:[2012,2022]},
+    {brand:"Lada",model:"Niva Legend",price:650000,shape:"suv",years:[2000,2023]},
+    {brand:"Lada",model:"Vesta",price:760000,shape:"sedan",years:[2015,2023]},
+    {brand:"Renault",model:"Logan",price:250000,shape:"sedan",years:[2005,2018]},
+    {brand:"Renault",model:"Sandero",price:330000,shape:"hatchback",years:[2009,2019]},
+    {brand:"Renault",model:"Duster",price:620000,shape:"crossover",years:[2012,2021]},
+    {brand:"Renault",model:"Kaptur",price:750000,shape:"crossover",years:[2016,2022]},
+    {brand:"Hyundai",model:"Getz",price:230000,shape:"hatchback",years:[2002,2011]},
+    {brand:"Hyundai",model:"Accent",price:280000,shape:"sedan",years:[2000,2012]},
+    {brand:"Hyundai",model:"Solaris",price:470000,shape:"sedan",years:[2011,2020]},
+    {brand:"Hyundai",model:"Elantra",price:650000,shape:"sedan",years:[2011,2020]},
+    {brand:"Hyundai",model:"Creta",price:950000,shape:"crossover",years:[2016,2023]},
+    {brand:"Hyundai",model:"Tucson",price:1150000,shape:"crossover",years:[2015,2023]},
+    {brand:"Kia",model:"Rio",price:480000,shape:"sedan",years:[2011,2020]},
+    {brand:"Kia",model:"Ceed",price:600000,shape:"hatchback",years:[2012,2020]},
+    {brand:"Kia",model:"Cerato",price:650000,shape:"sedan",years:[2011,2020]},
+    {brand:"Kia",model:"Sportage",price:1100000,shape:"crossover",years:[2015,2023]},
+    {brand:"Toyota",model:"Corolla",price:620000,shape:"sedan",years:[2007,2019]},
+    {brand:"Toyota",model:"Avensis",price:690000,shape:"sedan",years:[2003,2015]},
+    {brand:"Toyota",model:"Chaser",price:750000,shape:"sedan",years:[1996,2001]},
+    {brand:"Toyota",model:"Mark II",price:880000,shape:"sedan",years:[1996,2004]},
+    {brand:"Toyota",model:"Camry",price:1150000,shape:"sedan",years:[2006,2021]},
+    {brand:"Toyota",model:"RAV4",price:1200000,shape:"crossover",years:[2013,2022]},
+    {brand:"Toyota",model:"Crown",price:1250000,shape:"sedan",years:[2005,2018]},
+    {brand:"Nissan",model:"Almera",price:320000,shape:"sedan",years:[2000,2018]},
+    {brand:"Nissan",model:"Note",price:350000,shape:"hatchback",years:[2006,2017]},
+    {brand:"Nissan",model:"Qashqai",price:720000,shape:"crossover",years:[2010,2020]},
+    {brand:"Nissan",model:"X-Trail",price:900000,shape:"suv",years:[2010,2021]},
+    {brand:"Nissan",model:"Skyline",price:1200000,shape:"sedan",years:[2001,2014]},
+    {brand:"Volkswagen",model:"Golf",price:500000,shape:"hatchback",years:[2008,2018]},
+    {brand:"Volkswagen",model:"Polo",price:500000,shape:"sedan",years:[2010,2021]},
+    {brand:"Volkswagen",model:"Passat",price:850000,shape:"sedan",years:[2010,2020]},
+    {brand:"Volkswagen",model:"Tiguan",price:1200000,shape:"crossover",years:[2011,2022]},
+    {brand:"Skoda",model:"Fabia",price:400000,shape:"hatchback",years:[2007,2018]},
+    {brand:"Skoda",model:"Rapid",price:520000,shape:"sedan",years:[2012,2020]},
+    {brand:"Skoda",model:"Octavia",price:720000,shape:"sedan",years:[2010,2020]},
+    {brand:"Skoda",model:"Kodiaq",price:1200000,shape:"suv",years:[2017,2023]},
+    {brand:"BMW",model:"3 серии",price:900000,shape:"sedan",years:[2005,2018]},
+    {brand:"BMW",model:"5 серии",price:1150000,shape:"sedan",years:[2005,2018]},
+    {brand:"BMW",model:"X3",price:1250000,shape:"suv",years:[2006,2018]},
+    {brand:"Mercedes",model:"C-класс",price:950000,shape:"sedan",years:[2007,2018]},
+    {brand:"Mercedes",model:"E-класс",price:1200000,shape:"sedan",years:[2005,2017]},
+    {brand:"Mercedes",model:"GLC",price:1300000,shape:"crossover",years:[2015,2022]},
+    {brand:"Mazda",model:"Mazda 3",price:620000,shape:"sedan",years:[2009,2018]},
+    {brand:"Mazda",model:"Mazda 6",price:800000,shape:"sedan",years:[2008,2018]},
+    {brand:"Mazda",model:"CX-5",price:1150000,shape:"crossover",years:[2012,2021]},
+    {brand:"Honda",model:"Civic",price:650000,shape:"sedan",years:[2008,2018]},
+    {brand:"Honda",model:"Accord",price:850000,shape:"sedan",years:[2008,2017]},
+    {brand:"Honda",model:"CR-V",price:1200000,shape:"crossover",years:[2007,2018]},
+    {brand:"Mitsubishi",model:"Lancer",price:500000,shape:"sedan",years:[2007,2017]},
+    {brand:"Mitsubishi",model:"Outlander",price:950000,shape:"crossover",years:[2007,2018]},
+    {brand:"Mitsubishi",model:"Pajero",price:1200000,shape:"suv",years:[2000,2015]},
+    {brand:"Ford",model:"Focus",price:430000,shape:"hatchback",years:[2008,2018]},
+    {brand:"Ford",model:"Mondeo",price:600000,shape:"sedan",years:[2007,2018]},
+    {brand:"Ford",model:"Kuga",price:900000,shape:"crossover",years:[2010,2019]},
+    {brand:"Chevrolet",model:"Lacetti",price:300000,shape:"sedan",years:[2004,2013]},
+    {brand:"Chevrolet",model:"Cruze",price:450000,shape:"sedan",years:[2009,2016]},
+    {brand:"Chevrolet",model:"Niva",price:550000,shape:"suv",years:[2005,2020]}
+  ];
+  const BRANDS=[...new Set(VEHICLES.map(car=>car.brand))];
+  const SHAPES=["sedan","crossover","suv","hatchback","wagon"];
+  const COLORS=["#287bd1","#c74442","#6b7787","#e0a02f","#29333f","#e8e9eb","#428667","#754c93"];
+  const JOBS=[["Детейлинг и химчистка салона",4000,5],["Ремонт кузова",12000,10],["Капремонт двигателя",25000,15],["Профессиональные фото",2000,3],["Устранение скрытых проблем",10000,9]];
+  const KEYS={detail:"Детейлинг",body:"Ремонт кузова",engine:"Капремонт двигателя",photos:"Профессиональные фото",fix:"Устранение скрытых проблем"};
+  const NAV=[["market","🚘","Рынок","Лента авто"],["auction","🔨","Аукцион","Торги и сюрпризы"],["garage","🅿️","Гараж","Подготовка авто"],["casino","🎰","Казино","Риск и удача"],["career","🏆","Карьера","Квесты и перки"],["levels","📈","Прокачка","Авто и доступ"]];
+  const LEVELS=[
+    {level:1,name:"Новичок",fee:0,maxPrice:150000,cars:"Ока и классика ВАЗ до 150 000 ₽",features:"Базовый рынок и гараж"},
+    {level:2,name:"Городской перекуп",fee:100000,maxPrice:350000,cars:"Подержанные авто до 350 000 ₽",features:"Больше моделей и марок"},
+    {level:3,name:"Опытный торговец",fee:250000,maxPrice:700000,cars:"Массовые иномарки до 700 000 ₽",features:"Казино"},
+    {level:4,name:"Автомагнат",fee:500000,maxPrice:1300000,cars:"Camry, Mark II и авто до 1 300 000 ₽",features:"Аукцион и весь рынок"}
+  ];
+  const FEATURE_LEVEL={casino:3,auction:4};
+  const CASINO_BET_LIMIT=100000,FULL_DIAGNOSTIC_COST=5000;
+  const CASINO_SYMBOLS=["car","wheel","fuel","tool","diamond","seven"];
+  const CASINO_SYMBOL_ART={
+    car:`<ellipse cx="50" cy="76" rx="38" ry="7" fill="#192b3a" opacity=".16"/><path d="M13 57l5-16c1-4 4-6 8-7l10-2 9-12c2-3 5-4 9-4h14c4 0 7 2 9 5l9 13c6 2 9 5 10 11l1 10c0 3-2 5-5 5h-5a12 12 0 0 0-23 0H43a12 12 0 0 0-23 0h-4c-3 0-4-1-3-3z" fill="#287bd1" stroke="#1b4e83" stroke-width="3"/><path d="M39 34l9-12c1-2 3-3 6-3h13c3 0 5 1 7 4l8 11z" fill="#b9e3f6" stroke="#1b4e83" stroke-width="2"/><path d="M52 22v12m17-12 8 12" stroke="#6b9db6" stroke-width="2"/><path d="M18 45h7m58-1h8" stroke="#fff1bc" stroke-width="4" stroke-linecap="round"/><circle cx="31" cy="62" r="9" fill="#263544"/><circle cx="31" cy="62" r="4" fill="#dbe4ec"/><circle cx="74" cy="62" r="9" fill="#263544"/><circle cx="74" cy="62" r="4" fill="#dbe4ec"/>`,
+    wheel:`<circle cx="50" cy="50" r="39" fill="#202c39" stroke="#101923" stroke-width="5"/><circle cx="50" cy="50" r="29" fill="#798a99" stroke="#d7e1e9" stroke-width="4"/><circle cx="50" cy="50" r="20" fill="#25364a" stroke="#d6e0e8" stroke-width="3"/><path d="M50 30v40M30 50h40M36 36l28 28M64 36 36 64" stroke="#c7d4df" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="50" r="7" fill="#e1e8ed"/><circle cx="50" cy="50" r="3" fill="#738393"/>`,
+    fuel:`<path d="M28 17h36a7 7 0 0 1 7 7v57H28z" fill="#e8eef2" stroke="#566575" stroke-width="4"/><path d="M35 24h23v21H35z" fill="#be3f46" stroke="#8e2d34" stroke-width="2"/><path d="M68 34h5l7 8v22c0 5 7 5 7 0V47l-7-8" fill="none" stroke="#333f4d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 57h22m-22 8h22" stroke="#7b8995" stroke-width="4" stroke-linecap="round"/><path d="M39 79h42" stroke="#3b4b5a" stroke-width="5" stroke-linecap="round"/>`,
+    tool:`<path d="M61 17a22 22 0 0 0-27 27L17 61a10 10 0 0 0 14 14l17-17a22 22 0 0 0 27-27L62 44 51 33z" fill="#adb9c4" stroke="#536271" stroke-width="4" stroke-linejoin="round"/><circle cx="24" cy="68" r="4" fill="#eaf0f4"/><path d="M58 25l11 11" stroke="#e9eff3" stroke-width="4" stroke-linecap="round"/>`,
+    diamond:`<path d="M19 36 31 18h38l12 18-31 45z" fill="#53b8d7" stroke="#287996" stroke-width="4" stroke-linejoin="round"/><path d="M19 36h62M31 18l9 18 10 45 10-45 9-18" fill="none" stroke="#bceeff" stroke-width="3"/><path d="m31 18 9 18H19m50-18-9 18h21" fill="#d6f7ff" opacity=".65"/>`,
+    seven:`<path d="M23 20h57v12L49 81H30l32-45H23z" fill="#d3921e" stroke="#815313" stroke-width="5" stroke-linejoin="round"/><path d="M25 19h53v9L47 77H35l31-45H25z" fill="#ffd45c"/><path d="M31 24h38" stroke="#fff1b1" stroke-width="4" stroke-linecap="round"/>`,
+    mystery:`<circle cx="50" cy="50" r="34" fill="#e7edf4" stroke="#91a2b5" stroke-width="5"/><path d="M39 39a12 12 0 1 1 20 9c-6 5-9 7-9 14" fill="none" stroke="#65788c" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="73" r="4" fill="#65788c"/>`
+  };
+  const CASINO_LEGACY_SYMBOLS={"🚗":"car","🛞":"wheel","⛽":"fuel","🔧":"tool","💎":"diamond","7️⃣":"seven","❔":"mystery"};
+  function casinoSymbolMarkup(symbol){
+    const key=CASINO_LEGACY_SYMBOLS[symbol]||symbol,known=Object.prototype.hasOwnProperty.call(CASINO_SYMBOL_ART,key)?key:"mystery";
+    const labels={car:"Автомобиль",wheel:"Колесо",fuel:"Топливо",tool:"Инструмент",diamond:"Бриллиант",seven:"Семёрка",mystery:"Скрытый символ"};
+    return `<svg class="casino-symbol-art" viewBox="0 0 100 100" role="img" aria-label="${labels[known]}">${CASINO_SYMBOL_ART[known]}</svg>`;
+  }
+  const ROULETTE_ORDER=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+  const ROULETTE_RED=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+  const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const cash=n=>"₽"+Math.round(n).toLocaleString("ru-RU");
+  const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+  const uid=()=>Math.random().toString(36).slice(2,10);
+  const marketFactor=r=>({"Москва":1.08,"Тольятти":.9,"Краснодар":.97,"Тюмень":1,"Владивосток":1.05}[r]||1);
+  const MARKET_PRICING_VERSION=2;
+  function marketAskingPrice(market,urgent){
+    const factor=urgent
+      ?0.69+Math.random()*0.13
+      :Math.random()<0.65?1.05+Math.random()*0.2:0.88+Math.random()*0.14;
+    return Math.max(10000,Math.round(market*factor/1000)*1000);
+  }
+  function makeCar(overrides={}) {
+    const region=overrides.region||pick(REGIONS),level=state&&Number.isInteger(state.level)?state.level:1,maxPrice=LEVELS[level-1].maxPrice;
+    const source=VEHICLES.filter(car=>(!overrides.brand||car.brand===overrides.brand)&&(!overrides.model||car.model===overrides.model));
+    const sample=source.map(vehicle=>{
+      const year=overrides.year||rand(vehicle.years[0],vehicle.years[1]),condition=overrides.state||pick(["Как новый","Хорошее","Нормальное","Требует ремонта"]);
+      const age=Math.max(0,2026-year),ageFactor=Math.max(.48,1-Math.max(0,age-3)*.016);
+      const stateFactor=({"Как новый":1.1,"Хорошее":1,"Нормальное":.84,"Требует ремонта":.65}[condition]);
+      const market=Math.max(10000,Math.round(vehicle.price*ageFactor*stateFactor*marketFactor(region)/1000)*1000);
+      return {vehicle,year,condition,age,market};
+    }).filter(car=>car.market<=maxPrice);
+    const regionalBrand=region==="Владивосток"&&Math.random()<.58?"японские":region==="Тольятти"&&Math.random()<.45?"Lada":null;
+    const regional=regionalBrand==="японские"?sample.filter(car=>car.vehicle.brand==="Toyota"||car.vehicle.brand==="Nissan"):regionalBrand?sample.filter(car=>car.vehicle.brand===regionalBrand):sample;
+    const candidates=regional.length?regional:sample;
+    const selected=pick(candidates.length?candidates:VEHICLES.map(vehicle=>({vehicle,year:vehicle.years[0],condition:"Требует ремонта",age:2026-vehicle.years[0],market:Math.min(maxPrice,vehicle.price)})));
+    const {vehicle,year,condition,age,market}=selected,brand=vehicle.brand,model=overrides.model||vehicle.model;
+    const shape=overrides.shape||vehicle.shape;
+    const urgent=Math.random()<.24, accident=Math.random()<.16, owner=Math.random()<.62;
+    const asking=marketAskingPrice(market,urgent);
+    const mileage=Math.max(20000,rand(8,16)*Math.max(3,age)*1000);
+    return {id:uid(),brand,model,year,mileage,region,state:condition,shape,color:pick(COLORS),market,asking,urgent,accident,oneOwner:owner,seller:Math.random()<.25?"Дилер":"Частник",sellerName:pick(["Алексей","Ирина","Дмитрий","Сергей","Мария","Андрей","Ольга","Максим"]),condition,defects:{rolled:Math.random()<.22,accident:accident||Math.random()<.12,engine:Math.random()<.17,registration:Math.random()<.06},checked:false,knownDefects:[],negotiatedPrice:null,prep:[],buyer:null,inspectionCost:0,saleListing:null};
+  }
+  function freshState(){
+    return {balance:100000,level:1,region:"Москва",day:1,deals:0,tab:"market",marketPricingVersion:MARKET_PRICING_VERSION,market:Array.from({length:12},()=>makeCar()),garage:[],garageSlots:2,auction:null,blind:makeCar(),blindKnown:false,filters:{brand:"Все марки",region:"Все регионы",state:"Любое состояние",seller:"Любой продавец"},stats:{revenue:0,spent:0,profit:0,sales:0,best:null},casino:{mode:"slots",bet:5000,plays:0,wagered:0,returned:0,bestWin:0,lastMode:"",lastSymbols:null,lastRoulette:null,lastNet:0,lastMessage:""},quests:[],perks:{discount:0,mileage:false,patience:0},loan:null,event:null,history:[],sound:true,music:{track:0,volume:0.22},promoRedeemed:false};
+  }
+  let state;
+  try {state=JSON.parse(localStorage.getItem("perekup_market_save"))||freshState()} catch(e){state=freshState()}
+  if(!state.market)state.market=freshState().market;
+  if(state.marketPricingVersion!==MARKET_PRICING_VERSION){
+    state.market.forEach(car=>{
+      if(Number.isFinite(car.market))car.asking=marketAskingPrice(car.market,car.urgent===true);
+    });
+    state.marketPricingVersion=MARKET_PRICING_VERSION;
+  }
+  if(!state.stats)state.stats=freshState().stats;
+  if(!state.filters)state.filters=freshState().filters;
+  if(!state.perks)state.perks={discount:0,mileage:false,patience:0};
+  if(!state.quests)state.quests=[];
+  if(!state.garage)state.garage=[];
+  if(!state.garageSlots)state.garageSlots=2;
+  state.level=Math.max(1,Math.min(4,Number.isInteger(state.level)?state.level:1));
+  if(state.balance===350000&&state.level===1&&state.day===1&&state.deals===0&&state.garage.length===0)state.balance=100000;
+  if(state.filters.brand!=="Все марки"&&!VEHICLES.some(car=>car.brand===state.filters.brand))state.filters.brand="Все марки";
+  if(state.tab==="stats"||state.tab==="casino"&&state.level<FEATURE_LEVEL.casino||state.tab==="auction"&&state.level<FEATURE_LEVEL.auction)state.tab="levels";
+  state.casino=Object.assign({mode:"slots",bet:5000,plays:0,wagered:0,returned:0,bestWin:0,lastMode:"",lastSymbols:null,lastRoulette:null,lastNet:0,lastMessage:""},state.casino&&typeof state.casino==="object"?state.casino:{});
+  state.music=Object.assign({track:0,volume:0.22},state.music&&typeof state.music==="object"?state.music:{});
+  if(!Number.isInteger(state.music.track)||state.music.track<0||state.music.track>=MUSIC_TRACKS.length)state.music.track=0;
+  if(!Number.isFinite(state.music.volume))state.music.volume=0.22;
+  state.music.volume=Math.max(0,Math.min(1,state.music.volume));
+  if(typeof state.promoRedeemed!=="boolean")state.promoRedeemed=false;
+  if(!state.casino.lastMode&&Array.isArray(state.casino.lastSymbols))state.casino.lastMode="slots";
+  let activeModal=null,activeDeal=null,toastTimer,auctionTimer=null,casinoSpinInProgress=false;
+  function save(){try{localStorage.setItem("perekup_market_save",JSON.stringify(state))}catch(e){notify("Не удалось сохранить игру. Проверьте свободное место в браузере.")}}
+  function notify(s){const el=document.getElementById("toast");el.textContent=s;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2800)}
+  function sound(freq=520,duration=.07){if(!state.sound)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;o.type="sine";g.gain.value=.035;o.connect(g);g.connect(c.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);o.stop(c.currentTime+duration)}catch(e){}}
+  function setupMusicPlayer(){
+    const audio=document.getElementById("backgroundMusic"),toggle=document.getElementById("musicToggle"),trackLabel=document.getElementById("musicTrack"),previous=document.getElementById("musicPrevious"),next=document.getElementById("musicNext"),volume=document.getElementById("musicVolume");
+    const updateButton=()=>{const playing=!audio.paused;toggle.textContent=playing?"⏸":"▶";toggle.setAttribute("aria-label",playing?"Пауза":"Воспроизвести")};
+    const play=()=>{
+      const request=audio.play();
+      if(request&&typeof request.catch==="function")request.catch(error=>{
+        updateButton();
+        notify(error&&error.name==="NotAllowedError"?"Браузер заблокировал музыку. Нажмите ▶ ещё раз.":"Не удалось воспроизвести трек. Проверьте подключение и повторите.");
+      });
+    };
+    const selectTrack=(index,autoplay)=>{
+      state.music.track=(index+MUSIC_TRACKS.length)%MUSIC_TRACKS.length;
+      const selected=MUSIC_TRACKS[state.music.track];
+      audio.src=selected.src;
+      audio.dataset.track=String(state.music.track);
+      audio.load();
+      trackLabel.textContent=selected.title;
+      save();
+      if(autoplay)play();
+      updateButton();
+    };
+    const current=MUSIC_TRACKS[state.music.track];
+    if(audio.dataset.track!==String(state.music.track)){
+      audio.src=current.src;
+      audio.dataset.track=String(state.music.track);
+      audio.load();
+    }
+    trackLabel.textContent=current.title;
+    audio.volume=state.music.volume;
+    volume.value=String(state.music.volume);
+    toggle.onclick=()=>audio.paused?play():audio.pause();
+    previous.onclick=()=>selectTrack(state.music.track-1,!audio.paused);
+    next.onclick=()=>selectTrack(state.music.track+1,!audio.paused);
+    volume.oninput=()=>{state.music.volume=Number(volume.value);audio.volume=state.music.volume};
+    volume.onchange=save;
+    audio.onended=()=>selectTrack(state.music.track+1,true);
+    audio.onerror=()=>notify(`Не удалось загрузить «${MUSIC_TRACKS[state.music.track].title}».`);
+    audio.onplay=updateButton;
+    audio.onpause=updateButton;
+    updateButton();
+  }
+  function rank(){return state.deals>=30?"Автомагнат":state.deals>=12?"Акула рынка":state.deals>=4?"Опытный":"Новичок"}
+  function levelData(level=state.level){return LEVELS[level-1]||LEVELS[0]}
+  function brandUnlocked(brand,level=state.level){
+    const maxPrice=LEVELS[level-1].maxPrice;
+    return VEHICLES.some(car=>{
+      const age=Math.max(0,2026-car.years[0]),ageFactor=Math.max(.48,1-Math.max(0,age-3)*.016);
+      return car.brand===brand&&car.price*ageFactor*.65*.9<=maxPrice;
+    });
+  }
+  function unlockedMarket(){return state.market.filter(car=>car.market<=LEVELS[state.level-1].maxPrice)}
+  function init(){
+    document.getElementById("headerRegion").innerHTML=REGIONS.map(r=>`<option ${r===state.region?"selected":""}>${r}</option>`).join("");
+    document.getElementById("headerRegion").onchange=e=>{state.region=e.target.value;save();render()};
+    document.getElementById("promoCodeOpen").onclick=openPromoCode;
+    document.getElementById("nextDay").onclick=nextDay;
+    setupMusicPlayer();
+    document.getElementById("quicknav").innerHTML=NAV.map(([id,icon,label,sub])=>{const required=FEATURE_LEVEL[id]||0,locked=state.level<required;return `<button class="navtile ${state.tab===id?"active":""} ${locked?"locked":""}" data-tab="${id}" ${locked?"disabled":""} title="${locked?`Доступ с ${required}-го уровня`:label}"><span class="navicon">${locked?"🔒":icon}</span><strong>${label}</strong><span>${locked?`Откроется на уровне ${required}`:sub}</span></button>`}).join("");
+    document.querySelectorAll(".navtile").forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;save();render()});
+    document.getElementById("balance").textContent=cash(state.balance);
+    document.getElementById("levelLabel").textContent=`${state.level} · ${levelData().name}`;
+    document.getElementById("dealCount").textContent=state.deals;
+    document.getElementById("offerCount").textContent=unlockedMarket().length;
+    renderView();save();
+    clearInterval(auctionTimer);auctionTimer=setInterval(tickAuction,1000);
+  }
+  function render(){init()}
+  function carSvg(car){
+    const cfg={sedan:{roof:"190,111 232,70 344,70 389,111",body:"70,110 150,103 190,69 348,69 397,104 450,111 466,144 448,163 79,163 56,143",windows:"204,78 229,78 198,105 174,105|239,78 337,78 371,105 209,105"},crossover:{roof:"178,108 220,65 344,65 393,108",body:"63,112 150,103 181,64 351,64 407,104 461,113 469,147 445,165 76,165 53,144",windows:"228,74 342,74 378,104 210,104|191,75 219,75 182,103 163,104"},suv:{roof:"164,107 193,58 348,58 400,106",body:"55,108 145,100 169,56 357,56 416,101 467,111 473,151 447,168 72,168 47,145",windows:"202,65 344,65 383,100 183,100|175,65 194,65 162,99 155,99"},hatchback:{roof:"191,108 227,73 330,73 377,109",body:"76,112 152,105 193,71 333,71 386,106 443,111 460,145 440,161 83,161 59,143",windows:"240,80 324,80 364,105 213,105|206,80 230,80 198,104 180,105"},wagon:{roof:"166,108 205,68 355,68 405,108",body:"58,111 148,103 165,67 361,67 407,105 455,111 468,145 448,163 75,163 54,143",windows:"184,76 225,76 197,103 169,103|233,76 352,76 389,103 207,103"}};
+    const p=cfg[car.shape]||cfg.sedan,windows=p.windows.split("|");
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 205" role="img" aria-label="${car.brand} ${car.model}"><ellipse cx="264" cy="169" rx="190" ry="13" fill="#24354a" opacity=".14"/><path d="M75 149h365" stroke="#fff" stroke-width="2" opacity=".6"/><polygon points="${p.body}" fill="${car.color}" stroke="#344050" stroke-width="2"/><polygon points="${p.roof}" fill="${car.color}" stroke="#344050" stroke-width="2"/><polygon points="${windows[0]}" fill="#b9d1df" stroke="#465b6c" stroke-width="2"/><polygon points="${windows[1]}" fill="#b9d1df" stroke="#465b6c" stroke-width="2"/><path d="M202 107v43m142-43v43M89 125h33m307 0h19" stroke="#374557" stroke-width="2"/><rect x="76" y="118" width="17" height="8" rx="3" fill="#fff3c2"/><rect x="434" y="119" width="16" height="9" rx="3" fill="#ffb5a3"/><circle cx="151" cy="158" r="22" fill="#26303c"/><circle cx="151" cy="158" r="11" fill="#c6ced7"/><circle cx="378" cy="158" r="22" fill="#26303c"/><circle cx="378" cy="158" r="11" fill="#c6ced7"/><path d="M72 145h14m363 0h12" stroke="#202832" stroke-width="3"/></svg>`;
+  }
+  const MODEL_ARTICLES={
+    "Lada Ока":["en","Oka_(automobile)"],"Lada 2101 «Копейка»":["ru","ВАЗ-2101"],"Lada 2102":["ru","ВАЗ-2102"],
+    "Lada 2103":["en","VAZ-2103"],"Lada 2106":["ru","ВАЗ-2106"],"Lada 2107":["ru","ВАЗ-2107"],
+    "Lada 2108":["ru","ВАЗ-2108"],"Lada 2109":["ru","ВАЗ-2109"],"Lada 2110":["commons","LADA-110.jpg"],
+    "Lada 2114":["commons","VAZ-2114 as a police car.jpg"],"Lada Kalina":["en","Lada_Kalina"],"Lada Priora":["en","Lada_Priora"],
+    "Lada Granta":["en","Lada_Granta"],"Lada Largus":["en","Lada_Largus"],"Lada Niva Legend":["en","Lada_Niva"],"Lada Vesta":["en","Lada_Vesta"],
+    "Renault Logan":["en","Renault_Logan"],"Renault Sandero":["en","Dacia_Sandero"],"Renault Duster":["en","Dacia_Duster"],"Renault Kaptur":["ru","Renault_Kaptur"],
+    "Hyundai Getz":["en","Hyundai_Getz"],"Hyundai Accent":["en","Hyundai_Accent"],"Hyundai Solaris":["ru","Hyundai_Solaris"],
+    "Hyundai Elantra":["en","Hyundai_Elantra"],"Hyundai Creta":["ru","Hyundai_Creta"],"Hyundai Tucson":["en","Hyundai_Tucson"],
+    "Kia Rio":["en","Kia_Rio"],"Kia Ceed":["en","Kia_Ceed"],"Kia Cerato":["en","Kia_Cerato"],"Kia Sportage":["en","Kia_Sportage"],
+    "Toyota Corolla":["en","Toyota_Corolla"],"Toyota Avensis":["en","Toyota_Avensis"],"Toyota Chaser":["en","Toyota_Chaser"],
+    "Toyota Mark II":["en","Toyota_Mark_II"],"Toyota Camry":["en","Toyota_Camry"],"Toyota RAV4":["en","Toyota_RAV4"],"Toyota Crown":["en","Toyota_Crown"],
+    "Nissan Almera":["en","Nissan_Almera"],"Nissan Note":["en","Nissan_Note"],"Nissan Qashqai":["en","Nissan_Qashqai"],
+    "Nissan X-Trail":["en","Nissan_X-Trail"],"Nissan Skyline":["en","Nissan_Skyline"],
+    "Volkswagen Golf":["en","Volkswagen_Golf"],"Volkswagen Polo":["en","Volkswagen_Polo"],"Volkswagen Passat":["en","Volkswagen_Passat"],"Volkswagen Tiguan":["en","Volkswagen_Tiguan"],
+    "Skoda Fabia":["en","Škoda_Fabia"],"Skoda Rapid":["en","Škoda_Rapid"],"Skoda Octavia":["en","Škoda_Octavia"],"Skoda Kodiaq":["en","Škoda_Kodiaq"],
+    "BMW 3 серии":["en","BMW_3_Series"],"BMW 5 серии":["en","BMW_5_Series"],"BMW X3":["en","BMW_X3"],
+    "Mercedes C-класс":["en","Mercedes-Benz_C-Class"],"Mercedes E-класс":["en","Mercedes-Benz_E-Class"],"Mercedes GLC":["en","Mercedes-Benz_GLC"],
+    "Mazda Mazda 3":["en","Mazda3"],"Mazda Mazda 6":["en","Mazda6"],"Mazda CX-5":["en","Mazda_CX-5"],
+    "Honda Civic":["en","Honda_Civic"],"Honda Accord":["en","Honda_Accord"],"Honda CR-V":["en","Honda_CR-V"],
+    "Mitsubishi Lancer":["en","Mitsubishi_Lancer"],"Mitsubishi Outlander":["en","Mitsubishi_Outlander"],"Mitsubishi Pajero":["en","Mitsubishi_Pajero"],
+    "Ford Focus":["en","Ford_Focus"],"Ford Mondeo":["en","Ford_Mondeo"],"Ford Kuga":["en","Ford_Kuga"],
+    "Chevrolet Lacetti":["ru","Chevrolet_Lacetti"],"Chevrolet Cruze":["en","Chevrolet_Cruze"],"Chevrolet Niva":["commons","Chevrolet Niva Silver.jpg"]
+  };
+  const PHOTO_CACHE=new Map();
+  function modelArticle(car){return MODEL_ARTICLES[`${car.brand} ${car.model}`]||null}
+  function modelPhoto(article){
+    if(!article)return Promise.resolve(null);
+    const key=article.join("/");
+    if(!PHOTO_CACHE.has(key)){
+      const commons=article[0]==="commons",url=commons
+        ?`https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent("File:"+article[1])}&prop=imageinfo&iiprop=url&iiurlwidth=700&format=json&origin=*`
+        :`https://${article[0]}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(article[1])}`;
+      PHOTO_CACHE.set(key,fetch(url).then(r=>r.ok?r.json():null).then(data=>{
+        if(!data)return null;
+        if(commons){const page=Object.values(data.query.pages)[0];return page&&page.imageinfo&&page.imageinfo[0]&&page.imageinfo[0].thumburl||null}
+        return data.thumbnail&&data.thumbnail.source||null;
+      }).catch(()=>null));
+    }
+    return PHOTO_CACHE.get(key);
+  }
+  function hydrateCarPhotos(root){
+    root.querySelectorAll("img[data-model-photo]").forEach(img=>{
+      const article=JSON.parse(decodeURIComponent(img.dataset.modelPhoto));
+      modelPhoto(article).then(url=>{if(url&&img.isConnected)img.src=url});
+    });
+  }
+  function fallbackPhoto(car){return `data:image/svg+xml,${encodeURIComponent(carSvg(car))}`}
+  function carImage(car,alt=`${car.brand} ${car.model}`){const article=modelArticle(car),data=article?`data-model-photo="${encodeURIComponent(JSON.stringify(article))}"`:"",source=article?article[0]==="commons"?`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(article[1])}`:`https://${article[0]}.wikipedia.org/wiki/${encodeURIComponent(article[1])}`:"#";return `<img src="${fallbackPhoto(car)}" ${data} alt="${alt}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackPhoto(car)}'"><a class="photo-credit" href="${source}" target="_blank" rel="noopener noreferrer" ${article?"":"hidden"}>Фото · Wikimedia</a>`}
+  function renderView(){
+    const root=document.getElementById("view");
+    if(state.tab==="market")root.innerHTML=marketView();
+    if(state.tab==="garage")root.innerHTML=garageView();
+    if(state.tab==="auction")root.innerHTML=state.level>=FEATURE_LEVEL.auction?auctionView():lockedFeatureView("Аукцион",FEATURE_LEVEL.auction);
+    if(state.tab==="casino")root.innerHTML=state.level>=FEATURE_LEVEL.casino?casinoView():lockedFeatureView("Казино",FEATURE_LEVEL.casino);
+    if(state.tab==="career")root.innerHTML=careerView();
+    if(state.tab==="levels"||state.tab==="stats")root.innerHTML=levelsView();
+    hydrateCarPhotos(root);
+    bindView();
+  }
+  function filtersView(){return `<div class="filters">
+    <div class="field"><label>Марка</label><select id="fBrand"><option>Все марки</option>${BRANDS.filter(x=>brandUnlocked(x)).map(x=>`<option ${state.filters.brand===x?"selected":""}>${x}</option>`).join("")}</select></div>
+    <div class="field"><label>Регион</label><select id="fRegion"><option>Все регионы</option>${REGIONS.map(x=>`<option ${state.filters.region===x?"selected":""}>${x}</option>`).join("")}</select></div>
+    <div class="field"><label>Состояние</label><select id="fState"><option>Любое состояние</option>${["Как новый","Хорошее","Нормальное","Требует ремонта"].map(x=>`<option ${state.filters.state===x?"selected":""}>${x}</option>`).join("")}</select></div>
+    <div class="field"><label>Продавец</label><select id="fSeller"><option>Любой продавец</option>${["Частник","Дилер"].map(x=>`<option ${state.filters.seller===x?"selected":""}>${x}</option>`).join("")}</select></div>
+    <button class="outline filterreset" id="resetFilters">Сбросить</button>
+  </div>`}
+  function filteredMarket(){return unlockedMarket().filter(c=>(state.filters.brand==="Все марки"||c.brand===state.filters.brand)&&(state.filters.region==="Все регионы"||c.region===state.filters.region)&&(state.filters.state==="Любое состояние"||c.state===state.filters.state)&&(state.filters.seller==="Любой продавец"||c.seller===state.filters.seller))}
+  function carCard(c){
+    const bought=!!state.garage.find(x=>x.id===c.id);
+    const tags=[c.urgent?'<span class="badge hot">Срочно</span>':"",c.accident?'<span class="badge hot">После ДТП</span>':"",c.oneOwner?'<span class="badge good">1 владелец</span>':""].filter(Boolean).join("");
+    return `<article class="carcard"><div class="carvisual">${carImage(c)}<div class="badges">${tags}</div></div><div class="cardbody"><h3>${c.brand} ${c.model}</h3><div class="meta">${c.year} год · ${c.mileage.toLocaleString("ru-RU")} км · ${c.region}</div><div class="pricearea"><div class="price">${cash(c.asking)}</div><div class="market">Оценка рынка<b>${cash(c.market)}</b></div></div><div class="cardactions"><button class="outline smallbtn" data-inspect="${c.id}">${c.checked?"Отчёт ✓":"Проверить"}</button><button class="primary smallbtn" data-negotiate-buy="${c.id}" ${bought?"disabled":""}>${bought?"В гараже":"Открыть объявление"}</button></div></div></article>`;
+  }
+  function marketView(){const cars=filteredMarket();return `${filtersView()}<div class="sectionhead"><h2>Свежие объявления</h2><span class="pill">${cars.length} автомобилей</span></div>${cars.length?`<div class="grid">${cars.map(carCard).join("")}</div>`:'<div class="empty">По выбранным фильтрам машин нет. Попробуйте изменить параметры поиска.</div>'}`}
+  function garageView(){
+    const cars=state.garage;
+    return `<div class="sectionhead"><h2>Мой гараж</h2><span class="pill">${cars.length} / ${state.garageSlots} мест</span></div><div class="garage-info"><span class="muted">Подготовь автомобиль и выставь его на продажу. Стоянка и продвижение для дорогих объявлений оплачиваются ежедневно.</span><button class="outline smallbtn" id="expandGarage">Ещё место · ${cash(60000+Math.max(0,state.garageSlots-2)*40000)}</button></div>${cars.length?`<div class="garagegrid">${cars.map(c=>{const prep=c.prep.reduce((s,j)=>s+j.cost,0),estimate=c.market+c.prep.reduce((s,j)=>s+j.gain,0),listing=c.saleListing;return `<article class="carcard garagecard"><div class="carvisual">${carImage(c)}<div class="badges"><span class="badge">Закупка ${cash(c.buyPrice||c.asking)}</span>${c.prep.length?`<span class="badge good">Подготовлено</span>`:""}</div></div><div class="cardbody"><h3>${c.brand} ${c.model}</h3><div class="meta">${c.year} · ${c.mileage.toLocaleString("ru-RU")} км · ${c.region} · ${c.state}</div><div class="pricearea"><div><div class="market">${listing?"Цена объявления":"Рыночная оценка"}</div><div class="price">${cash(listing?listing.price:estimate)}</div></div><div class="market">Вложено<b>${cash(prep)}</b></div></div>${listing?`<div class="sale-status"><span class="badge ${listing.buyerReady?"":"waiting"}">${listing.buyerReady?"Покупатель найден":"В продаже · ожидание покупателя"}</span><span class="meta">${listing.buyerReady?"Можно ответить":`Ожидание: ${listing.daysLeft} дн.`}${listing.storageFee?` · стоянка ${cash(listing.storageFee)}/день`:""}${listing.unpaidFees?` · долг стоянки ${cash(listing.unpaidFees)}`:""}</span></div><div class="worklist">${listing.buyerReady?`<button class="primary smallbtn" data-respond="${c.id}">Ответить покупателю</button>`:`<button class="outline smallbtn" data-unlist="${c.id}">Снять с продажи</button>`}</div>`:`<div class="worklist">${JOBS.map((j,i)=>`<button class="outline smallbtn" data-job="${c.id}:${i}" ${c.prep.some(p=>p.name===j[0])?"disabled":""}>${j[0].split(" ")[0]} · ${cash(Math.round(j[1]*(1-state.perks.discount*.1)))}</button>`).join("")}<button class="primary smallbtn" data-sell="${c.id}">Выставить на продажу</button></div>`}</div></article>`}).join("")}</div>`:'<div class="empty">В гараже пока пусто. Найди выгодное предложение на рынке или выиграй аукцион.</div>'}`;
+  }
+  function auctionView(){
+    const a=state.auction;
+    const remaining=a?Math.max(0,Math.ceil((a.ends-Date.now())/1000)):0;
+    const bidStep=a?(a.step||Math.max(1000,Math.round(a.car.market*.02/1000)*1000)):0;
+    const nextBid=a?a.bid+bidStep:0;
+    const spread=a?a.car.market-a.bid:0;
+    const blind=state.blind;
+    const blindPrice=Math.round(blind.market*.52);
+    const blindPurchase=state.blindKnown?Math.round(blind.asking*.78):blindPrice;
+    return `<div class="sectionhead"><div><h2>Аукционная площадка</h2><div class="meta">Бей ставку вовремя, но оставь запас на подготовку автомобиля.</div></div><span class="pill">Торги против ботов</span></div><div class="auctiongrid">
+      <article class="panel auctioncard auction-live">${a?`<div class="auction-live-layout"><div class="auction-photo">${carImage(a.car)}</div><div class="auction-info"><div class="auction-card-top"><span class="auction-live-badge"><i></i> ИДЁТ ТОРГ</span><span class="meta">Лот #${a.car.id.slice(0,5).toUpperCase()}</span></div><h3>${a.car.brand} ${a.car.model}</h3><div class="auction-car-meta">${a.car.year} · ${a.car.mileage.toLocaleString("ru-RU")} км<br>${a.car.region} · ${a.car.state}</div><div class="auction-clock"><span>До завершения</span><strong class="timer" id="auctionTimer">${remaining} сек.</strong></div><div class="auction-progress"><i id="auctionProgress" style="width:${Math.min(100,remaining/45*100)}%"></i></div><div class="auction-numbers"><div><small>Текущая ставка</small><strong>${cash(a.bid)}</strong></div><div><small>Средняя рыночная цена</small><strong>${cash(a.car.market)}</strong></div><div><small>Разница с оценкой</small><strong class="${spread>=0?"auction-positive":"auction-negative"}">${spread>=0?"+":"−"}${cash(Math.abs(spread))}</strong></div></div><div class="auction-lead ${a.playerLeading?"is-player":""}">${a.playerLeading?"Вы сейчас лидируете":"Бот впереди — успей перебить ставку"}</div><div class="auction-actions"><button class="primary" id="bidBtn" ${state.balance<nextBid?"disabled":""}>Ставка · ${cash(nextBid)}</button><button class="outline" id="newAuction">Другой лот</button></div><small class="auction-footnote">Деньги спишутся только при победе. Разница с рынком — до ремонта и расходов.</small></div></div>`:`<div class="auction-empty"><div class="auction-empty-icon">🔨</div><span class="auction-live-badge"><i></i> ПЛОЩАДКА ГОТОВА</span><h3>Займи место за торгами</h3><p>45 секунд, соперники-боты и шаг ставки 2% от оценки рынка. Победный лот сразу отправится в гараж.</p><div class="auction-rules"><span><b>01</b> Оцени запас цены</span><span><b>02</b> Следи за таймером</span><span><b>03</b> Не потрать всё на ставку</span></div><button class="primary" id="newAuction">Начать торги</button></div>`}</article>
+      <article class="panel auctioncard blind-auction-card"><div class="blind-photo ${state.blindKnown?"revealed":"sealed"}">${carImage(blind)}${state.blindKnown?"":`<div class="blind-cover"><b>?</b><span>ФОТО СКРЫТО</span></div>`}</div><div class="blind-content"><div class="auction-card-top"><span class="badge hot">КОТ В МЕШКЕ</span><span class="meta">Секретный лот</span></div><h3>${state.blindKnown?`${blind.brand} ${blind.model}`:"Рискнёшь вслепую?"}</h3><p class="auction-car-meta">${state.blindKnown?`${blind.year} · ${blind.mileage.toLocaleString("ru-RU")} км · ${blind.state}`:"Марка, пробег и состояние скрыты. Вскрой фото и узнай, что покупаешь."}</p><div class="blind-pricebox"><small>${state.blindKnown?"Цена покупки":"Цена риска"}</small><strong>${cash(blindPurchase)}</strong>${state.blindKnown?`<span>Средняя рыночная цена ${cash(blind.market)}</span>`:`<span>Цена может оказаться выгодной — или нет</span>`}</div><div class="blind-actions"><button class="outline" id="revealBlind" ${state.blindKnown?"disabled":""}>${state.blindKnown?"Автомобиль раскрыт":"Открыть лот · "+cash(3000)}</button><button class="primary" id="buyBlind">${state.blindKnown?"Забрать в гараж · "+cash(blindPurchase):"Купить вслепую · "+cash(blindPrice)}</button></div></div></article>
+    </div><p class="footerhint">Таймер идёт, пока игра открыта. Шаг ставки — около 2% рыночной цены. Не забудь оставить деньги на ремонт и перегон.</p>`;
+  }
+  function casinoView(){
+    const casino=state.casino,roulette=casino.mode==="roulette",limit=CASINO_BET_LIMIT,savedBet=Number(casino.bet),defaultBet=Number.isInteger(savedBet)&&savedBet>=1000&&savedBet<=limit?savedBet:Math.max(1000,Math.min(5000,Math.floor(state.balance/1000)*1000));
+    const savedReels=casino.lastMode==="slots"&&Array.isArray(casino.lastSymbols)&&casino.lastSymbols.length===3?casino.lastSymbols:null;
+    const reels=savedReels&&savedReels.some(symbol=>symbol!=="❔"&&symbol!=="mystery")?savedReels:["car","wheel","fuel"];
+    const reelCounts=new Map();reels.forEach(symbol=>reelCounts.set(symbol,(reelCounts.get(symbol)||0)+1));
+    const rouletteResult=casino.lastMode==="roulette"?casino.lastRoulette:null;
+    const rouletteChoice=rouletteResult?rouletteResult.choice:"red",rouletteNumber=rouletteResult&&Number.isInteger(rouletteResult.guess)?rouletteResult.guess:17;
+    const resultClass=casino.lastNet>0?"win":casino.lastNet<0?"loss":"idle";
+    const net=casino.returned-casino.wagered;
+    const wheel=ROULETTE_ORDER.map((number,index)=>{const color=rouletteColor(number)==="red"?"#b8454c":rouletteColor(number)==="green"?"#188b5b":"#1c2837";return `${color} ${index*360/37}deg ${(index+1)*360/37}deg`}).join(",");
+    const gameMarkup=roulette?`<div class="roulette-play"><div class="roulette-wheel-wrap"><div class="roulette-wheel" style="background:conic-gradient(${wheel})"><div class="roulette-pointer"></div><div class="roulette-center ${rouletteResult?`result-${rouletteResult.color}`:""}"><small>ВЫПАЛО</small><strong>${rouletteResult?rouletteResult.number:"—"}</strong><span>${rouletteResult?rouletteResult.color==="green"?"ЗЕЛЁНОЕ":rouletteResult.color==="red"?"КРАСНОЕ":"ЧЁРНОЕ":"РУЛЕТКА"}</span></div></div><p class="roulette-caption">Европейская рулетка · 0–36</p></div><div class="roulette-pick"><label for="rouletteChoice">На что ставим?</label><select id="rouletteChoice"><option value="red" ${rouletteChoice==="red"?"selected":""}>Красное · ×2</option><option value="black" ${rouletteChoice==="black"?"selected":""}>Чёрное · ×2</option><option value="number" ${rouletteChoice==="number"?"selected":""}>Точное число · ×36</option></select><div class="field roulette-number-field" id="rouletteNumberField" style="display:${rouletteChoice==="number"?"flex":"none"}"><label for="rouletteNumber">Выбери число от 0 до 36</label><input id="rouletteNumber" type="number" min="0" max="36" step="1" value="${rouletteNumber}"></div><div class="roulette-paytable"><span>Красное / чёрное <b>×2</b></span><span>Точное число, включая 0 <b>×36</b></span><small>Выплата включает первоначальную ставку.</small></div></div></div><div class="casino-result ${resultClass}">${rouletteResult&&casino.lastMessage?casino.lastMessage:"Выбери цвет или число и запускай колесо."}</div>`:`<h3>Три барабана</h3><p class="casino-intro">Поймай одинаковые символы. Выплата сразу вернётся на баланс бизнеса.</p><div class="casino-reels">${reels.map(symbol=>`<div class="casino-reel ${reelCounts.get(symbol)>1?"match":""}">${casinoSymbolMarkup(symbol)}</div>`).join("")}</div><div class="casino-result ${resultClass}">${casino.lastMode==="slots"&&casino.lastMessage?casino.lastMessage:"Выбери ставку и нажми «Крутить»."}</div>`;
+    const rules=roulette?`<h4>Рулетка</h4><div><span>Красное или чёрное</span><b>×2</b></div><div><span>Точное число 0–36</span><b>×36</b></div><div><span>Зелёный сектор</span><b>Только число 0</b></div>`:`<h4>Комбинации слотов</h4><div><span>Три семёрки</span><b>×12</b></div><div><span>Три одинаковых</span><b>×5</b></div><div><span>Две одинаковых</span><b>×1,5</b></div><div><span>Без совпадений</span><b>Ставка сгорает</b></div>`;
+    return `<div class="sectionhead"><div><h2>Гараж удачи</h2><div class="meta">Мини-игры на внутриигровые деньги — без покупок и кредитов.</div></div><span class="pill">Лимит ставки ${cash(limit)}</span></div><div class="casino-mode-switch"><button class="casino-mode ${roulette?"":"active"}" data-casino-mode="slots">🎰 Слоты</button><button class="casino-mode ${roulette?"active":""}" data-casino-mode="roulette">🎡 Рулетка</button></div><div class="casino-grid"><section class="panel casino-machine"><div class="casino-topline"><span>${roulette?"🎡 РУЛЕТКА ПЕРЕКУПА":"🎰 СЛОТЫ ПЕРЕКУПА"}</span><span class="casino-wallet">Баланс ${cash(state.balance)}</span></div>${gameMarkup}<div class="casino-controls"><div class="field"><label for="casinoBet">Ставка · от 1 000 до ${cash(limit)}</label><input id="casinoBet" type="number" min="1000" max="${limit}" step="1000" value="${defaultBet}"></div><div class="casino-presets"><button class="casino-chip" data-casino-bet="5000">5 000 ₽</button><button class="casino-chip" data-casino-bet="10000">10 000 ₽</button><button class="casino-chip" data-casino-bet="25000">25 000 ₽</button><button class="casino-chip" data-casino-bet="${limit}">100 000 ₽</button></div><button class="primary casino-spin" id="casinoSpin" ${state.balance<1000?"disabled":""}>${roulette?"Запустить рулетку":"Крутить"} · ${cash(defaultBet)}</button></div><p class="casino-disclaimer">Только игровая валюта. Максимальная ставка — ${cash(limit)} и не может быть взята в долг.</p></section><aside class="panel casino-side"><div class="casino-side-head"><span class="casino-side-icon">📊</span><div><h3>Статистика игры</h3><p>Слоты и рулетка вместе</p></div></div><div class="casino-stats"><div><small>Раундов</small><strong>${casino.plays}</strong></div><div><small>Поставлено</small><strong>${cash(casino.wagered)}</strong></div><div><small>Выплачено</small><strong>${cash(casino.returned)}</strong></div><div><small>Итог</small><strong class="${net>=0?"auction-positive":"auction-negative"}">${net>=0?"+":""}${cash(net)}</strong></div></div><div class="casino-rules">${rules}</div><div class="casino-record">🏆 Лучшая выплата <strong>${cash(casino.bestWin)}</strong></div></aside></div>`;
+  }
+  function rouletteColor(number){return number===0?"green":ROULETTE_RED.has(number)?"red":"black"}
+  function setCasinoBusy(busy,label){
+    document.querySelectorAll("#casinoBet,.casino-chip,[data-casino-mode],#rouletteChoice,#rouletteNumber").forEach(control=>control.disabled=busy);
+    const button=document.getElementById("casinoSpin");
+    if(!button)return;
+    if(busy){button.disabled=true;button.textContent=label;return}
+    updateCasinoBet();
+  }
+  async function animateSlotSpin(symbols){
+    const reels=Array.from(document.querySelectorAll(".casino-reel"));
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      reels.forEach((reel,index)=>{reel.innerHTML=casinoSymbolMarkup(symbols[index]);reel.classList.add("stopped")});
+      return;
+    }
+    await Promise.all(reels.map((reel,index)=>new Promise(resolve=>{
+      let ticks=0;
+      reel.classList.add("spinning");
+      const interval=setInterval(()=>{
+        ticks++;
+        if(ticks>=10+index*4){
+          clearInterval(interval);
+          reel.innerHTML=casinoSymbolMarkup(symbols[index]);
+          reel.classList.remove("spinning");
+          reel.classList.add("stopped");
+          resolve();
+        }else reel.innerHTML=casinoSymbolMarkup(pick(CASINO_SYMBOLS));
+      },85);
+    })));
+    await new Promise(resolve=>setTimeout(resolve,180));
+  }
+  async function animateRoulette(number){
+    const wheel=document.querySelector(".roulette-wheel");
+    if(!wheel||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const index=ROULETTE_ORDER.indexOf(number),sector=360/ROULETTE_ORDER.length;
+    const target=360*5+(360-(index+.5)*sector)%360;
+    wheel.classList.add("spinning");
+    requestAnimationFrame(()=>{wheel.style.transform=`rotate(${target}deg)`});
+    await new Promise(resolve=>setTimeout(resolve,3050));
+  }
+  function updateCasinoBet(){
+    const input=document.getElementById("casinoBet"),button=document.getElementById("casinoSpin");
+    if(!input||!button)return;
+    const bet=Number(input.value),choice=document.getElementById("rouletteChoice"),numberInput=document.getElementById("rouletteNumber");
+    const numberBetValid=!choice||choice.value!=="number"||!!numberInput&&Number.isInteger(Number(numberInput.value))&&Number(numberInput.value)>=0&&Number(numberInput.value)<=36;
+    button.textContent=Number.isFinite(bet)?`${state.casino.mode==="roulette"?"Запустить рулетку":"Крутить"} · ${cash(bet)}`:"Крутить";
+    button.disabled=!Number.isInteger(bet)||bet<1000||bet>CASINO_BET_LIMIT||bet>state.balance||!numberBetValid;
+  }
+  async function spinCasino(){
+    if(state.level<FEATURE_LEVEL.casino){notify("Казино откроется на 3-м уровне.");state.tab="levels";save();render();return}
+    if(casinoSpinInProgress)return;
+    const input=document.getElementById("casinoBet"),bet=Number(input&&input.value);
+    if(!Number.isInteger(bet)||bet<1000||bet>CASINO_BET_LIMIT){notify(`Ставка должна быть от 1 000 до ${cash(CASINO_BET_LIMIT)}.`);return}
+    if(bet>state.balance){notify("На такую ставку не хватает баланса.");return}
+    const mode=state.casino.mode,choice=document.getElementById("rouletteChoice")?.value||"red",guess=Number(document.getElementById("rouletteNumber")?.value);
+    if(mode==="roulette"&&choice==="number"&&(!Number.isInteger(guess)||guess<0||guess>36)){notify("Выбери число от 0 до 36.");return}
+    state.casino.bet=bet;
+    save();
+    casinoSpinInProgress=true;
+    setCasinoBusy(true,mode==="roulette"?"Колесо крутится…":"Барабаны крутятся…");
+    try{
+      let payout=0;
+      if(mode==="roulette"){
+        const number=rand(0,36);
+        await animateRoulette(number);
+        if(bet>state.balance){notify("Баланс изменился во время вращения — ставка не списана.");render();return}
+        const color=rouletteColor(number),won=choice==="number"?number===guess:color===choice;
+        state.balance-=bet;
+        payout=won?bet*(choice==="number"?36:2):0;
+        state.casino.lastRoulette={number,color,choice,guess:choice==="number"?guess:null,payout};
+        state.casino.lastMode="roulette";
+        state.casino.lastMessage=won?`Выпало ${number} — ${color==="green"?"зелёное":color==="red"?"красное":"чёрное"}. Выплата ${cash(payout)} (включая ставку).`: `Выпало ${number} — ${color==="green"?"зелёное":color==="red"?"красное":"чёрное"}. Ставка ${cash(bet)} не сыграла.`;
+      }else{
+        const symbols=Array.from({length:3},()=>pick(CASINO_SYMBOLS));
+        await animateSlotSpin(symbols);
+        if(bet>state.balance){notify("Баланс изменился во время вращения — ставка не списана.");render();return}
+        state.balance-=bet;
+        let multiplier=0;
+        if(symbols.every(symbol=>symbol==="seven"))multiplier=12;
+        else if(new Set(symbols).size===1)multiplier=5;
+        else if(symbols[0]===symbols[1]||symbols[0]===symbols[2]||symbols[1]===symbols[2])multiplier=1.5;
+        payout=Math.round(bet*multiplier);state.casino.lastSymbols=symbols;state.casino.lastMode="slots";
+        state.casino.lastMessage=payout?`Выплата ${cash(payout)}. ${payout>=bet?`Итог раунда: +${cash(payout-bet)}.`:`Итог раунда: −${cash(bet-payout)}.`}`:`Комбинация не выпала. Ставка ${cash(bet)} потеряна.`;
+      }
+      state.balance+=payout;
+      state.casino.plays++;state.casino.wagered+=bet;state.casino.returned+=payout;state.casino.bestWin=Math.max(state.casino.bestWin,payout);
+      state.casino.lastNet=payout-bet;
+      addHistory(`Казино (${mode==="roulette"?"рулетка":"слоты"}): ставка ${cash(bet)}, выплата ${cash(payout)}`);
+      save();sound(payout?780:260);render();
+    }finally{
+      casinoSpinInProgress=false;
+      setCasinoBusy(false);
+    }
+  }
+  function ensureQuests(){if(!state.quests.length)state.quests=[{id:"sell-lada",title:"Продать 2 автомобиля Lada с маржой от 15%",target:2,progress:0,reward:25000,done:false},{id:"inspect-3",title:"Проверить 3 автомобиля по базе",target:3,progress:0,reward:10000,done:false},{id:"earn",title:"Заработать 50 000 ₽ чистой прибыли",target:50000,progress:0,reward:20000,done:false,kind:"profit"}]}
+  function careerView(){
+    ensureQuests();const loan=state.loan;
+    return `<div class="sectionhead"><h2>Карьера и развитие</h2><span class="pill">${rank()}</span></div>${state.event?`<div class="notice">📢 ${state.event}</div>`:""}<div class="careergrid"><section class="panel careerbox"><h3>Дневные задания</h3>${state.quests.map(q=>`<div class="quest"><div class="questtop"><strong>${q.title}</strong><span>${q.done?"✅":q.kind==="profit"?cash(q.progress)+" / "+cash(q.target):q.progress+" / "+q.target}</span></div><div class="progress"><i style="width:${Math.min(100,q.progress/q.target*100)}%"></i></div><div class="inline" style="justify-content:space-between;margin-top:8px"><small class="muted">Награда ${cash(q.reward)}</small><button class="outline smallbtn" data-quest="${q.id}" ${!q.done||q.claimed?"disabled":""}>${q.claimed?"Получено":"Забрать"}</button></div></div>`).join("")}</section>
+    <section class="panel careerbox"><h3>Оборотный кредит</h3>${loan?`<p>Остаток долга: <b>${cash(loan.amount)}</b> · ставка ${loan.rate}% в день</p><p class="meta">Платёж за день: ${cash(Math.ceil(loan.amount*loan.rate/100))}. Просрочка увеличит долг.</p><button class="primary smallbtn" id="repayLoan">Погасить кредит</button>`:`<p class="muted">Получите средства на закупку. Проценты начисляются при смене дня.</p><div class="field"><label>Сумма кредита (до 250 000 ₽)</label><input id="loanAmount" type="number" min="25000" max="250000" step="5000" value="100000"></div><button class="primary" id="takeLoan">Оформить кредит · 4% в день</button>`}</section>
+    <section class="panel careerbox"><h3>Перки перекупа</h3><div class="perk"><div><b>Рациональный ремонт</b><div class="meta">Скидка на работы в гараже: ${state.perks.discount*10}%</div></div><button class="outline smallbtn" data-perk="discount" ${state.perks.discount>=3||state.deals<2+state.perks.discount*3?"disabled":""}>${state.perks.discount>=3?"Максимум":"Изучить · "+(2+state.perks.discount*3)+" сделок"}</button></div><div class="perk"><div><b>Проверка пробега</b><div class="meta">${state.perks.mileage?"Скрутка видна бесплатно":"Бесплатно раскрывает скрученный пробег"}</div></div><button class="outline smallbtn" data-perk="mileage" ${state.perks.mileage||state.deals<5?"disabled":""}>${state.perks.mileage?"Изучено":"Изучить · 5 сделок"}</button></div><div class="perk"><div><b>Стальные нервы</b><div class="meta">+${state.perks.patience*15}% терпения в переговорах</div></div><button class="outline smallbtn" data-perk="patience" ${state.perks.patience>=3||state.deals<3+state.perks.patience*4?"disabled":""}>${state.perks.patience>=3?"Максимум":"Изучить · "+(3+state.perks.patience*4)+" сделок"}</button></div></section>
+    <section class="panel careerbox"><h3>Смена региона</h3><p class="muted">Перегон стоит 10 000 ₽. В каждом регионе своя цена и подборка автомобилей.</p><div class="field"><label>Куда едем?</label><select id="moveRegion">${REGIONS.filter(r=>r!==state.region).map(r=>`<option>${r}</option>`).join("")}</select></div><button class="outline" id="moveBtn">Перегнать автомобильный бизнес · 10 000 ₽</button></section>
+    </div>`;
+  }
+  function levelsView(){
+    const level=state.level,current=levelData(),next=LEVELS[level]||null,progress=(level-1)/(LEVELS.length-1)*100;
+    const cards=LEVELS.map(item=>{
+      const status=item.level<level?"complete":item.level===level?"current":"locked";
+      const mark=status==="complete"?"Открыт":status==="current"?"Текущий уровень":`Уровень ${item.level}`;
+      return `<article class="level-card ${status}"><span class="level-mark">${mark}</span><h3>${item.name}</h3><p><b>Автомобили:</b> ${item.cars}</p><p><b>Потолок цены:</b> до ${cash(item.maxPrice)}</p><p><b>Открывается:</b> ${item.features}</p><div class="level-pay"><span>Цена перехода</span><strong>${item.fee?cash(item.fee):"Стартовый уровень"}</strong></div></article>`;
+    }).join("");
+    const action=next?`<section class="panel level-action"><div><h3>Следующий уровень: ${next.name}</h3><div class="meta">Переход стоит ${cash(next.fee)} · на балансе ${cash(state.balance)}.</div><div class="meta">После оплаты откроются: ${next.cars} и ${next.features.toLowerCase()}.</div></div><button class="primary" id="upgradeLevel" ${state.balance<next.fee?"disabled":""}>Повысить уровень · ${cash(next.fee)}</button></section>`:`<section class="panel level-action"><div><h3>Максимальный уровень достигнут</h3><div class="meta">Весь рынок и игровые режимы открыты.</div></div></section>`;
+    return `<div class="sectionhead"><div><h2>Прокачка</h2><div class="meta">Каждый уровень открывает машины по рыночной стоимости, а не только по марке.</div></div><span class="pill">Уровень ${level} / ${LEVELS.length}</span></div><section class="panel level-overview"><h3>${current.name} · машины до ${cash(current.maxPrice)}</h3><div class="progress"><i style="width:${progress}%"></i></div><p class="meta">Повышение оплачивается один раз за каждый следующий уровень. После покупки обновится рынок и появятся машины дороже.</p></section>${action}<div class="levels-grid">${cards}</div>`;
+  }
+  function lockedFeatureView(name,required){
+    return `<section class="panel feature-lock"><div class="lock-icon">🔒</div><h2>${name} пока закрыт</h2><p>Доступ откроется на ${required}-м уровне. Сейчас у вас уровень ${state.level} · ${levelData().name}.</p><button class="primary" id="openLevels">Перейти к прокачке</button></section>`;
+  }
+  function upgradeLevel(){
+    const next=LEVELS[state.level];
+    if(!next){notify("У вас уже максимальный уровень.");return}
+    if(state.balance<next.fee){notify(`Для повышения нужно ${cash(next.fee)}. Не хватает ${cash(next.fee-state.balance)}.`);return}
+    state.balance-=next.fee;
+    state.level=next.level;
+    state.stats.spent+=next.fee;
+    state.market=Array.from({length:12},()=>makeCar({region:state.region}));
+    state.filters.brand="Все марки";
+    state.blind=makeCar({region:state.region});
+    state.blindKnown=false;
+    addHistory(`Повышен уровень до ${state.level}: ${levelData().name}, оплачено ${cash(next.fee)}`);
+    save();sound(720);notify(`Уровень повышен! Открыты: ${next.cars}.`);
+    render();
+  }
+  function bindView(){
+    const on=(sel,fn)=>{const e=document.querySelector(sel);if(e)e.onclick=fn};
+    ["Brand","Region","State","Seller"].forEach((x,i)=>{const el=document.getElementById("f"+x);if(el)el.onchange=()=>{state.filters[["brand","region","state","seller"][i]]=el.value;save();renderView()}});
+    on("#resetFilters",()=>{state.filters={brand:"Все марки",region:"Все регионы",state:"Любое состояние",seller:"Любой продавец"};save();renderView()});
+    document.querySelectorAll("[data-inspect]").forEach(b=>b.onclick=()=>inspectCar(b.dataset.inspect));
+    document.querySelectorAll("[data-negotiate-buy]").forEach(b=>b.onclick=()=>openDealSheet(findMarket(b.dataset.negotiateBuy),"buy"));
+    document.querySelectorAll("[data-job]").forEach(b=>b.onclick=()=>doJob(b.dataset.job));
+    document.querySelectorAll("[data-sell]").forEach(b=>b.onclick=()=>openDealSheet(state.garage.find(x=>x.id===b.dataset.sell),"sell"));
+    document.querySelectorAll("[data-respond]").forEach(b=>b.onclick=()=>respondBuyer(b.dataset.respond));
+    document.querySelectorAll("[data-unlist]").forEach(b=>b.onclick=()=>cancelListing(b.dataset.unlist));
+    on("#expandGarage",expandGarage);on("#newAuction",startAuction);on("#bidBtn",bidAuction);
+    on("#revealBlind",revealBlind);on("#buyBlind",buyBlind);
+    on("#upgradeLevel",upgradeLevel);
+    on("#openLevels",()=>{state.tab="levels";save();render()});
+    on("#casinoSpin",spinCasino);
+    const casinoBet=document.getElementById("casinoBet");if(casinoBet)casinoBet.oninput=()=>{const bet=Number(casinoBet.value);if(Number.isInteger(bet)&&bet>=1000&&bet<=CASINO_BET_LIMIT){state.casino.bet=bet;save()}updateCasinoBet()};
+    document.querySelectorAll("[data-casino-mode]").forEach(b=>b.onclick=()=>{state.casino.mode=b.dataset.casinoMode;save();renderView()});
+    const rouletteChoice=document.getElementById("rouletteChoice");if(rouletteChoice)rouletteChoice.onchange=()=>{const numberField=document.getElementById("rouletteNumberField");if(numberField)numberField.style.display=rouletteChoice.value==="number"?"flex":"none";updateCasinoBet()};
+    const rouletteNumber=document.getElementById("rouletteNumber");if(rouletteNumber)rouletteNumber.oninput=updateCasinoBet;
+    document.querySelectorAll("[data-casino-bet]").forEach(b=>b.onclick=()=>{const input=document.getElementById("casinoBet");if(!input)return;const affordable=Math.floor(state.balance/1000)*1000;input.value=Math.max(1000,Math.min(Number(b.dataset.casinoBet),CASINO_BET_LIMIT,affordable||1000));state.casino.bet=Number(input.value);save();updateCasinoBet()});
+    on("#takeLoan",takeLoan);on("#repayLoan",repayLoan);on("#moveBtn",moveRegion);
+    document.querySelectorAll("[data-perk]").forEach(b=>b.onclick=()=>buyPerk(b.dataset.perk));
+    document.querySelectorAll("[data-quest]").forEach(b=>b.onclick=()=>claimQuest(b.dataset.quest));
+  }
+  function findMarket(id){return state.market.find(c=>c.id===id)}
+  function inspectCar(id){
+    const c=findMarket(id);if(!c)return;
+    const cost=c.checked?0:Math.max(2500,FULL_DIAGNOSTIC_COST-Math.round(state.perks.discount*500));
+    if(!c.checked&&state.balance<cost){notify("Не хватает денег на проверку.");return}
+    if(!c.checked){state.balance-=cost;c.checked=true;c.knownDefects=[];if(c.defects.rolled)c.knownDefects.push("Возможен скрученный пробег — фактический пробег выше на 80–160 тыс. км");if(c.defects.accident)c.knownDefects.push("Обнаружены окрашенные элементы / следы ДТП");if(c.defects.engine)c.knownDefects.push("Есть проблемы с двигателем");if(c.defects.registration)c.knownDefects.push("Запрет на регистрационные действия");if(c.urgent)c.knownDefects.push("Продавцу срочно нужны деньги — готов уступить");if(!c.knownDefects.length)c.knownDefects.push("Серьёзных скрытых проблем не найдено");c.inspectionCost=cost;questProgress("inspect-3",1);addHistory(`Проверка ${c.brand} ${c.model} за ${cash(cost)}`)}
+    save();sound();showModal("Отчёт по базе и толщиномер",`<p><b>${c.brand} ${c.model}</b> · ${c.year} год</p><ul>${c.knownDefects.map(d=>`<li>${d}</li>`).join("")}</ul><p class="meta">Отчёт проверяет историю и кузов. Оцените риск ремонта и регистрации перед покупкой.</p>`,[{text:"Назад",class:"outline",action:closeModal},{text:"Готово",class:"deal-primary",action:closeModal}],"deal-sheet");
+  }
+  function openDealSheet(c,type){
+    if(!c)return;
+    if(type==="buy"&&state.garage.length>=state.garageSlots){notify("Гараж заполнен. Продайте машину или расширьте гараж.");return}
+    if(type==="sell"&&c.saleListing){notify("Это авто уже выставлено на продажу.");return}
+    activeDeal={car:c,type,npc:null,tradeOpen:false,feedback:"",openSections:{}};
+    renderDealSheet();
+  }
+  function renderDealSheet(){
+    const deal=activeDeal;if(!deal)return;
+    const c=deal.car,buy=deal.type==="buy",npc=deal.npc;
+    const bodyRoot=document.querySelector("#modalRoot .modalbody"),scrollTop=bodyRoot?bodyRoot.scrollTop:0;
+    const prepCost=c.prep.reduce((s,j)=>s+j.cost,0),estimate=c.market+c.prep.reduce((s,j)=>s+j.gain,0);
+    const price=buy?c.asking:Math.round(estimate/1000)*1000;
+    const purchasePrice=buy&&npc&&npc.counterOffered&&npc.mood>0?npc.price:price;
+    const leftover=buy?state.balance-purchasePrice:state.balance+price;
+    const title=buy?`${c.brand} ${c.model} ${c.year}`:`Продажа · ${c.brand} ${c.model}`;
+    const dealPrice=buy?purchasePrice:price;
+    const assessment=dealPrice<c.market*.96?"Ниже диапазона оценки":dealPrice>c.market*1.04?"Выше диапазона оценки":"В диапазоне оценки";
+    const estimateOpen=!!(deal.openSections&&deal.openSections.estimate),workOpen=!!(deal.openSections&&deal.openSections.work);
+    const inspection=c.checked?`Диагностика пройдена · ${c.knownDefects.length?c.knownDefects.join("; "):"проблемы не найдены"}`:`Кузов: ${c.bodyChecked?"осмотрен":"не проверен"}　 Двигатель: не проверен　 История ДТП: не проверена`;
+    const chat=npc?`<div class="seller-heading"><div><strong>${npc.name}</strong><div class="meta">${npc.character}</div></div><div class="seller-status">${npc.mood>55?"Настроен":npc.mood>0?"Раздражён":"Ушёл"}</div></div><div class="mood"><i style="width:${npc.mood}%"></i></div><div class="seller-chat-layout"><section class="seller-chat-column"><div class="seller-chat-label">Переписка</div><div class="chat-panel" id="sellerChat">${npc.messages.map(m=>`<div class="chat-message ${m.by==="player"?"player":""}"><strong>${m.by==="player"?"Вы":npc.name}</strong>${escapeHtml(m.text)}</div>`).join("")}</div>${deal.feedback?`<p class="buyer-message">${deal.feedback}</p>`:""}</section><section class="seller-offer-panel"><div class="seller-current-offer"><span>Цена продавца</span><strong>${cash(npc.price)}</strong></div><p class="chat-intro">Предложите свою цену или выберите аргумент.</p><div class="offer-row"><input id="sellerOffer" type="number" min="1000" step="1000" value="${npc.offerPrice}" aria-label="Предложить цену" ${npc.mood<=0?"disabled":""}><button class="deal-primary" id="sellerSubmit" ${npc.mood<=0?"disabled":""}>Предложить</button></div><div class="price-steps">${[15,10,5].map(n=>`<button class="arg-step" data-seller-step="${n}" ${npc.mood<=0?"disabled":""}>−${n}%</button>`).join("")}</div><div class="arguments">${sellerArguments(c).map(a=>`<button class="argbtn" data-seller-arg="${a.key}" ${npc.mood<=0?"disabled":""}><strong>${a.title}</strong><small>${a.subtitle}</small></button>`).join("")}</div></section></div>`:`<div class="buy-trade-heading"><div><h3>Торг с продавцом</h3><p>Запустите переговоры кнопкой «Начать торг» рядом с ценой автомобиля.</p></div></div>`;
+    const saleInvestment=(c.buyPrice||c.asking)+prepCost,projectedProfit=price-saleInvestment,marketGap=c.market-dealPrice;
+    const dealIndicators=buy
+      ?`<div class="deal-indicator"><small>Рынок · ${c.region}</small><strong>${cash(c.market)}</strong></div><div class="deal-indicator"><small>${marketGap>=0?"Экономия к рынку":"Выше рынка"}</small><strong class="${marketGap>=0?"positive":"negative"}">${cash(Math.abs(marketGap))}</strong></div><div class="deal-indicator"><small>Отчёт по авто</small><strong class="${c.checked?"positive":"negative"}">${c.checked?"Проверено":"Не проверено"}</strong></div>`
+      :`<div class="deal-indicator"><small>Рыночная оценка</small><strong>${cash(estimate)}</strong></div><div class="deal-indicator"><small>Вложено в авто</small><strong>${cash(saleInvestment)}</strong></div><div class="deal-indicator"><small>Прогноз прибыли</small><strong id="dealProjectedProfit" class="${projectedProfit>=0?"positive":"negative"}">${cash(projectedProfit)}</strong></div>`;
+    const listingControl=buy?"":`<div class="deal-listing-control"><label for="listingPrice">Цена объявления</label><input id="listingPrice" type="number" min="1000" step="1000" value="${price}"><small>Ориентируйтесь на рынок и подготовку авто: завышенная цена увеличит ожидание покупателя.</small></div>`;
+    const tradeSection=buy&&npc?`<section class="buy-trade-section" id="tradeAccordion">${chat}</section>`:"";
+    const dealSummary=`<section class="deal-overview ${buy?"buy-mode":"sell-mode"}"><div class="deal-overview-photo">${carImage(c)}</div><div class="deal-overview-panel"><div class="deal-kicker"><i></i>${buy?"Выкуп автомобиля":"Продажа автомобиля"}</div><h3>${c.brand} ${c.model} ${c.year}</h3><div class="meta">${c.year} · ${c.mileage.toLocaleString("ru-RU")} км · ${c.region} · ${c.state}</div><div class="deal-price-card"><div><small>${buy&&npc?"Актуальная цена продавца":buy?"Цена продавца":"Цена объявления"}</small><div class="deal-price">${cash(dealPrice)}</div></div><div class="deal-assessment">${assessment}</div></div><div class="deal-indicators">${dealIndicators}</div>${listingControl}${buy&&!npc?`<button class="deal-primary" data-deal-trade>Начать торг</button>`:""}</div></section>`;
+    const inspectionBlock=buy?`<section class="deal-inspection"><div class="deal-panel-heading"><span>Проверка автомобиля</span><span class="deal-inspection-status">${c.checked?"Отчёт получен":"Перед покупкой"}</span></div><p>${inspection}</p><div class="inspection-actions"><button class="deal-secondary" data-body-check>Осмотреть кузов · бесплатно</button><button class="deal-primary" data-full-check>Полная диагностика · ${cash(c.checked?0:FULL_DIAGNOSTIC_COST)}</button></div></section>`:"";
+    const details=`<section class="deal-information"><div class="deal-detail-grid"><div class="accordion ${estimateOpen?"open":""}"><button class="accordion-toggle" data-accordion="estimate">Расчёт оценки <span>${estimateOpen?"−":"+"}</span></button><div class="accordion-content">Рыночная оценка по региону ${c.region}: <b>${cash(c.market)}</b>. Диапазон: ${cash(Math.round(c.market*.96))} — ${cash(Math.round(c.market*1.04))}. Работы добавляют к прогнозу ${cash(estimate-c.market)}.</div></div><div class="accordion ${workOpen?"open":""}"><button class="accordion-toggle" data-accordion="work">Работы и прогноз <span>${workOpen?"−":"+"}</span></button><div class="accordion-content">Закупка: ${cash(c.buyPrice||c.asking)} · подготовка: ${cash(prepCost)} · прогноз цены: ${cash(estimate)}. ${c.prep.length?c.prep.map(j=>`${j.name} (${cash(j.cost)})`).join(" · "):"Работы не выполнялись."}</div></div></div></section>`;
+    const support=npc?tradeSection:`<div class="deal-support-grid ${buy?"with-inspection":""}">${inspectionBlock}${details}</div>`;
+    const body=`<div class="deal-workspace ${npc?"is-negotiating":""}">${dealSummary}${support}</div>`;
+    showModal(title,body,[],"deal-sheet");
+    const root=document.getElementById("modalRoot");
+    hydrateCarPhotos(root);
+    root.querySelector(".modalbody").scrollTop=scrollTop;
+    root.querySelector(".modalfoot").innerHTML=`<div class="deal-balance"><span>Доступно: <strong>${cash(state.balance)}</strong><br>${buy?"Работы оплачиваются отдельно":"Публикация бесплатна"}</span><span>${buy?"После покупки":"После продажи"}: <strong id="dealRemainder">${cash(leftover)}</strong></span></div><button class="outline" id="dealBack">Назад</button><button class="deal-primary" id="dealPrimary">${buy?(purchasePrice<price?`Принять предложение за ${cash(purchasePrice)}`:`Купить за ${cash(price)}`):"Выставить на продажу"}</button>`;
+    root.querySelector("#dealBack").onclick=()=>{activeDeal=null;closeModal()};
+    root.querySelector("#dealPrimary").onclick=()=>{if(buy){if(state.balance<purchasePrice){notify("Не хватает денег на покупку.");return}activeDeal=null;buyCar(c,purchasePrice);closeModal()}else listCar(c.id,Number(root.querySelector("#listingPrice").value))};
+    const listingInput=root.querySelector("#listingPrice");
+    if(listingInput)listingInput.oninput=()=>{
+      const listingPrice=Number(listingInput.value)||0,profit=listingPrice-saleInvestment;
+      const profitLabel=root.querySelector("#dealProjectedProfit"),remainderLabel=root.querySelector("#dealRemainder");
+      if(profitLabel){profitLabel.textContent=cash(profit);profitLabel.classList.toggle("positive",profit>=0);profitLabel.classList.toggle("negative",profit<0)}
+      if(remainderLabel)remainderLabel.textContent=cash(state.balance+listingPrice);
+    };
+    root.querySelectorAll("[data-accordion]").forEach(button=>button.onclick=()=>{
+      const key=button.dataset.accordion;
+      if(!deal.openSections)deal.openSections={};
+      deal.openSections[key]=!deal.openSections[key];
+      renderDealSheet();
+    });
+    const startTrade=root.querySelector("[data-deal-trade]");
+    if(startTrade)startTrade.onclick=beginSellerTrade;
+    if(buy){
+      const bodyCheck=root.querySelector("[data-body-check]"),fullCheck=root.querySelector("[data-full-check]");
+      if(bodyCheck)bodyCheck.onclick=()=>dealInspection(c,"body");
+      if(fullCheck)fullCheck.onclick=()=>dealInspection(c,"full");
+    }
+    if(npc){
+      root.querySelector("#sellerSubmit").onclick=()=>submitOffer(npc,c,Number(root.querySelector("#sellerOffer").value),title);
+      root.querySelectorAll("[data-seller-step]").forEach(button=>button.onclick=()=>{const value=Math.round(npc.price*(1-Number(button.dataset.sellerStep)/100)/1000)*1000;root.querySelector("#sellerOffer").value=value});
+      root.querySelectorAll("[data-seller-arg]").forEach(button=>button.onclick=()=>applyArgument(npc,c,button.dataset.sellerArg));
+      const chatColumn=root.querySelector(".seller-chat-column");
+      if(chatColumn){
+        chatColumn.insertAdjacentHTML("beforeend",`<div class="seller-ai-chat"><label for="sellerFreeText">Напишите продавцу своими словами</label><textarea id="sellerFreeText" maxlength="400" aria-label="Сообщение продавцу" placeholder="Например: пробег большой, готов приехать сегодня и обсудить цену." ${npc.mood<=0||deal.aiBusy?"disabled":""}>${escapeHtml(deal.chatDraft||"")}</textarea><button class="deal-primary" id="sellerAiSend" ${npc.mood<=0||deal.aiBusy?"disabled":""}>${deal.aiBusy?"Продавец печатает…":"Отправить сообщение"}</button><small>Нейросеть отвечает на довод; скидку и настроение рассчитывает игра.</small></div>`);
+        const freeText=root.querySelector("#sellerFreeText"),sendButton=root.querySelector("#sellerAiSend");
+        freeText.oninput=()=>{deal.chatDraft=freeText.value};
+        freeText.onkeydown=event=>{if(event.key==="Enter"&&!event.shiftKey&&!event.isComposing){event.preventDefault();sendSellerMessage(c,npc)}};
+        sendButton.onclick=()=>sendSellerMessage(c,npc);
+      }
+      const panel=root.querySelector("#sellerChat");if(panel)panel.scrollTop=panel.scrollHeight;
+    }
+  }
+  function sellerArguments(c){
+    const hasDefect=!!(c.defects.engine||c.defects.accident||c.defects.registration||c.defects.rolled);
+    return [
+      {key:"cash",title:"Наличка сегодня",subtitle:"Деньги готовы прямо сейчас",change:-.055,cost:4,valid:true},
+      {key:"defect",title:"Нашёл дефект",subtitle:"Указываю на конкретный изъян",change:hasDefect?-.09:-.02,cost:hasDefect?7:21,valid:hasDefect},
+      {key:"walk",title:"Пойду смотреть другой",subtitle:"Ухожу — вернуть будет сложно",change:-.045,cost:18,valid:true},
+      {key:"cheaper",title:"Видел дешевле",subtitle:"Есть альтернативные предложения",change:-.05,cost:8,valid:c.asking>c.market*.85},
+      {key:"expert",title:"Я в этом понимаю",subtitle:"Показываю знание техники",change:c.mileage>120000?-.065:-.025,cost:c.mileage>120000?6:15,valid:c.mileage>120000},
+      {key:"sympathy",title:"Войди в положение",subtitle:"Личный контакт и обаяние",change:-.035,cost:4,valid:true},
+      {key:"budget",title:"Мой бюджет ограничен",subtitle:"Называю максимальную сумму",change:-.045,cost:3,valid:true},
+      {key:"history",title:"История обслуживания",subtitle:"Прошу документы на ТО",change:c.serviceHistory?-.015:-.045,cost:c.serviceHistory?12:6,valid:!c.serviceHistory}
+    ];
+  }
+  function beginSellerTrade(){
+    const deal=activeDeal;if(!deal||deal.type!=="buy")return;
+    const c=deal.car;
+    if(!deal.npc){
+      const names=["Денис","Игорь","Алексей","Сергей","Виктор"],characters=["Нервный","Хитрый","Спокойный","Принципиальный"];
+      const name=pick(names),character=pick(characters);
+      deal.npc={type:"buy",id:c.id,name,character,price:c.asking,initial:c.asking,mood:100,budget:Math.round(c.market*.96),offerPrice:Math.round(c.asking*.9/1000)*1000,counterOffered:false,round:0,messages:[]};
+      deal.npc.messages.push({by:"npc",text:"Слушаю вас. Если вопрос по цене — сначала смотрим состояние."},{by:"npc",text:`Ориентир такой: ${cash(c.asking)}. Машина своих денег стоит.`});
+      if(c.mileage>120000)deal.npc.messages.push({by:"npc",text:`Пробег высокий: ${c.mileage.toLocaleString("ru-RU")} км. Учёл это в цене.`});
+      if(!c.urgent)deal.npc.messages.push({by:"npc",text:"Модель ликвидная, сильно уступать не планирую."});
+    }
+    deal.tradeOpen=true;renderDealSheet();
+    const root=document.getElementById("modalRoot"),body=root.querySelector(".modalbody");
+    body.scrollTop=0;
+  }
+  async function sendSellerMessage(c,npc){
+    const deal=activeDeal;
+    if(!deal||deal.npc!==npc||deal.aiBusy||npc.mood<=0)return;
+    const field=document.querySelector("#modalRoot #sellerFreeText");
+    const message=field&&field.value.trim();
+    if(!message){notify("Напишите сообщение продавцу.");return}
+    if(message.length>400){notify("Сообщение не должно быть длиннее 400 символов.");return}
+    deal.chatDraft=message;deal.aiBusy=true;renderDealSheet();
+    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
+    try{
+      if(location.protocol==="file:")throw new Error("Запустите игру через npm run dev или откройте опубликованную версию.");
+      if(location.hostname.endsWith(".github.io"))throw new Error("AI-чат пока недоступен на статической версии GitHub Pages. Обычный торг работает.");
+      const response=await fetch("/api/negotiate",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        signal:controller.signal,
+        body:JSON.stringify({
+          message,
+          npc:{name:npc.name,character:npc.character,price:npc.price,mood:npc.mood},
+          car:{brand:c.brand,model:c.model,year:c.year,mileage:c.mileage,region:c.region,condition:c.state,urgent:!!c.urgent,bodyChecked:!!c.bodyChecked,fullDiagnostic:!!c.checked,knownDefects:c.checked?c.knownDefects.slice(0,4):[]},
+          history:npc.messages.slice(-8).map(item=>({by:item.by,text:item.text}))
+        })
+      });
+      let result=null;
+      try{result=await response.json()}catch{throw new Error("Сервер прислал ответ в неверном формате.")}
+      if(!response.ok)throw new Error(result&&typeof result.error==="string"?result.error:`Сервер ответил с кодом ${response.status}.`);
+      if(!result||typeof result.reply!=="string"||result.reply.length>240)throw new Error("Сервер вернул некорректный ответ.");
+      if(activeDeal!==deal||!document.querySelector("#modalRoot .modal"))return;
+      deal.aiBusy=false;deal.chatDraft="";
+      const argument=sellerArguments(c).find(item=>item.key===result.intent);
+      if(argument){
+        applyArgument(npc,c,argument.key,{playerText:message,npcText:result.reply});
+      }else{
+        npc.messages.push({by:"player",text:message},{by:"npc",text:result.reply});
+        deal.feedback="Продавец ответил. Чтобы изменить цену, назовите аргумент или сделайте предложение.";
+        save();renderDealSheet();
+      }
+    }catch(error){
+      if(activeDeal!==deal||!document.querySelector("#modalRoot .modal"))return;
+      deal.aiBusy=false;deal.chatDraft=message;
+      const errorMessage=error&&error.name==="AbortError"?"Продавец отвечает слишком долго. Попробуйте ещё раз.":error instanceof Error?error.message:"Неизвестная ошибка.";
+      console.error("Не удалось получить ответ переговоров:",errorMessage);
+      deal.feedback="Ответ нейросети не получен. Обычный торг и предложения по цене доступны.";
+      notify(`AI-чат: ${errorMessage}`);
+      renderDealSheet();
+    }finally{
+      clearTimeout(timeout);
+    }
+  }
+  function dealInspection(c,kind){
+    if(kind==="full"&&!c.checked){if(state.balance<FULL_DIAGNOSTIC_COST){notify("Не хватает денег на полную диагностику.");return}state.balance-=FULL_DIAGNOSTIC_COST;c.checked=true;c.knownDefects=[];if(c.defects.rolled)c.knownDefects.push("Возможен скрученный пробег");if(c.defects.accident)c.knownDefects.push("Обнаружены окрашенные элементы / следы ДТП");if(c.defects.engine)c.knownDefects.push("Есть проблемы с двигателем");if(c.defects.registration)c.knownDefects.push("Запрет на регистрационные действия");if(c.urgent)c.knownDefects.push("Продавец готов уступить из-за срочности");if(!c.knownDefects.length)c.knownDefects.push("Серьёзных проблем не найдено");addHistory(`Полная диагностика ${c.brand} ${c.model}: ${cash(FULL_DIAGNOSTIC_COST)}`)}
+    else if(kind==="body"){c.bodyChecked=true}
+    save();sound();renderDealSheet();
+  }
+  function listCar(id,price){
+    const c=state.garage.find(x=>x.id===id);if(!c)return;
+    if(!Number.isFinite(price)||price<1000){notify("Укажите цену объявления не ниже 1 000 ₽.");return}
+    const market=c.market+c.prep.reduce((s,j)=>s+j.gain,0);
+    const ratio=price/market;
+    const days=ratio<.96?1:ratio<=1.04?rand(1,3):Math.min(12,rand(4,7)+Math.max(0,Math.floor((ratio-1.04)*12)));
+    c.saleListing={price:Math.round(price/1000)*1000,daysLeft:days,initialWait:days,storageFee:ratio>1.04?Math.max(500,Math.round(price*.001)):0,buyerReady:false,buyer:null,listedDay:state.day};
+    addHistory(`Выставлен ${c.brand} ${c.model} за ${cash(c.saleListing.price)} · ожидание ${days} дн.`);
+    closeModal();notify(`Объявление опубликовано. Ожидаем покупателя около ${days} дн.`);save();render();
+  }
+  function cancelListing(id){
+    const c=state.garage.find(x=>x.id===id);if(!c||!c.saleListing)return;
+    c.saleListing=null;addHistory(`Снято с продажи: ${c.brand} ${c.model}`);notify("Объявление снято. Авто снова доступно для подготовки.");save();render();
+  }
+  function listingWaitDays(c){
+    const market=c.market+c.prep.reduce((s,j)=>s+j.gain,0),ratio=c.saleListing.price/market;
+    return ratio<.96?1:ratio<=1.04?rand(1,3):Math.min(12,rand(4,7)+Math.max(0,Math.floor((ratio-1.04)*12)));
+  }
+  function makeBuyer(c){
+    const types=["Перекуп","Для семьи","Придирчивый","Новичок"],type=pick(types);
+    const name=pick(["Толяк","Антон","Екатерина","Илья","Виктор","Наталья","Роман","Павел"]);
+    const limitFactor=type==="Перекуп"?.98:type==="Для семьи"?1.08:type==="Придирчивый"?1.02:1.04;
+    const maxBudget=Math.round(c.market*limitFactor*(.96+Math.random()*.1)/1000)*1000;
+    const offer=Math.round(Math.min(c.saleListing.price*.91,maxBudget*.92)/1000)*1000;
+    return {name,type,maxBudget,offer,mood:100,chat:[{by:"buyer",text:"Здравствуйте! Машина ещё продаётся? "},{by:"buyer",text:`Вижу царапины, заберу на ${Math.max(5,Math.round((1-offer/c.saleListing.price)*100))}% дешевле. ${cash(offer)} — и готов приехать.`}],round:0};
+  }
+  function respondBuyer(id){
+    const c=state.garage.find(x=>x.id===id),listing=c&&c.saleListing;if(!listing||!listing.buyerReady)return;
+    if(!listing.buyer)listing.buyer=makeBuyer(c);
+    renderBuyerChat(c);
+  }
+  function renderBuyerChat(c,notice=""){
+    const listing=c.saleListing,b=listing.buyer;if(!b)return;
+    const chat=b.chat.map(m=>`<div class="chat-message ${m.by==="player"?"player":""}"><strong>${m.by==="player"?"Вы":b.name}</strong>${m.text}</div>`).join("");
+    const argumentsList=[
+      ["ready","Без вложений — сел и поехал","Подготовка уже сделана",!c.defects.engine&&!c.defects.registration&&(c.state==="Хорошее"||c.state==="Как новый"||c.prep.length>0)],
+      ["other","Уже есть другой клиент — сегодня забирают","Подчеркнуть срочность",b.type!=="Перекуп"&&b.type!=="Придирчивый"],
+      ["service","Свежее ТО — есть чеки","Показать историю обслуживания",!!c.serviceHistory||c.prep.some(j=>j.name==="Капремонт двигателя")],
+      ["fuel","Уступлю символически — на бензин","Снизить цену на 1,5%",true]
+    ];
+    const body=`<div class="buyer-heading"><div><b>${b.name}</b><div class="meta">${b.type} · ${c.brand} ${c.model} · объявление ${cash(listing.price)}</div></div><div style="min-width:145px;text-align:right"><div class="meta">Настроение</div><div class="mood"><i style="width:${b.mood}%"></i></div><small>${b.mood}%</small></div></div><div class="buyer-chat-layout"><section class="buyer-chat-column"><div class="buyer-chat-label">Переписка</div><div class="chat-panel" id="chatPanel">${chat}</div></section><section class="buyer-offer-panel">${notice?`<div class="buyer-message">${notice}</div>`:""}<div class="buyer-current-offer"><span>Предложение покупателя</span><strong>${cash(b.offer)}</strong></div><p class="chat-intro">Предложите встречную цену или выберите аргумент. Бюджет покупателя скрыт.</p><div class="offer-row"><input id="buyerCounter" type="number" min="1000" step="1000" value="${Math.round(Math.min(listing.price,b.offer*1.1)/1000)*1000}" aria-label="Ваша встречная цена"><button class="deal-primary" id="sendCounter">Предложить</button></div><div class="price-steps">${[5,10,15].map(n=>`<button class="arg-step" data-step="${n}">+${n}%</button>`).join("")}</div><div class="arguments">${argumentsList.map(a=>`<button class="argbtn" data-buyer-arg="${a[0]}" data-valid="${a[3]}"><strong>${a[1]}</strong><small>${a[2]}</small></button>`).join("")}</div></section></div>`;
+    showModal("Покупатель отвечает",body,[],"deal-sheet");
+    const root=document.getElementById("modalRoot");root.querySelector(".modalfoot").innerHTML=`<div class="deal-balance"><span>Доступно: <strong>${cash(state.balance)}</strong></span></div><button class="outline" id="buyerExit">Назад</button><button class="deal-primary" id="acceptBuyer">Принять ${cash(b.offer)}</button>`;
+    root.querySelector("#buyerExit").onclick=closeModal;
+    root.querySelector("#acceptBuyer").onclick=()=>completeBuyerSale(c,b.offer);
+    root.querySelector("#sendCounter").onclick=()=>counterBuyer(c,Number(root.querySelector("#buyerCounter").value));
+    root.querySelectorAll("[data-step]").forEach(btn=>btn.onclick=()=>{root.querySelector("#buyerCounter").value=Math.round(b.offer*(1+Number(btn.dataset.step)/100)/1000)*1000});
+    root.querySelectorAll("[data-buyer-arg]").forEach(btn=>btn.onclick=()=>buyerArgument(c,btn.dataset.buyerArg,btn.dataset.valid==="true"));
+    const panel=root.querySelector("#chatPanel");panel.scrollTop=panel.scrollHeight;
+  }
+  function buyerArgument(c,key,valid){
+    const listing=c.saleListing,b=listing&&listing.buyer;if(!b)return;
+    if(key==="fuel"){const input=document.getElementById("buyerCounter");input.value=Math.round(listing.price*.985/1000)*1000;b.mood=Math.min(100,b.mood+2);b.chat.push({by:"player",text:"Уступлю символически — на бензин."},{by:"buyer",text:"Так уже звучит разумнее. Какая ваша финальная цена?"});}
+    else if(!valid){b.mood=Math.max(0,b.mood-27);b.chat.push({by:"player",text:"Проверил: машина без вложений, есть другой покупатель и свежее ТО."},{by:"buyer",text:b.type==="Перекуп"?"Не люблю пустые обещания. Давайте по фактам.":"Не вижу подтверждения этим словам. Цена должна быть честной."});}
+    else{const lift=Math.round(b.maxBudget*(key==="other"?.035:.025));b.offer=Math.min(b.maxBudget,b.offer+lift);b.mood=Math.min(100,b.mood+3);const text=key==="ready"?"Авто подготовлено, дополнительных вложений не потребуется.":key==="other"?"Есть другой интересант, сегодня может забрать.":"Провёл обслуживание, работы подтвержу документами.";b.chat.push({by:"player",text},{by:"buyer",text:`Понял, это аргумент. Могу подняться до ${cash(b.offer)}.`});}
+    if(b.mood<=0){buyerLeaves(c);return}
+    save();sound();renderBuyerChat(c);
+  }
+  function counterBuyer(c,price){
+    const b=c.saleListing&&c.saleListing.buyer;if(!b)return;
+    if(!Number.isFinite(price)||price<1000){notify("Укажите встречную цену не ниже 1 000 ₽.");return}
+    b.round++;b.chat.push({by:"player",text:`Готов отдать за ${cash(price)}.`});
+    if(price>b.maxBudget){
+      b.mood=Math.max(0,b.mood-(price>b.maxBudget*1.18?55:38));
+      b.chat.push({by:"buyer",text:`За ${cash(price)} не готов. Мой предел ниже.`});
+    }else if(price<=b.offer*1.03){
+      b.chat.push({by:"buyer",text:`Договорились на ${cash(price)}. Забираю.`});save();completeBuyerSale(c,price);return;
+    }else{
+      const gap=(price-b.offer)/Math.max(1,b.maxBudget-b.offer);
+      b.mood=Math.max(0,b.mood-(gap>.72?25:10));
+      if(Math.random()<.54&&b.mood>20){b.offer=Math.min(b.maxBudget,Math.round((b.offer+(price-b.offer)*.38)/1000)*1000);b.chat.push({by:"buyer",text:`Сделаю встречное предложение: ${cash(b.offer)}. Выше будет сложно.`})}
+      else b.chat.push({by:"buyer",text:`Слишком дорого для меня. Могу предложить ${cash(b.offer)}.`});
+    }
+    if(b.mood<=0){buyerLeaves(c);return}
+    save();sound(390);renderBuyerChat(c);
+  }
+  function completeBuyerSale(c,price){
+    const b=c.saleListing&&c.saleListing.buyer;
+    if(!b||price>b.maxBudget){notify("Покупатель не готов выйти за свой бюджет.");return}
+    if(b.chat)b.chat.push({by:"buyer",text:`Хорошо, беру за ${cash(price)}. Сделка!`});
+    sellCar(c,price);closeModal();
+  }
+  function buyerLeaves(c){
+    const listing=c.saleListing,b=listing&&listing.buyer;
+    const buyerName=b?b.name:"Покупатель";
+    if(b)b.chat.push({by:"buyer",text:"Не, дорого, пойду смотреть другой вариант."});
+    if(listing){listing.buyerReady=false;listing.buyer=null;listing.daysLeft=listingWaitDays(c);listing.initialWait=listing.daysLeft}
+    closeModal();sound(170);save();render();
+    showModal("Покупатель отказался",`<div class="chat-message"><strong>${buyerName}</strong>Не, дорого, пойду смотреть другой вариант.</div><p>Автомобиль остался в гараже и снова ждёт покупателя. Следующий может появиться через <b>${listing?listing.daysLeft:1} дн.</b></p>`,[{text:"Продолжить",class:"deal-primary",action:closeModal}],"deal-sheet");
+    notify(`Покупатель ушёл. Следующий может появиться через ${listing?listing.daysLeft:1} дн.`);
+  }
+  function applyArgument(npc,c,key,interaction=null){
+    const deal=activeDeal;if(!deal||deal.npc!==npc||npc.mood<=0)return;
+    const arg=sellerArguments(c).find(item=>item.key===key);if(!arg)return;
+    npc.round++;
+    npc.messages.push({by:"player",text:interaction?interaction.playerText:`${arg.title}: ${arg.subtitle.toLowerCase()}.`});
+    if(arg.valid){
+      const change=arg.change+(Math.random()*.025-.01);
+      npc.price=Math.round(npc.price*(1+change)/1000)*1000;
+      npc.mood=Math.max(0,npc.mood-arg.cost+Math.round(state.perks.patience*3));
+      npc.counterOffered=npc.mood>0;
+      npc.messages.push({by:"npc",text:interaction?interaction.npcText:`Довод услышал. Могу уступить до ${cash(npc.price)}.`});
+      deal.feedback="Аргумент сработал — цена продавца изменилась.";
+    }else{
+      npc.mood=Math.max(0,npc.mood-arg.cost);
+      npc.messages.push({by:"npc",text:interaction?interaction.npcText:"Не вижу оснований для скидки. Давайте обсуждать реальные факты."});
+      deal.feedback="Аргумент не убедил продавца — настроение снизилось.";
+    }
+    if(npc.mood===0)npc.messages.push({by:"npc",text:"Всё, не готов продолжать торг."});
+    npc.offerPrice=Math.round(Math.min(npc.price,npc.price*.9)/1000)*1000;
+    save();sound();renderDealSheet();
+  }
+  function submitOffer(npc,c,offer){
+    const deal=activeDeal;if(!deal||deal.npc!==npc||npc.mood<=0)return;
+    if(!Number.isFinite(offer)||offer<=0){notify("Введите корректную цену.");return}
+    npc.round++;npc.messages.push({by:"player",text:`Предлагаю ${cash(offer)}.`});
+    const minimumAcceptablePrice=Math.min(npc.price,Math.max(1000,Math.round(npc.budget*.76/1000)*1000));
+    const reasonable=offer<=npc.price&&offer>=minimumAcceptablePrice;
+    npc.mood=Math.max(0,npc.mood-(reasonable?4:24)+state.perks.patience*3);
+    if(reasonable&&Math.random()<Math.min(.94,.48+npc.round*.14+npc.mood/240)){
+      if(state.balance<offer){deal.feedback="Продавец готов принять цену, но на покупку не хватает средств.";npc.messages.push({by:"npc",text:"По рукам, но проверьте баланс перед сделкой."});renderDealSheet();return}
+      npc.messages.push({by:"npc",text:`Договорились за ${cash(offer)}.`});
+      activeDeal=null;buyCar(c,offer);closeModal();sound(780);return;
+    }
+    const concession=Math.max(1000,Math.round(npc.price*(.015+Math.random()*.035)/1000)*1000);
+    const counter=Math.max(minimumAcceptablePrice,npc.price-concession);
+    if(counter>0)npc.price=Math.round(counter/1000)*1000;
+    npc.counterOffered=npc.mood>0&&counter>0;
+    npc.offerPrice=Math.round(Math.min(npc.price,Math.max(offer,npc.price*.9))/1000)*1000;
+    npc.messages.push({by:"npc",text:npc.mood?`Маловато. Моя встречная цена — ${cash(npc.price)}.`:"Всё, не готов продолжать торг."});
+    deal.feedback=reasonable?"Продавец назвал встречную цену.":"Предложение слишком далеко от ожиданий продавца.";
+    save();sound(320);renderDealSheet();
+  }
+  function buyCar(c,price){
+    if(state.garage.length>=state.garageSlots){notify("В гараже нет места.");return}
+    state.balance-=price;state.market=state.market.filter(x=>x.id!==c.id);
+    c.buyPrice=price;c.asking=price;c.buyer=null;state.garage.push(c);state.deals++;state.stats.spent+=price;
+    addHistory(`Куплен ${c.brand} ${c.model} за ${cash(price)}`);notify(`${c.brand} ${c.model} теперь в гараже.`);
+    save();render();
+  }
+  function sellCar(c,price){
+    const prep=c.prep.reduce((s,j)=>s+j.cost,0),buy=c.buyPrice||c.asking,profit=price-buy-prep;
+    state.balance+=price;state.garage=state.garage.filter(x=>x.id!==c.id);state.deals++;state.stats.sales++;state.stats.revenue+=price;state.stats.profit+=profit;
+    if(profit>0)questProgress("earn",profit);
+    if(c.brand==="Lada"&&profit>=(buy+prep)*.15)questProgress("sell-lada",1);
+    if(!state.stats.best||profit>state.stats.best.profit)state.stats.best={name:`${c.brand} ${c.model}`,profit,day:state.day};
+    state.stats.spent+=prep;addHistory(`Продан ${c.brand} ${c.model} за ${cash(price)} · ${profit>=0?"прибыль":"убыток"} ${cash(Math.abs(profit))}`);
+    notify(`Сделка закрыта. ${profit>=0?"Прибыль":"Убыток"}: ${cash(Math.abs(profit))}`);save();render();
+  }
+  function doJob(key){
+    const [id,index]=key.split(":"),c=state.garage.find(x=>x.id===id),job=JOBS[Number(index)];if(!c||!job)return;
+    if(c.prep.some(p=>p.name===job[0])){notify("Эта работа уже выполнена.");return}
+    const cost=Math.round(job[1]*(1-state.perks.discount*.1));
+    if(state.balance<cost){notify("Не хватает денег на эту работу.");return}
+    state.balance-=cost;c.prep.push({name:job[0],cost,gain:job[2]*Math.round(c.market/100)});
+    if(job[0]==="Профессиональные фото")c.photos=true;
+    if(job[0]==="Капремонт двигателя"){c.defects.engine=false;c.serviceHistory=true}
+    if(job[0]==="Устранение скрытых проблем"){c.defects.engine=false;c.defects.accident=false;c.defects.registration=false;c.serviceHistory=true}
+    addHistory(`${job[0]}: ${c.brand} ${c.model}, ${cash(cost)}`);sound();save();render();
+  }
+  function expandGarage(){const cost=60000+Math.max(0,state.garageSlots-2)*40000;if(state.balance<cost){notify("Не хватает денег на расширение гаража.");return}state.balance-=cost;state.garageSlots++;notify("Добавлено место в гараже.");save();render()}
+  function startAuction(){
+    if(state.level<FEATURE_LEVEL.auction){notify(`Аукцион откроется на ${FEATURE_LEVEL.auction}-м уровне.`);state.tab="levels";save();render();return}
+    if(state.balance<10000){notify("Для участия в аукционе нужно минимум 10 000 ₽.");return}
+    const car=makeCar({region:state.region}),step=Math.max(1000,Math.round(car.market*.02/1000)*1000),cap=Math.max(10000,state.balance-5000);
+    state.auction={car,bid:Math.min(Math.max(10000,Math.round(car.market*.62/1000)*1000),cap),step,ends:Date.now()+45000,botAt:Date.now()+rand(9,17)*1000,playerLeading:false};
+    save();renderView();notify("Аукцион открыт! Торги завершатся через 45 секунд.");sound();
+  }
+  function bidAuction(){
+    const a=state.auction;if(!a)return;const next=a.bid+(a.step||Math.max(1000,Math.round(a.car.market*.02/1000)*1000));
+    if(state.balance<next){notify("Недостаточно денег для следующей ставки.");return}
+    a.bid=next;a.playerLeading=true;a.botAt=Date.now()+rand(7,15)*1000;
+    notify("Ваша ставка лидирует.");save();renderView();
+  }
+  function tickAuction(){
+    const a=state.auction;if(!a)return;
+    const timer=document.getElementById("auctionTimer");
+    if(a.ends<=Date.now()){
+      if(timer)timer.textContent="0 сек.";
+      if(a.playerLeading&&state.garage.length<state.garageSlots&&state.balance>=a.bid){state.balance-=a.bid;a.car.buyPrice=a.bid;a.car.asking=a.bid;state.garage.push(a.car);state.deals++;state.stats.spent+=a.bid;addHistory(`Выигран аукцион: ${a.car.brand} ${a.car.model} за ${cash(a.bid)}`);notify(`Вы выиграли торги! ${a.car.brand} ${a.car.model} в гараже.`)}
+      else if(a.playerLeading){notify(state.garage.length>=state.garageSlots?"Вы выиграли торги, но гараж заполнен — лот потерян.":"Вы выиграли торги, но не хватает средств — лот потерян.")}
+      else notify("Аукцион завершился победой бота.");
+      state.auction=null;save();render();return
+    }
+    if(a.botAt<=Date.now()){a.bid+=a.step||Math.max(1000,Math.round(a.car.market*.02/1000)*1000);a.playerLeading=false;a.botAt=Date.now()+rand(8,15)*1000;save();if(state.tab==="auction")renderView()}
+    const secondsLeft=Math.max(0,Math.ceil((a.ends-Date.now())/1000));
+    if(timer)timer.textContent=secondsLeft+" сек.";
+    const progress=document.getElementById("auctionProgress");
+    if(progress)progress.style.width=Math.min(100,secondsLeft/45*100)+"%";
+  }
+  function revealBlind(){if(state.blindKnown){notify("Этот лот уже вскрыт.");return}if(state.balance<3000){notify("Не хватает денег на вскрытие лота.");return}state.balance-=3000;state.blindKnown=true;state.blind.checked=true;addHistory("Вскрыт лот «Кот в мешке»");save();sound();renderView()}
+  function buyBlind(){
+    const c=state.blind;if(state.garage.length>=state.garageSlots){notify("Гараж заполнен.");return}
+    const price=Math.round((state.blindKnown?c.asking*.78:c.market*.52)/1000)*1000;
+    if(state.balance<price){notify(`Не хватает средств. Нужно ${cash(price)}.`);return}
+    state.balance-=price;c.buyPrice=price;c.asking=price;state.garage.push(c);state.blind=makeCar();state.blindKnown=false;state.deals++;state.stats.spent+=price;addHistory(`Куплен лот «Кот в мешке» за ${cash(price)}`);notify(`Лот куплен за ${cash(price)}. Проверьте авто в гараже.`);save();render();
+  }
+  function takeLoan(){const el=document.getElementById("loanAmount"),amount=Number(el&&el.value);if(!amount||amount<25000||amount>250000){notify("Укажите сумму от 25 000 до 250 000 ₽.");return}if(state.loan){notify("Сначала погасите текущий кредит.");return}state.loan={amount,rate:4};state.balance+=amount;addHistory(`Получен кредит ${cash(amount)}`);notify("Кредит зачислен. Не забывайте о ежедневных процентах.");save();render()}
+  function repayLoan(){if(!state.loan)return;const amount=state.loan.amount;if(state.balance<amount){notify(`Для полного погашения нужно ${cash(amount)}.`);return}state.balance-=amount;state.loan=null;addHistory(`Кредит погашен: ${cash(amount)}`);notify("Кредит полностью погашен.");save();render()}
+  function moveRegion(){const target=document.getElementById("moveRegion").value;if(state.balance<10000){notify("Не хватает денег на перегон.");return}state.balance-=10000;state.region=target;state.market=Array.from({length:12},()=>makeCar({region:target}));state.filters.region="Все регионы";addHistory(`Бизнес переехал в ${target}`);notify(`Вы приехали в ${target}. Обновили ленту объявлений.`);save();render()}
+  function buyPerk(key){
+    const cost=key==="discount"?2+state.perks.discount*3:key==="patience"?3+state.perks.patience*4:5;
+    if(state.deals<cost){notify(`Нужно закрыть ещё сделок: ${cost}.`);return}
+    if(key==="discount")state.perks.discount++;if(key==="patience")state.perks.patience++;if(key==="mileage")state.perks.mileage=true;
+    notify("Перка изучен!");save();render();
+  }
+  function claimQuest(id){const q=state.quests.find(x=>x.id===id);if(!q||q.progress<q.target||q.claimed)return;q.claimed=true;q.done=true;state.balance+=q.reward;addHistory(`Награда за задание «${q.title}»: ${cash(q.reward)}`);notify(`Получена награда ${cash(q.reward)}.`);save();render()}
+  function questProgress(id,n){const q=state.quests.find(x=>x.id===id&&!x.claimed);if(q){q.progress=Math.min(q.target,q.progress+n);q.done=q.progress>=q.target}}
+  function addHistory(text){state.history.push({text,day:state.day});if(state.history.length>40)state.history.shift()}
+  function nextDay(){
+    state.day++;let event="Спокойный день на авторынке: без резких изменений.";const readyBuyers=[];
+    const events=["Утильсбор вырос — цены на новые машины подталкивают вторичный рынок вверх.","Сезонный спрос на кроссоверы: их рыночная оценка временно выросла.","Налоговая проверка дилеров: коммерческие продавцы стали сговорчивее.","Рынок стабилен, но продавцы чаще соглашаются на наличные.","Цены на японские автомобили немного выросли."];
+    event=pick(events);
+    state.market=Array.from({length:12},()=>makeCar({region:state.region}));
+    const pricedCars=state.market.concat(state.garage);
+    if(event.includes("кроссоверы")){pricedCars.filter(c=>c.shape==="crossover"||c.shape==="suv").forEach(c=>c.market=Math.round(c.market*1.04))}
+    else if(event.includes("японские")){pricedCars.filter(c=>["Toyota","Nissan"].includes(c.brand)).forEach(c=>c.market=Math.round(c.market*1.03))}
+    else if(event.includes("Утильсбор"))pricedCars.forEach(c=>c.market=Math.round(c.market*1.015));
+    pricedCars.forEach(c=>c.market=Math.min(c.market,LEVELS[state.level-1].maxPrice));
+    if(state.loan){const interest=Math.ceil(state.loan.amount*state.loan.rate/100);state.loan.amount+=interest;if(state.balance>=interest)state.balance-=interest;else state.loan.amount+=5000;event+=` Проценты по кредиту: ${cash(interest)}${state.balance<interest?" + штраф 5 000 ₽":""}.`}
+    ensureQuests();state.quests.forEach(q=>{q.progress=0;q.done=false;q.claimed=false});
+    state.garage.forEach(c=>{
+      const listing=c.saleListing;if(!listing||listing.buyerReady)return;
+      if(listing.storageFee>0){
+        const due=listing.storageFee+(listing.unpaidFees||0),paid=Math.min(state.balance,due);state.balance-=paid;state.stats.spent+=paid;listing.unpaidFees=due-paid;
+        addHistory(`Стоянка и продвижение ${c.brand} ${c.model}: ${cash(due)}`);
+      }
+      listing.daysLeft=Math.max(0,listing.daysLeft-1);
+      if(listing.daysLeft===0){listing.buyerReady=true;listing.buyer=makeBuyer(c);readyBuyers.push(`${c.brand} ${c.model} — ${listing.buyer.name}`);addHistory(`Найден покупатель на ${c.brand} ${c.model}`)}
+    });
+    state.blind=makeCar();state.blindKnown=false;state.event=event;addHistory(event);save();render();notify(readyBuyers.length?`${event} Покупатель найден: ${readyBuyers.join(", ")}. Нажмите «Ответить покупателю» в гараже.`:event);sound(610);
+  }
+  function showModal(title,body,buttons=[],className=""){
+    const root=document.getElementById("modalRoot");activeModal=true;
+    root.innerHTML=`<div class="modalback" id="modalback"><section class="modal ${className}" role="dialog" aria-modal="true"><div class="modalhead"><div><h2>${title}</h2></div><button class="close" id="modalClose" aria-label="Закрыть">×</button></div><div class="modalbody">${body}</div><div class="modalfoot">${buttons.map((b,i)=>`<button class="${b.class||"outline"}" data-modal-action="${i}">${b.text}</button>`).join("")}</div></section></div>`;
+    document.getElementById("modalClose").onclick=closeModal;
+    document.getElementById("modalback").onclick=e=>{if(e.target.id==="modalback")closeModal()};
+    root.querySelectorAll("[data-modal-action]").forEach(b=>b.onclick=()=>buttons[Number(b.dataset.modalAction)].action());
+  }
+  function openPromoCode(){
+    if(state.promoRedeemed){notify("Промокод уже использован.");return}
+    showModal("Промокод",`<p>Введите промокод и получите 400 000 ₽.</p><div class="field"><label for="promoCodeInput">Промокод</label><input id="promoCodeInput" type="text" autocomplete="off" spellcheck="false" placeholder="Введите промокод"></div>`,[
+      {text:"Отмена",class:"outline",action:closeModal},
+      {text:"Активировать",class:"primary",action:redeemPromoCode}
+    ]);
+    const input=document.getElementById("promoCodeInput");
+    input.onkeydown=e=>{if(e.key==="Enter")redeemPromoCode()};
+    input.focus();
+  }
+  function redeemPromoCode(){
+    const input=document.getElementById("promoCodeInput");
+    if(input.value.trim().toLowerCase()!==PROMO_CODE){notify("Промокод не распознан.");input.focus();input.select();return}
+    if(state.promoRedeemed){closeModal();notify("Промокод уже использован.");return}
+    state.promoRedeemed=true;
+    state.balance+=400000;
+    addHistory("Промокод активирован: +400 000 ₽");
+    save();closeModal();render();notify("Промокод активирован: начислено 400 000 ₽.");
+  }
+  function closeModal(){activeModal=null;document.getElementById("modalRoot").innerHTML=""}
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&activeModal)closeModal()});
+  init();
+})();
+</script>
+</body>
+</html>
