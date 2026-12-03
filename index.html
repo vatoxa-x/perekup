@@ -621,6 +621,10 @@
 (() => {
   "use strict";
   const PROMO_CODE="я ебаный нищеёб";
+  const PROMO_CODES=new Map([
+    [PROMO_CODE,{reward:400000,redeemedKey:"promoRedeemed"}],
+    ["бонус20м",{reward:20000000,redeemedKey:"promo20mRedeemed"}]
+  ]);
   const MUSIC_TRACKS=[
     {title:"Jinsang — Deep Blue (with SwuM)",src:"audio/jinsang-deep-blue-swum.mp3"},
     {title:"Jinsang — Distance",src:"audio/jinsang-distance.mp3"},
@@ -770,7 +774,7 @@
     return {id:uid(),brand,model,year,mileage,region,state:condition,shape,color:pick(COLORS),market,asking,urgent,accident,oneOwner:owner,seller:Math.random()<.25?"Дилер":"Частник",sellerName:pick(["Алексей","Ирина","Дмитрий","Сергей","Мария","Андрей","Ольга","Максим"]),condition,defects:{rolled:Math.random()<.22,accident:accident||Math.random()<.12,engine:Math.random()<.17,registration:Math.random()<.06},checked:false,knownDefects:[],negotiatedPrice:null,prep:[],buyer:null,inspectionCost:0,saleListing:null};
   }
   function freshState(){
-    return {balance:100000,level:1,region:"Москва",day:1,deals:0,tab:"market",marketPricingVersion:MARKET_PRICING_VERSION,market:Array.from({length:12},()=>makeCar()),garage:[],garageSlots:2,auction:null,blind:makeCar(),blindKnown:false,filters:{brand:"Все марки",region:"Все регионы",state:"Любое состояние",seller:"Любой продавец"},stats:{revenue:0,spent:0,profit:0,sales:0,best:null},casino:{mode:"slots",bet:5000,plays:0,wagered:0,returned:0,bestWin:0,lastMode:"",lastSymbols:null,lastRoulette:null,lastNet:0,lastMessage:""},quests:[],perks:{discount:0,mileage:false,patience:0},loan:null,event:null,history:[],sound:true,music:{track:0,volume:0.22},promoRedeemed:false};
+    return {balance:100000,level:1,region:"Москва",day:1,deals:0,tab:"market",marketPricingVersion:MARKET_PRICING_VERSION,market:Array.from({length:12},()=>makeCar()),garage:[],garageSlots:2,auction:null,blind:makeCar(),blindKnown:false,filters:{brand:"Все марки",region:"Все регионы",state:"Любое состояние",seller:"Любой продавец"},stats:{revenue:0,spent:0,profit:0,sales:0,best:null},casino:{mode:"slots",bet:5000,plays:0,wagered:0,returned:0,bestWin:0,lastMode:"",lastSymbols:null,lastRoulette:null,lastNet:0,lastMessage:""},quests:[],perks:{discount:0,mileage:false,patience:0},loan:null,event:null,history:[],sound:true,music:{track:0,volume:0.22},promoRedeemed:false,promo20mRedeemed:false};
   }
   let state;
   try {state=JSON.parse(localStorage.getItem("perekup_market_save"))||freshState()} catch(e){state=freshState()}
@@ -797,6 +801,7 @@
   if(!Number.isFinite(state.music.volume))state.music.volume=0.22;
   state.music.volume=Math.max(0,Math.min(1,state.music.volume));
   if(typeof state.promoRedeemed!=="boolean")state.promoRedeemed=false;
+  if(typeof state.promo20mRedeemed!=="boolean")state.promo20mRedeemed=false;
   if(!state.casino.lastMode&&Array.isArray(state.casino.lastSymbols))state.casino.lastMode="slots";
   let activeModal=null,activeDeal=null,toastTimer,auctionTimer=null,casinoSpinInProgress=false;
   function save(){try{localStorage.setItem("perekup_market_save",JSON.stringify(state))}catch(e){notify("Не удалось сохранить игру. Проверьте свободное место в браузере.")}}
@@ -1538,8 +1543,8 @@
     root.querySelectorAll("[data-modal-action]").forEach(b=>b.onclick=()=>buttons[Number(b.dataset.modalAction)].action());
   }
   function openPromoCode(){
-    if(state.promoRedeemed){notify("Промокод уже использован.");return}
-    showModal("Промокод",`<p>Введите промокод и получите 400 000 ₽.</p><div class="field"><label for="promoCodeInput">Промокод</label><input id="promoCodeInput" type="text" autocomplete="off" spellcheck="false" placeholder="Введите промокод"></div>`,[
+    if(Array.from(PROMO_CODES.values()).every(promo=>state[promo.redeemedKey])){notify("Все промокоды уже использованы.");return}
+    showModal("Промокод",`<p>Введите промокод. Каждый код можно активировать один раз.</p><div class="field"><label for="promoCodeInput">Промокод</label><input id="promoCodeInput" type="text" autocomplete="off" spellcheck="false" placeholder="Введите промокод"></div>`,[
       {text:"Отмена",class:"outline",action:closeModal},
       {text:"Активировать",class:"primary",action:redeemPromoCode}
     ]);
@@ -1549,12 +1554,14 @@
   }
   function redeemPromoCode(){
     const input=document.getElementById("promoCodeInput");
-    if(input.value.trim().toLowerCase()!==PROMO_CODE){notify("Промокод не распознан.");input.focus();input.select();return}
-    if(state.promoRedeemed){closeModal();notify("Промокод уже использован.");return}
-    state.promoRedeemed=true;
-    state.balance+=400000;
-    addHistory("Промокод активирован: +400 000 ₽");
-    save();closeModal();render();notify("Промокод активирован: начислено 400 000 ₽.");
+    const promo=PROMO_CODES.get(input.value.trim().toLowerCase());
+    if(!promo){notify("Промокод не распознан.");input.focus();input.select();return}
+    if(state[promo.redeemedKey]){closeModal();notify("Этот промокод уже использован.");return}
+    state[promo.redeemedKey]=true;
+    const amount=cash(promo.reward);
+    state.balance+=promo.reward;
+    addHistory(`Промокод активирован: +${amount}`);
+    save();closeModal();render();notify(`Промокод активирован: начислено ${amount}.`);
   }
   function closeModal(){activeModal=null;document.getElementById("modalRoot").innerHTML=""}
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&activeModal)closeModal()});
