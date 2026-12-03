@@ -590,6 +590,8 @@
 @media(max-width:600px){.music-player{width:100%;order:4;justify-content:center;margin-left:0}.music-info{min-width:0;max-width:min(42vw,190px)}}
 .logo{padding:0;border:0;background:transparent;cursor:pointer}
 .logo:focus-visible{outline:2px solid #91bdf5;outline-offset:4px;border-radius:3px}
+.filters{grid-template-columns:1.15fr repeat(4,1fr) auto}
+@media(max-width:900px){.filters{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -746,6 +748,7 @@
     {level:9,name:"Легенда авторынка",fee:4500000,maxPrice:13000000,cars:"Люксовые автомобили до 13 000 000 ₽",features:"Спортивные и представительские модели"},
     {level:10,name:"Вершина рынка",fee:6000000,maxPrice:20000000,cars:"Эксклюзивные авто до 20 000 000 ₽",features:"Суперкары и весь премиум-сегмент"}
   ];
+  const ALL_LEVELS="Все уровни";
   const FEATURE_LEVEL={casino:3,auction:4};
   const CASINO_BET_LIMIT=100000,FULL_DIAGNOSTIC_COST=5000;
   const CASINO_SYMBOLS=["car","wheel","fuel","tool","diamond","seven"];
@@ -801,7 +804,7 @@
     return {id:uid(),brand,model,year,mileage,region,state:condition,shape,color:pick(COLORS),market,asking,urgent,accident,oneOwner:owner,seller:Math.random()<.25?"Дилер":"Частник",sellerName:pick(["Алексей","Ирина","Дмитрий","Сергей","Мария","Андрей","Ольга","Максим"]),condition,defects:{rolled:Math.random()<.22,accident:accident||Math.random()<.12,engine:Math.random()<.17,registration:Math.random()<.06},checked:false,knownDefects:[],negotiatedPrice:null,prep:[],buyer:null,inspectionCost:0,saleListing:null};
   }
   function freshState(){
-    return {balance:100000,level:1,region:"Москва",day:1,deals:0,tab:"market",marketPricingVersion:MARKET_PRICING_VERSION,market:Array.from({length:12},()=>makeCar()),garage:[],garageSlots:2,auction:null,blind:makeCar(),blindKnown:false,filters:{brand:"Все марки",region:"Все регионы",state:"Любое состояние",seller:"Любой продавец"},stats:{revenue:0,spent:0,profit:0,sales:0,best:null},casino:{mode:"slots",bet:5000,plays:0,wagered:0,returned:0,bestWin:0,lastMode:"",lastSymbols:null,lastRoulette:null,lastNet:0,lastMessage:""},quests:[],perks:{discount:0,mileage:false,patience:0},loan:null,event:null,history:[],sound:true,music:{track:0,volume:0.22},promoRedeemed:false,promo20mRedeemed:false};
+    return {balance:100000,level:1,region:"Москва",day:1,deals:0,tab:"market",marketPricingVersion:MARKET_PRICING_VERSION,market:Array.from({length:12},()=>makeCar()),garage:[],garageSlots:2,auction:null,blind:makeCar(),blindKnown:false,filters:{brand:"Все марки",region:"Все регионы",state:"Любое состояние",seller:"Любой продавец",level:ALL_LEVELS},stats:{revenue:0,spent:0,profit:0,sales:0,best:null},casino:{mode:"slots",bet:5000,plays:0,wagered:0,returned:0,bestWin:0,lastMode:"",lastSymbols:null,lastRoulette:null,lastNet:0,lastMessage:""},quests:[],perks:{discount:0,mileage:false,patience:0},loan:null,event:null,history:[],sound:true,music:{track:0,volume:0.22},promoRedeemed:false,promo20mRedeemed:false};
   }
   let state;
   try {state=JSON.parse(localStorage.getItem("perekup_market_save"))||freshState()} catch(e){state=freshState()}
@@ -821,6 +824,9 @@
   if(!state.garage)state.garage=[];
   if(!state.garageSlots)state.garageSlots=2;
   state.level=Math.max(1,Math.min(LEVELS.length,Number.isInteger(state.level)?state.level:1));
+  if(state.filters.level===undefined)state.filters.level=ALL_LEVELS;
+  const selectedMarketLevel=Number(state.filters.level);
+  if(state.filters.level!==ALL_LEVELS&&(!Number.isInteger(selectedMarketLevel)||selectedMarketLevel<1||selectedMarketLevel>state.level))state.filters.level=ALL_LEVELS;
   if(state.balance===350000&&state.level===1&&state.day===1&&state.deals===0&&state.garage.length===0)state.balance=100000;
   if(state.filters.brand!=="Все марки"&&!VEHICLES.some(car=>car.brand===state.filters.brand))state.filters.brand="Все марки";
   if(state.tab==="stats"||state.tab==="casino"&&state.level<FEATURE_LEVEL.casino||state.tab==="auction"&&state.level<FEATURE_LEVEL.auction)state.tab="levels";
@@ -887,6 +893,7 @@
     });
   }
   function unlockedMarket(){return state.market.filter(car=>car.market<=LEVELS[state.level-1].maxPrice)}
+  function marketLevel(car){const level=LEVELS.find(item=>car.market<=item.maxPrice);return level?level.level:LEVELS[LEVELS.length-1].level}
   function init(){
     document.getElementById("headerRegion").innerHTML=REGIONS.map(r=>`<option ${r===state.region?"selected":""}>${r}</option>`).join("");
     document.getElementById("headerRegion").onchange=e=>{state.region=e.target.value;save();render()};
@@ -976,14 +983,15 @@
     hydrateCarPhotos(root);
     bindView();
   }
-  function filtersView(){return `<div class="filters">
+  function filtersView(){const levelOptions=LEVELS.filter(item=>item.level<=state.level).map(item=>{const previous=LEVELS[item.level-2],range=previous?`свыше ${cash(previous.maxPrice)} до ${cash(item.maxPrice)}`:`до ${cash(item.maxPrice)}`;return `<option value="${item.level}" ${String(state.filters.level)===String(item.level)?"selected":""}>Уровень ${item.level} · ${range}</option>`}).join("");return `<div class="filters">
     <div class="field"><label>Марка</label><select id="fBrand"><option>Все марки</option>${BRANDS.filter(x=>brandUnlocked(x)).map(x=>`<option ${state.filters.brand===x?"selected":""}>${x}</option>`).join("")}</select></div>
     <div class="field"><label>Регион</label><select id="fRegion"><option>Все регионы</option>${REGIONS.map(x=>`<option ${state.filters.region===x?"selected":""}>${x}</option>`).join("")}</select></div>
     <div class="field"><label>Состояние</label><select id="fState"><option>Любое состояние</option>${["Как новый","Хорошее","Нормальное","Требует ремонта"].map(x=>`<option ${state.filters.state===x?"selected":""}>${x}</option>`).join("")}</select></div>
     <div class="field"><label>Продавец</label><select id="fSeller"><option>Любой продавец</option>${["Частник","Дилер"].map(x=>`<option ${state.filters.seller===x?"selected":""}>${x}</option>`).join("")}</select></div>
+    <div class="field"><label>Уровень цены</label><select id="fLevel"><option value="${ALL_LEVELS}" ${state.filters.level===ALL_LEVELS?"selected":""}>${ALL_LEVELS}</option>${levelOptions}</select></div>
     <button class="outline filterreset" id="resetFilters">Сбросить</button>
   </div>`}
-  function filteredMarket(){return unlockedMarket().filter(c=>(state.filters.brand==="Все марки"||c.brand===state.filters.brand)&&(state.filters.region==="Все регионы"||c.region===state.filters.region)&&(state.filters.state==="Любое состояние"||c.state===state.filters.state)&&(state.filters.seller==="Любой продавец"||c.seller===state.filters.seller))}
+  function filteredMarket(){return unlockedMarket().filter(c=>(state.filters.brand==="Все марки"||c.brand===state.filters.brand)&&(state.filters.region==="Все регионы"||c.region===state.filters.region)&&(state.filters.state==="Любое состояние"||c.state===state.filters.state)&&(state.filters.seller==="Любой продавец"||c.seller===state.filters.seller)&&(state.filters.level===ALL_LEVELS||marketLevel(c)===Number(state.filters.level)))}
   function carCard(c){
     const bought=!!state.garage.find(x=>x.id===c.id);
     const tags=[c.urgent?'<span class="badge hot">Срочно</span>':"",c.accident?'<span class="badge hot">После ДТП</span>':"",c.oneOwner?'<span class="badge good">1 владелец</span>':""].filter(Boolean).join("");
@@ -1154,8 +1162,8 @@
   }
   function bindView(){
     const on=(sel,fn)=>{const e=document.querySelector(sel);if(e)e.onclick=fn};
-    ["Brand","Region","State","Seller"].forEach((x,i)=>{const el=document.getElementById("f"+x);if(el)el.onchange=()=>{state.filters[["brand","region","state","seller"][i]]=el.value;save();renderView()}});
-    on("#resetFilters",()=>{state.filters={brand:"Все марки",region:"Все регионы",state:"Любое состояние",seller:"Любой продавец"};save();renderView()});
+    ["Brand","Region","State","Seller","Level"].forEach((x,i)=>{const el=document.getElementById("f"+x);if(el)el.onchange=()=>{state.filters[["brand","region","state","seller","level"][i]]=el.value;save();renderView()}});
+    on("#resetFilters",()=>{state.filters={brand:"Все марки",region:"Все регионы",state:"Любое состояние",seller:"Любой продавец",level:ALL_LEVELS};save();renderView()});
     document.querySelectorAll("[data-inspect]").forEach(b=>b.onclick=()=>inspectCar(b.dataset.inspect));
     document.querySelectorAll("[data-negotiate-buy]").forEach(b=>b.onclick=()=>openDealSheet(findMarket(b.dataset.negotiateBuy),"buy"));
     document.querySelectorAll("[data-job]").forEach(b=>b.onclick=()=>doJob(b.dataset.job));
