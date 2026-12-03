@@ -705,7 +705,28 @@
     {brand:"Ford",model:"Kuga",price:900000,shape:"crossover",years:[2010,2019]},
     {brand:"Chevrolet",model:"Lacetti",price:300000,shape:"sedan",years:[2004,2013]},
     {brand:"Chevrolet",model:"Cruze",price:450000,shape:"sedan",years:[2009,2016]},
-    {brand:"Chevrolet",model:"Niva",price:550000,shape:"suv",years:[2005,2020]}
+    {brand:"Chevrolet",model:"Niva",price:550000,shape:"suv",years:[2005,2020]},
+    {brand:"Toyota",model:"Land Cruiser 200",price:6200000,shape:"suv",years:[2008,2021]},
+    {brand:"Toyota",model:"Land Cruiser 300",price:12000000,shape:"suv",years:[2021,2025]},
+    {brand:"BMW",model:"7 серии",price:3800000,shape:"sedan",years:[2010,2022]},
+    {brand:"BMW",model:"X7",price:7500000,shape:"suv",years:[2019,2025]},
+    {brand:"BMW",model:"M5",price:10500000,shape:"sedan",years:[2018,2025]},
+    {brand:"Mercedes",model:"S-класс",price:5200000,shape:"sedan",years:[2010,2025]},
+    {brand:"Mercedes",model:"GLE",price:6800000,shape:"suv",years:[2015,2025]},
+    {brand:"Mercedes",model:"G-класс",price:16000000,shape:"suv",years:[2012,2025]},
+    {brand:"Lexus",model:"RX",price:4800000,shape:"crossover",years:[2010,2025]},
+    {brand:"Lexus",model:"LS",price:6200000,shape:"sedan",years:[2010,2025]},
+    {brand:"Lexus",model:"LX",price:12500000,shape:"suv",years:[2010,2025]},
+    {brand:"Audi",model:"A8",price:4800000,shape:"sedan",years:[2010,2025]},
+    {brand:"Audi",model:"Q8",price:7200000,shape:"suv",years:[2018,2025]},
+    {brand:"Audi",model:"RS 6",price:11000000,shape:"wagon",years:[2013,2025]},
+    {brand:"Land Rover",model:"Range Rover Sport",price:9000000,shape:"suv",years:[2010,2025]},
+    {brand:"Land Rover",model:"Range Rover",price:14500000,shape:"suv",years:[2010,2025]},
+    {brand:"Porsche",model:"Cayenne",price:9500000,shape:"suv",years:[2010,2025]},
+    {brand:"Porsche",model:"Panamera",price:10500000,shape:"sedan",years:[2010,2025]},
+    {brand:"Porsche",model:"911 Carrera",price:20000000,shape:"sedan",years:[2010,2025]},
+    {brand:"Bentley",model:"Bentayga",price:18500000,shape:"suv",years:[2016,2025]},
+    {brand:"Ferrari",model:"488 GTB",price:20000000,shape:"sedan",years:[2015,2022]}
   ];
   const BRANDS=[...new Set(VEHICLES.map(car=>car.brand))];
   const SHAPES=["sedan","crossover","suv","hatchback","wagon"];
@@ -717,7 +738,13 @@
     {level:1,name:"Новичок",fee:0,maxPrice:150000,cars:"Ока и классика ВАЗ до 150 000 ₽",features:"Базовый рынок и гараж"},
     {level:2,name:"Городской перекуп",fee:100000,maxPrice:350000,cars:"Подержанные авто до 350 000 ₽",features:"Больше моделей и марок"},
     {level:3,name:"Опытный торговец",fee:250000,maxPrice:700000,cars:"Массовые иномарки до 700 000 ₽",features:"Казино"},
-    {level:4,name:"Автомагнат",fee:500000,maxPrice:1300000,cars:"Camry, Mark II и авто до 1 300 000 ₽",features:"Аукцион и весь рынок"}
+    {level:4,name:"Автомагнат",fee:500000,maxPrice:1300000,cars:"Бизнес-класс и кроссоверы до 1 300 000 ₽",features:"Аукцион и расширенный рынок"},
+    {level:5,name:"Крупный дилер",fee:750000,maxPrice:2000000,cars:"Свежие массовые авто до 2 000 000 ₽",features:"Расширенный выбор популярных моделей"},
+    {level:6,name:"Премиум-перекуп",fee:1250000,maxPrice:3000000,cars:"Комфорт-класс и внедорожники до 3 000 000 ₽",features:"Первые премиальные модели"},
+    {level:7,name:"Элита рынка",fee:2000000,maxPrice:5000000,cars:"Бизнес-седаны и SUV до 5 000 000 ₽",features:"Новые модели BMW, Mercedes и Lexus"},
+    {level:8,name:"Автокороль",fee:3000000,maxPrice:8000000,cars:"Флагманские авто до 8 000 000 ₽",features:"Большие внедорожники и премиум-седаны"},
+    {level:9,name:"Легенда авторынка",fee:4500000,maxPrice:13000000,cars:"Люксовые автомобили до 13 000 000 ₽",features:"Спортивные и представительские модели"},
+    {level:10,name:"Вершина рынка",fee:6000000,maxPrice:20000000,cars:"Эксклюзивные авто до 20 000 000 ₽",features:"Суперкары и весь премиум-сегмент"}
   ];
   const FEATURE_LEVEL={casino:3,auction:4};
   const CASINO_BET_LIMIT=100000,FULL_DIAGNOSTIC_COST=5000;
@@ -745,12 +772,12 @@
   const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   const uid=()=>Math.random().toString(36).slice(2,10);
   const marketFactor=r=>({"Москва":1.08,"Тольятти":.9,"Краснодар":.97,"Тюмень":1,"Владивосток":1.05}[r]||1);
-  const MARKET_PRICING_VERSION=2;
-  function marketAskingPrice(market,urgent){
+  const MARKET_PRICING_VERSION=3;
+  function marketAskingPrice(market,urgent,maxPrice){
     const factor=urgent
       ?0.69+Math.random()*0.13
       :Math.random()<0.65?1.05+Math.random()*0.2:0.88+Math.random()*0.14;
-    return Math.max(10000,Math.round(market*factor/1000)*1000);
+    return Math.min(maxPrice,Math.max(10000,Math.round(market*factor/1000)*1000));
   }
   function makeCar(overrides={}) {
     const region=overrides.region||pick(REGIONS),level=state&&Number.isInteger(state.level)?state.level:1,maxPrice=LEVELS[level-1].maxPrice;
@@ -769,7 +796,7 @@
     const {vehicle,year,condition,age,market}=selected,brand=vehicle.brand,model=overrides.model||vehicle.model;
     const shape=overrides.shape||vehicle.shape;
     const urgent=Math.random()<.24, accident=Math.random()<.16, owner=Math.random()<.62;
-    const asking=marketAskingPrice(market,urgent);
+    const asking=marketAskingPrice(market,urgent,maxPrice);
     const mileage=Math.max(20000,rand(8,16)*Math.max(3,age)*1000);
     return {id:uid(),brand,model,year,mileage,region,state:condition,shape,color:pick(COLORS),market,asking,urgent,accident,oneOwner:owner,seller:Math.random()<.25?"Дилер":"Частник",sellerName:pick(["Алексей","Ирина","Дмитрий","Сергей","Мария","Андрей","Ольга","Максим"]),condition,defects:{rolled:Math.random()<.22,accident:accident||Math.random()<.12,engine:Math.random()<.17,registration:Math.random()<.06},checked:false,knownDefects:[],negotiatedPrice:null,prep:[],buyer:null,inspectionCost:0,saleListing:null};
   }
@@ -780,8 +807,10 @@
   try {state=JSON.parse(localStorage.getItem("perekup_market_save"))||freshState()} catch(e){state=freshState()}
   if(!state.market)state.market=freshState().market;
   if(state.marketPricingVersion!==MARKET_PRICING_VERSION){
+    const pricingLevel=Math.max(1,Math.min(LEVELS.length,Number.isInteger(state.level)?state.level:1));
+    const maxPrice=LEVELS[pricingLevel-1].maxPrice;
     state.market.forEach(car=>{
-      if(Number.isFinite(car.market))car.asking=marketAskingPrice(car.market,car.urgent===true);
+      if(Number.isFinite(car.market))car.asking=marketAskingPrice(car.market,car.urgent===true,maxPrice);
     });
     state.marketPricingVersion=MARKET_PRICING_VERSION;
   }
@@ -791,7 +820,7 @@
   if(!state.quests)state.quests=[];
   if(!state.garage)state.garage=[];
   if(!state.garageSlots)state.garageSlots=2;
-  state.level=Math.max(1,Math.min(4,Number.isInteger(state.level)?state.level:1));
+  state.level=Math.max(1,Math.min(LEVELS.length,Number.isInteger(state.level)?state.level:1));
   if(state.balance===350000&&state.level===1&&state.day===1&&state.deals===0&&state.garage.length===0)state.balance=100000;
   if(state.filters.brand!=="Все марки"&&!VEHICLES.some(car=>car.brand===state.filters.brand))state.filters.brand="Все марки";
   if(state.tab==="stats"||state.tab==="casino"&&state.level<FEATURE_LEVEL.casino||state.tab==="auction"&&state.level<FEATURE_LEVEL.auction)state.tab="levels";
